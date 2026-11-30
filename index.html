@@ -388,6 +388,8 @@ body.jr-open>#dock,body.jr-open>.wrap{display:none!important}
 .jr-mt th{text-align:left;font-size:11px;color:var(--sub);font-weight:600;padding:6px 6px;border-bottom:1px solid var(--line)}
 .jr-mt td{padding:7px 6px;border-top:1px dashed var(--line);vertical-align:top;word-break:keep-all}
 .jr-mt td.d{white-space:nowrap;color:var(--sub);font-variant-numeric:tabular-nums}
+.jr-mt td.dg{font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--gc) 6%,var(--card));border-right:1px solid var(--line);border-top:1px solid var(--line)}
+.jr-mt tr.dgs td{border-top:1px solid var(--line)}
 .jr-mt td.t{font-weight:700}
 .jr-mt .none{color:var(--sub)}
 .jr-mt tr.mop td{background:color-mix(in srgb,var(--gc) 7%,var(--card));border-top:0}.jr-mt tr.mop .mop-l{display:inline-block;font-size:11px;font-weight:700;color:var(--gc);margin-right:8px}.jr-mt tr.mop .mop-t{white-space:pre-wrap;line-height:1.5;margin-top:2px}
@@ -1809,8 +1811,10 @@ function jrRenderMonth(){
     let nRows=0;
     /* 날짜별로: 그날의 도서 진행 내용 → 바로 아래에 그날의 의견·메모 */
     const body=[...new Set([...Object.keys(per),...Object.keys(opd)])].sort().map(d=>{
-      const bk=Object.entries(per[d]||{}).map(([t,e])=>{nRows++;return `<tr><td class="d">${dd(d)}</td><td class="t">${esc(t)}</td><td>${(()=>{const sg=e.stage||(e.note!==undefined?autoStage(e.note):'');return sg?`<span class="jr-st" style="--c:${col(sg)}">${esc(sg)}</span>`:''})()}</td><td>${e.note!==undefined?esc(e.note):'<span class="none">(단계만 변경)</span>'}</td></tr>`}).join('');
-      const op=(opd[d]||[]).map(t=>`<tr class="mop"><td class="d">${Object.keys(per[d]||{}).length?'':dd(d)}</td><td colspan="3"><span class="mop-l">의견·메모</span><div class="mop-t">${esc(t)}</div></td></tr>`).join('');
+      const be=Object.entries(per[d]||{}),ops=opd[d]||[],span=be.length+ops.length;let first=true;
+      const dcell=()=>{if(!first)return '';first=false;return `<td class="d dg" rowspan="${span}">${dd(d)}</td>`};
+      const bk=be.map(([t,e])=>{nRows++;const fr=first;return `<tr${fr?' class="dgs"':''}>${dcell()}<td class="t">${esc(t)}</td><td>${(()=>{const sg=e.stage||(e.note!==undefined?autoStage(e.note):'');return sg?`<span class="jr-st" style="--c:${col(sg)}">${esc(sg)}</span>`:''})()}</td><td>${e.note!==undefined?esc(e.note):'<span class="none">(단계만 변경)</span>'}</td></tr>`}).join('');
+      const op=ops.map(t=>{const fr=first;return `<tr class="mop${fr?' dgs':''}">${dcell()}<td colspan="3"><span class="mop-l">의견·메모</span><div class="mop-t">${esc(t)}</div></td></tr>`}).join('');
       return bk+op}).join('');
     const rows={length:nRows};
     return hdr(w)+`<article class="jr-c jr-wide wide${w===myId?' me':''}" style="--gc:var(--${gc})"><div class="jr-ch"><span class="jr-av">${esc(w.slice(0,1))}</span><div class="jr-nm">${esc(nm(w))}<small>${esc(gn)}</small></div><span class="jr-cnt">${rows.length}건 · ${Object.keys(m.per[w]||{}).length}일</span></div>
