@@ -101,6 +101,8 @@ tr.r.dropa td{box-shadow:inset 0 -3px 0 var(--accent)}
 .recent .none{font-size:12px;color:var(--sub);align-self:center}
 .kpi b{display:block;font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums}
 .kpi span{font-size:12px;color:var(--sub)}
+.chip.claim{font-weight:700;color:var(--accent);border-color:var(--accent);background:var(--accent-bg);white-space:nowrap}
+.claimhint{color:var(--accent);font-weight:700}
 .tabs{display:flex;gap:6px;margin:16px 0 14px;flex-wrap:wrap;padding:6px;background:color-mix(in srgb,var(--accent) 8%,var(--card));border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line));border-radius:14px}
 .tab{flex:1 1 auto;min-width:120px;padding:11px 18px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-size:15px;font-weight:600;text-align:center;cursor:pointer;transition:background .15s,box-shadow .15s}
 .tab:hover{background:color-mix(in srgb,var(--accent) 14%,var(--card))}
@@ -1040,7 +1042,8 @@ function rowHtml(r,plain){
   const secs=[...new Set([...allSecs(),r.sec])];
   const secCell=eb?`<select data-sel="sec" data-id="${esc(id)}" aria-label="구분">${secs.map(s=>`<option${s===r.sec?' selected':''}>${esc(s)}</option>`).join('')}</select>`:`<span class="sec">${esc(secShort(r.sec))}</span>`;
   const ro=rolesOf(r);
-  const roleCell=(key,names)=>eb?ed(key,id,names.join(' / ')):names.map(w=>`<span class="w" data-w="${esc(w)}">${esc(w)}</span>`).join(' / ');
+  const canClaim=st.edit&&canWrite&&!mb&&!!myId&&!plain;
+  const roleCell=(key,names)=>eb?ed(key,id,names.join(' / ')):(!names.length&&canClaim?`<button type="button" class="chip claim" data-claim="${key}" data-id="${esc(id)}" title="비어 있는 칸입니다. 내 이름을 넣고 이 도서를 수정할 수 있습니다">+ 내 이름</button>`:names.map(w=>`<span class="w" data-w="${esc(w)}">${esc(w)}</span>`).join(' / '));
   const wk=`<td class="nm">${roleCell('editors',ro.editors)}</td><td class="nm">${roleCell('inner',ro.inner)}</td><td class="nm">${roleCell('cover',ro.cover)}</td>`;
   const ws=wsOf(r),multi=ws.length>1;
   const prow=ws.map(w=>{const v=eff(r,w),mw=st.edit&&mayWorker(r,w);
@@ -1051,7 +1054,7 @@ function rowHtml(r,plain){
   const by=(!plain&&r.by&&r.at)?`<div class="sec hist-link" data-by="${esc(r.by)}" data-at="${r.at}" data-hist="${esc(r.title||'')}" title="이 도서의 변경 이력 보기"></div>`:'';
   const grip=(!plain&&canDrag())?`<span class="grip" draggable="true" data-grip="${esc(id)}" title="끌어서 내 순서 바꾸기">⋮⋮</span>`:'';
   return `<tr class="r${st.edit&&!mb?' locked':''}" data-id="${esc(id)}" style="--c:${c}"${st.edit&&!mb?' title="담당자가 아니어서 수정할 수 없습니다"':''}>
-    <td>${grip}${secCell}${st.edit&&!mb&&!plain?'<div class="sec">보기 전용 (담당 아님)</div>':''}${!st.edit&&r.extra?`<div class="sec">${esc(r.extra.split('|')[0])}</div>`:''}</td>
+    <td>${grip}${secCell}${st.edit&&!mb&&!plain?`<div class="sec">보기 전용 (담당 아님)${ro.editors.length&&ro.inner.length&&ro.cover.length?'':'<br><b class="claimhint">빈 칸에 + 내 이름을 눌러 참여할 수 있어요</b>'}</div>`:''}${!st.edit&&r.extra?`<div class="sec">${esc(r.extra.split('|')[0])}</div>`:''}</td>
     <td class="t">${ed('title',id,r.title,'',mb)}${stepsLine(r,eb)}</td><td class="nw">${eb?ed('rev',id,r.rev,/\((?:신|新)\)/.test(r.rev||'')?'ed-sin':''):`<span data-f="rev" data-id="${esc(id)}">${revH(r.rev)}</span>`}</td><td class="nw">${ed('author',id,r.author,'',mb)}</td>
     ${wk}<td class="prog" colspan="3">${prow}${by||(!st.edit&&r.extra&&r.extra.includes('|'))?`<div class="pfoot">${by}${!st.edit&&r.extra&&r.extra.includes('|')?`<div class="sec">${esc(r.extra.split('|')[1])}</div>`:''}</div>`:''}</td>
     <td class="act">${mb?`<button class="chip" data-del="${esc(id)}">삭제</button>`:''}</td></tr>`}
@@ -1124,6 +1127,16 @@ tb.addEventListener('input',e=>{
   else r[f]=v.trim();
   if(f==='rev'){r.kind=kindOf(r);fields.push('kind')}
   touchRow(el.closest('tr'),r);renderKpis();mark('books',r,fields)});
+function claimRole(id,f){
+  const r=M.books.get(id);if(!r||!canWrite||!myId)return;
+  if(mayBook(r)&&(r.workers||[]).includes(myId)){toast('이미 작업자입니다. 칸을 직접 고치세요');return}
+  const ro=rolesOf(r);if(ro[f].length){toast('이미 지정된 칸입니다');requestRender(true);return}
+  const next={editors:[...ro.editors],inner:[...ro.inner],cover:[...ro.cover]};next[f]=[myId];
+  r.editors=next.editors;r.inner=next.inner;r.cover=next.cover;r.designers=uniq([...next.inner,...next.cover]);
+  r.workers=uniq([...(r.workers||[]),myId]);
+  mark('books',r,['editors','inner','cover','designers','workers']);requestRender(true);
+  toast(({editors:'담당자',inner:'내지 디자이너',cover:'표지 디자이너'})[f]+' 칸에 내 이름을 넣었습니다')}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-claim]');if(b){e.preventDefault();claimRole(b.dataset.id,b.dataset.claim)}});
 function commitRoles(el){
   const r=M.books.get(el.dataset.id);if(!r)return;const f=el.dataset.f;
   const names=uniq(el.textContent.split(/[\/,]/).map(s=>s.trim()).filter(Boolean));
