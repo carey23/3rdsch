@@ -167,6 +167,13 @@ td select,td input[type=date]{font:inherit;font-size:12px;padding:2px 4px;border
 .empty{color:var(--sub);padding:24px;text-align:center}
 .note{font-size:12px;color:var(--sub);margin-top:14px;line-height:1.6}
 .printhead{display:none}
+#bEditFab{position:fixed;left:12px;top:50%;transform:translateY(-50%);z-index:45;display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:14px;font-weight:800;color:var(--ink);background:var(--card);border:2px solid var(--accent);border-radius:99px;padding:11px 16px 11px 13px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.22);transition:background .15s,color .15s,box-shadow .15s}
+#bEditFab:hover{box-shadow:0 8px 22px rgba(0,0,0,.3)}
+#bEditFab:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#bEditFab.on{background:var(--accent);color:var(--on-accent)}
+body.jr-open #bEditFab,body.ad-open #bEditFab,body.lv-open #bEditFab{display:none}
+@media (max-width:900px){#bEditFab{left:8px;padding:12px}#bEditFab span{display:none}}
+@media print{#bEditFab{display:none!important}}
 #toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;max-width:90vw}
 #toast.show{opacity:1}
 
@@ -588,6 +595,7 @@ button.jr-tg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <div class="jr-grid" id="jrGrid"></div>
   <div class="jr-foot" id="jrFoot"></div>
 </div>
+<button type="button" id="bEditFab" class="no-print" hidden title="편집 모드 켜기/끄기 (스크롤해도 따라다닙니다)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span id="fabT">편집 모드</span></button>
 <div id="toast" role="status"></div>
 <div id="secBack" class="no-print"><div id="secBox" role="dialog" aria-label="구분 관리">
   <div class="hh"><h2>구분 관리</h2><button class="btn" id="secClose">닫기</button></div>
@@ -847,7 +855,7 @@ const isAdmin=()=>!!(window.JPX&&window.JPX.me&&window.JPX.me.is_admin);
 const SUPER_ID='차인태'; /* 다른 사람의 근태(잔업·야근·반차·연차·근무시간)를 고칠 수 있는 유일한 사람 — 서버(jp_patch)에서도 같은 규칙으로 막음 */
 const isSuper=()=>isAdmin()&&!!myId&&myId===SUPER_ID;
 const mayBook=r=>canWrite&&(isAdmin()||!(r.workers||[]).length||(r.workers||[]).includes(myId));
-const mayWorker=(r,w)=>canWrite&&(isAdmin()||(w?w===myId:mayBook(r)));
+const mayWorker=(r,w)=>canWrite&&(isAdmin()||mayBook(r));   /* 같은 도서의 작업자(담당자·내지·표지)는 서로의 줄도 수정 가능 */
 const pk=(w,f)=>'p'+f+'_'+w;
 function eff(r,w){const g=(f,b)=>(w&&r[pk(w,f)]!==undefined)?r[pk(w,f)]:b;
   const date=g('d',r.date);return {note:g('n',r.note),stage:g('s',r.stage),date,manual:g('m',r.stageManual),age:ageOf(date)}}
@@ -1937,11 +1945,12 @@ $('#bHome').onclick=()=>{
   st.sort={k:'date',dir:-1};if(st.edit)setEdit(false);
   showTab('worker');render();window.scrollTo({top:0,behavior:'smooth'})};
 window.addEventListener('jp-me',()=>requestRender(true));
-function setEdit(on){st.edit=on&&canWrite;document.body.classList.toggle('edit',st.edit);
+function syncFab(){const f=$('#bEditFab');if(!f)return;f.hidden=!canWrite;f.classList.toggle('on',st.edit);$('#fabT').textContent=st.edit?'편집 모드 끄기':'편집 모드';f.setAttribute('aria-pressed',String(!!st.edit))}
+function setEdit(on){st.edit=on&&canWrite;document.body.classList.toggle('edit',st.edit);syncFab();
   $('#bEdit').classList.toggle('on',st.edit);$('#bEdit').textContent=st.edit?'편집 모드 끄기':'편집 모드';
   $('#incBar').hidden=!(st.edit&&isAdmin());$('#editBanner').classList.toggle('show',st.edit);
   requestRender(true)}
-$('#bEdit').onclick=()=>setEdit(!st.edit);
+$('#bEdit').onclick=()=>setEdit(!st.edit);$('#bEditFab').onclick=()=>setEdit(!st.edit);
 function dlFail(e){if(e&&e.code==='declined')return;toast('파일을 저장하지 못했습니다.')}
 $('#bCsv').onclick=async()=>{if(!dlCap){toast('이 화면에서는 파일 저장을 쓸 수 없습니다');return}
   const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
@@ -2030,7 +2039,7 @@ const h0=(location.hash||'#worker').slice(1).replace(/[^a-z]/g,'');showTab(TABS.
     let cw=null;try{cw=await userCap.can('data.write')}catch(e){}
     canWrite=cw!==false}
   else canWrite=false;
-  $('#bEdit').hidden=!canWrite;$('#bAdd').hidden=!canWrite;$('#bAddTop').hidden=!canWrite;$('#roBanner').classList.toggle('show',!canWrite);
+  $('#bEdit').hidden=!canWrite;syncFab();$('#bAdd').hidden=!canWrite;$('#bAddTop').hidden=!canWrite;$('#roBanner').classList.toggle('show',!canWrite);
   subscribe();
 })();
 </script>
