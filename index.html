@@ -454,26 +454,36 @@ button.jr-tg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .jr-abox{width:100%;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .jr-abox h3{margin:0;padding:12px 16px;font-size:15px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 12%,var(--card)),var(--card));border-bottom:1px solid var(--line)}
 .jr-abox h3 small{font-weight:500;color:var(--sub);font-size:12px;margin-left:8px}
-.jr-at{width:100%;border-collapse:collapse;font-size:13px}
-.jr-at th{text-align:center;font-size:12px;color:var(--sub);font-weight:700;padding:8px 6px;border-bottom:1px solid var(--line);background:var(--bg)}
-.jr-at th:first-child,.jr-at td:first-child{text-align:left;padding-left:16px}
+.jr-at{width:100%;border-collapse:collapse;font-size:14px}
+.jr-at th{text-align:center;font-size:13px;color:var(--sub);font-weight:700;padding:8px 6px;border-bottom:1px solid var(--line);background:var(--bg)}
+.jr-at tr.gh th:first-child,.jr-at td:first-child{text-align:left;padding-left:16px}
 .jr-at td{text-align:center;padding:7px 6px;border-top:1px dashed var(--line);vertical-align:top}
 .jr-at td:first-child{font-weight:700;white-space:nowrap}
 .jr-at tr.g td{background:color-mix(in srgb,var(--gc) 10%,var(--card));color:var(--gc);font-weight:800;text-align:left;border-top:1px solid var(--line);padding:5px 16px}
 .jr-at td .z{color:var(--line)}
 .jr-at td .n{display:inline-block;min-width:22px;padding:0 7px;border-radius:99px;font-weight:800;color:var(--c);background:color-mix(in srgb,var(--c) 15%,var(--card))}
-.jr-at td small{display:block;color:var(--sub);font-size:10.5px;line-height:1.3;margin-top:2px;word-break:keep-all}
+.jr-at td small{display:block;color:var(--sub);font-size:11.5px;line-height:1.3;margin-top:2px;word-break:keep-all}
 .jr-at td.nm{text-align:left;white-space:normal}
-.jr-at th:not(:first-child),.jr-at td:not(:first-child){width:11%}
+.jr-at tr:not(.g) td:not(:first-child),.jr-at tr:not(.gh) th{width:11%}
 .jr-at .nl{margin-right:6px}
-.jr-at .shp{display:inline-block;font-size:10.5px;font-weight:600;color:var(--sub);background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:0 6px;margin-right:6px;white-space:nowrap}
-.jr-at .lvs{display:inline-block;font-size:11px;font-weight:500;color:var(--sub);white-space:nowrap}
-.jr-at .lvs b{color:var(--ink);font-weight:800}.jr-at .lvs i{font-style:normal;color:var(--line);margin:0 1px}
+.jr-at .shp{display:inline-block;font-size:11.5px;font-weight:600;color:var(--sub);background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:0 7px;margin-right:6px;white-space:nowrap}
+.jr-at .lvc{display:inline-flex;align-items:stretch;vertical-align:middle;border-radius:99px;overflow:hidden;border:1px solid color-mix(in srgb,#0ea5e9 35%,var(--line));font-size:12px;font-weight:600;line-height:1.5;white-space:nowrap}
+.jr-at .lvc span{padding:0 8px;color:var(--sub)}
+.jr-at .lvc span b{font-weight:800;margin-left:3px}
+.jr-at .lvc .t{background:color-mix(in srgb,#0ea5e9 16%,var(--card))}.jr-at .lvc .t b{color:#0b7fb8}
+.jr-at .lvc .u{background:var(--card);border-left:1px solid color-mix(in srgb,#0ea5e9 35%,var(--line))}.jr-at .lvc .u b{color:var(--ink)}
+.jr-at .lvc .u.hot b{color:#d9480f}
 .jr-at th.dv0,.jr-at td.dv0{border-left:1px solid var(--line)}
 .jr-at th.dv1,.jr-at td.dv1{border-left:1px dashed var(--line)}
 .jr-at th.dv2,.jr-at td.dv2{border-left:3px double var(--sub)}
 .jr-at tr.gh th{border-bottom:1px solid var(--line)}
-.jr-at td.sh{font-size:12px;color:var(--sub);white-space:nowrap}
+.jr-at td.ma{background:color-mix(in srgb,#c2188a 6%,var(--card))}
+.jr-at td.sk{background:color-mix(in srgb,#0ea5e9 8%,var(--card))}
+.jr-at th.ma{background:color-mix(in srgb,#c2188a 14%,var(--card));color:#a3126f}
+.jr-at th.sk{background:color-mix(in srgb,#0ea5e9 17%,var(--card));color:#0b7fb8}
+.jr-at tfoot td.ma{background:color-mix(in srgb,#c2188a 12%,var(--card))}
+.jr-at tfoot td.sk{background:color-mix(in srgb,#0ea5e9 14%,var(--card))}
+.jr-at td.sh{font-size:13px;color:var(--sub);white-space:nowrap}
 .jr-at tfoot td{font-weight:800;border-top:2px solid var(--line);background:var(--bg)}
 .jr-sum{padding:6px 16px 0;font-size:12px;color:var(--sub)}
 .jr-none{color:var(--sub);font-size:13px;padding:8px 0}
@@ -511,7 +521,7 @@ button.jr-tg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
  .jr-tt{font-size:12.5px}.jr-tt em{font-size:10.5px}.jr-nt{font-size:11.5px;line-height:1.45}.jr-co{font-size:10px}.jr-st{font-size:10px}
  .jr-nm{font-size:14px}.jr-nm small{font-size:10px}.jr-cnt{font-size:10.5px}
  .jr-c.idle .jr-none{font-size:11.5px;color:#666;padding:2px 0}
- .jr-ar:not(:has(.on)){display:none}.jr-abox{border-radius:6px;border-color:#999;break-inside:avoid;margin-bottom:8px}.jr-abox h3{background:#f1f3f7!important;padding:6px 10px;font-size:12px}.jr-at{font-size:10.5px}.jr-at th{background:#fafafa!important;padding:4px}.jr-at td{padding:3px 4px}.jr-at td small{font-size:9px}.jr-at tr{break-inside:avoid}.jr-at tr.g td{padding:3px 10px}
+ .jr-ar:not(:has(.on)){display:none}.jr-abox{border-radius:6px;border-color:#999;break-inside:avoid;margin-bottom:8px}.jr-abox h3{background:#f1f3f7!important;padding:6px 10px;font-size:12px}.jr-at{font-size:11.5px}.jr-at th{background:#fafafa!important;padding:4px}.jr-at td{padding:3px 4px}.jr-at td small{font-size:10px}.jr-at tr{break-inside:avoid}.jr-at tr.g td{padding:3px 10px}
  .jr-tg:not(.on){display:none!important}.jr-att i{display:none}.jr-att .jr-shl{display:none}.jr-att{padding:4px 10px;background:#fafafa!important}.jr-att:not(:has(.on)){display:none}
  .jr-tg{font-size:10.5px;padding:1px 8px 1px 5px}.jr-asum{font-size:11px;margin-bottom:6px}
  #jr.brk .jr-gh.pb{break-before:page}
@@ -1820,11 +1830,11 @@ function jrAttTable(ym){
     const d=deptOf(w);let g='';if(d!==last){last=d;g=`<tr class="g" style="--gc:var(--${deptCls(d)})"><td colspan="${span}">${esc(d)}</td></tr>`}
     const sh=SHIFTS.get(w),shT=sh==='0800'?'08~17시':sh==='0900'?'09~18시':'';
     const li=lvInfo(w,+Y);
-    const lvT=`<span class="lvs" title="${Y}년 연차 기준">휴가 <b>${li.grant==null?'–':fm(li.grant)}</b>개 <i>/</i> 사용 <b>${fm(li.total)}</b>개</span>`;
-    return g+`<tr><td class="nm"><span class="nl">${esc(nm(w))}</span>${shT?`<span class="shp">${shT}</span>`:''}${lvT}</td>${COLS.map((f,i)=>{const n=(a[f]||[]).length;return `<td class="${i===0?'dv0':i===1?'dv1':i===2?'dv2':''}">${n?`<span class="n" style="--c:${cls[f]}">${n}</span><small>${dd(a[f])}일</small>`:'<span class="z">–</span>'}</td>`}).join('')}</tr>`}).join('');
+    const lvT=`<span class="lvc" title="${Y}년 연차 기준"><span class="t">휴가<b>${li.grant==null?'–':fm(li.grant)}개</b></span><span class="u${li.rem!=null&&li.rem<=0&&li.total>0?' hot':''}">사용<b>${fm(li.total)}개</b></span></span>`;
+    return g+`<tr><td class="nm"><span class="nl">${esc(nm(w))}</span>${shT?`<span class="shp">${shT}</span>`:''}${lvT}</td>${COLS.map((f,i)=>{const n=(a[f]||[]).length;return `<td class="${i===0?'dv0':i===1?'dv1':i===2?'dv2':''} ${i<2?'ma':'sk'}">${n?`<span class="n" style="--c:${cls[f]}">${n}</span><small>${dd(a[f])}일</small>`:'<span class="z">–</span>'}</td>`}).join('')}</tr>`}).join('');
   return `<div class="jr-abox"><h3>${+Mo}월 근태·휴가 현황 <small>칸 아래 숫자는 날짜 · 이름 옆 휴가는 ${Y}년 연차 전체/사용(반차 0.5일)</small></h3>
-    <table class="jr-at"><thead><tr class="gh"><th rowspan="2">직원</th><th colspan="2" class="dv0">근태</th><th colspan="3" class="dv2">휴가</th></tr><tr>${COLS.map((f,i)=>`<th class="${i===0?'dv0':i===1?'dv1':i===2?'dv2':''}">${f}</th>`).join('')}</tr></thead><tbody>${rows}</tbody>
-    <tfoot><tr><td>합계</td>${COLS.map((f,i)=>`<td class="${i===0?'dv0':i===1?'dv1':i===2?'dv2':''}">${tot[f]||'<span class="z">–</span>'}</td>`).join('')}</tr></tfoot></table></div>`}
+    <table class="jr-at"><thead><tr class="gh"><th rowspan="2">직원</th><th colspan="2" class="dv0 ma">근태</th><th colspan="3" class="dv2 sk">휴가</th></tr><tr>${COLS.map((f,i)=>`<th class="${i===0?'dv0':i===1?'dv1':i===2?'dv2':''} ${i<2?'ma':'sk'}">${f}</th>`).join('')}</tr></thead><tbody>${rows}</tbody>
+    <tfoot><tr><td>합계</td>${COLS.map((f,i)=>`<td class="${i===0?'dv0':i===1?'dv1':i===2?'dv2':''} ${i<2?'ma':'sk'}">${tot[f]||'<span class="z">–</span>'}</td>`).join('')}</tr></tfoot></table></div>`}
 function jrRenderMonth(){
   const ym=jr.month,[Y,Mo]=ym.split('-').map(Number);
   $('#jrTitle').innerHTML=`${Y}년 ${Mo}월<span>월간 업무일지</span>`;
