@@ -463,6 +463,16 @@ button.jr-tg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .jr-at td .z{color:var(--line)}
 .jr-at td .n{display:inline-block;min-width:22px;padding:0 7px;border-radius:99px;font-weight:800;color:var(--c);background:color-mix(in srgb,var(--c) 15%,var(--card))}
 .jr-at td small{display:block;color:var(--sub);font-size:10.5px;line-height:1.3;margin-top:2px;word-break:keep-all}
+.jr-at td.nm{text-align:left;white-space:normal}
+.jr-at th:not(:first-child),.jr-at td:not(:first-child){width:11%}
+.jr-at .nl{margin-right:6px}
+.jr-at .shp{display:inline-block;font-size:10.5px;font-weight:600;color:var(--sub);background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:0 6px;margin-right:6px;white-space:nowrap}
+.jr-at .lvs{display:inline-block;font-size:11px;font-weight:500;color:var(--sub);white-space:nowrap}
+.jr-at .lvs b{color:var(--ink);font-weight:800}.jr-at .lvs i{font-style:normal;color:var(--line);margin:0 1px}
+.jr-at th.dv0,.jr-at td.dv0{border-left:1px solid var(--line)}
+.jr-at th.dv1,.jr-at td.dv1{border-left:1px dashed var(--line)}
+.jr-at th.dv2,.jr-at td.dv2{border-left:3px double var(--sub)}
+.jr-at tr.gh th{border-bottom:1px solid var(--line)}
 .jr-at td.sh{font-size:12px;color:var(--sub);white-space:nowrap}
 .jr-at tfoot td{font-weight:800;border-top:2px solid var(--line);background:var(--bg)}
 .jr-sum{padding:6px 16px 0;font-size:12px;color:var(--sub)}
@@ -1803,19 +1813,18 @@ function jrAttTable(ym){
   const cls={'잔업':'var(--c-wait)','야근':'var(--c-stock)','오전반차':'var(--c-step)','오후반차':'var(--c-step)','연차':'var(--c-done)'};
   const dd=a=>[...a].sort().map(d=>String(+d.slice(8))).join('·\u200b');
   const [Y,Mo]=ym.split('-');
-  /* 근태(잔업·야근)와 휴가(반차·연차)를 따로 보여 줌 */
-  const box=(title,sub,cols,withShift,withSum)=>{
-    const tot={};cols.forEach(f=>tot[f]=0);let totLeave=0,last=null;const span=cols.length+1+(withShift?1:0)+(withSum?1:0);
-    const rows=ppl.map(w=>{const a=att[w]||{};
-      const leave=(a['연차']||[]).length+((a['오전반차']||[]).length+(a['오후반차']||[]).length)/2;totLeave+=leave;
-      cols.forEach(f=>tot[f]+=(a[f]||[]).length);
-      const d=deptOf(w);let g='';if(d!==last){last=d;g=`<tr class="g" style="--gc:var(--${deptCls(d)})"><td colspan="${span}">${esc(d)}</td></tr>`}
-      const sh=SHIFTS.get(w);
-      return g+`<tr><td>${esc(nm(w))}</td>${withShift?`<td class="sh">${sh==='0800'?'08–17':sh==='0900'?'09–18':'<span class="z">–</span>'}</td>`:''}${cols.map(f=>{const n=(a[f]||[]).length;return `<td>${n?`<span class="n" style="--c:${cls[f]}">${n}</span><small>${dd(a[f])}일</small>`:'<span class="z">–</span>'}</td>`}).join('')}${withSum?`<td>${leave?`<b>${leave%1?leave.toFixed(1):leave}</b>`:'<span class="z">–</span>'}</td>`:''}</tr>`}).join('');
-    return `<div class="jr-abox"><h3>${title} <small>${sub}</small></h3>
-    <table class="jr-at"><thead><tr><th>직원</th>${withShift?'<th>근무</th>':''}${cols.map(f=>`<th>${f}</th>`).join('')}${withSum?'<th>휴가 합계(일)</th>':''}</tr></thead><tbody>${rows}</tbody>
-    <tfoot><tr><td>합계</td>${withShift?'<td></td>':''}${cols.map(f=>`<td>${tot[f]||'<span class="z">–</span>'}</td>`).join('')}${withSum?`<td>${totLeave?(totLeave%1?totLeave.toFixed(1):totLeave):'<span class="z">–</span>'}</td>`:''}</tr></tfoot></table></div>`};
-  return `<div class="jr-abpair">${box(+Mo+'월 근태 현황','잔업·야근을 쓴 날 수 (칸 아래 숫자는 날짜)',FLAGS,true,false)}${box(+Mo+'월 휴가 현황','반차·연차를 쓴 날 수 (칸 아래 숫자는 날짜) · 휴가 합계는 연차 1일, 반차 0.5일 기준',LEAVES,false,true)}</div>`}
+  /* 한 표: 이름 옆에 근무시간·연차 현황, 칸은 잔업|야근 ‖ 반차·연차 */
+  const COLS=[...FLAGS,...LEAVES],tot={};COLS.forEach(f=>tot[f]=0);let last=null;const span=COLS.length+1;
+  const fm=n=>Number.isInteger(n)?String(n):n.toFixed(1);
+  const rows=ppl.map(w=>{const a=att[w]||{};COLS.forEach(f=>tot[f]+=(a[f]||[]).length);
+    const d=deptOf(w);let g='';if(d!==last){last=d;g=`<tr class="g" style="--gc:var(--${deptCls(d)})"><td colspan="${span}">${esc(d)}</td></tr>`}
+    const sh=SHIFTS.get(w),shT=sh==='0800'?'08~17시':sh==='0900'?'09~18시':'';
+    const li=lvInfo(w,+Y);
+    const lvT=`<span class="lvs" title="${Y}년 연차 기준">휴가 <b>${li.grant==null?'–':fm(li.grant)}</b>개 <i>/</i> 사용 <b>${fm(li.total)}</b>개</span>`;
+    return g+`<tr><td class="nm"><span class="nl">${esc(nm(w))}</span>${shT?`<span class="shp">${shT}</span>`:''}${lvT}</td>${COLS.map((f,i)=>{const n=(a[f]||[]).length;return `<td class="${i===0?'dv0':i===1?'dv1':i===2?'dv2':''}">${n?`<span class="n" style="--c:${cls[f]}">${n}</span><small>${dd(a[f])}일</small>`:'<span class="z">–</span>'}</td>`}).join('')}</tr>`}).join('');
+  return `<div class="jr-abox"><h3>${+Mo}월 근태·휴가 현황 <small>칸 아래 숫자는 날짜 · 이름 옆 휴가는 ${Y}년 연차 전체/사용(반차 0.5일)</small></h3>
+    <table class="jr-at"><thead><tr class="gh"><th rowspan="2">직원</th><th colspan="2" class="dv0">근태</th><th colspan="3" class="dv2">휴가</th></tr><tr>${COLS.map((f,i)=>`<th class="${i===0?'dv0':i===1?'dv1':i===2?'dv2':''}">${f}</th>`).join('')}</tr></thead><tbody>${rows}</tbody>
+    <tfoot><tr><td>합계</td>${COLS.map((f,i)=>`<td class="${i===0?'dv0':i===1?'dv1':i===2?'dv2':''}">${tot[f]||'<span class="z">–</span>'}</td>`).join('')}</tr></tfoot></table></div>`}
 function jrRenderMonth(){
   const ym=jr.month,[Y,Mo]=ym.split('-').map(Number);
   $('#jrTitle').innerHTML=`${Y}년 ${Mo}월<span>월간 업무일지</span>`;
