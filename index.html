@@ -8,11 +8,11 @@
 <style id="pagecss">
 /* layout: 상단 요약 카드 → 탭(도서 목록 / 작업자별 / 체크포인트 / 입고예정 / 보류) → 표. 편집 모드에서 칸을 직접 고치고 모든 접속자에게 실시간 반영 */
 :root{--on-accent:#fff;--bg:#f6f7f9;--card:#fff;--ink:#1c2330;--sub:#5d6778;--line:#e1e5ec;--accent:#2457c5;--accent-bg:#e8effc;
---c-prog:#2457c5;--c-wait:#b7791f;--c-stock:#7a5fb0;--c-done:#2f855a;--c-step:#0f8a8a;--c-hold:#c0392b;--c-print:#8a93a3;--c-in:#b83280;--warn:#c0392b;--ok:#2f855a;--g1:#2e7d32;--g2:#5f7312;--g3:#c2410c;--g4:#be185d;--g5:#0e7490;--g0:#6d28d9;--gx:#5b6472}
+--c-prog:#2457c5;--c-wait:#b7791f;--c-stock:#7a5fb0;--c-done:#2f855a;--c-step:#0f8a8a;--c-hold:#c0392b;--c-print:#8a93a3;--c-in:#b83280;--warn:#c0392b;--ok:#2f855a;--g1:#2e7d32;--g2:#5f7312;--g3:#c2410c;--g4:#be185d;--g5:#0e7490;--g0:#6d28d9;--g6:#2563eb;--g7:#a16207;--g8:#c026d3;--gx:#5b6472}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--on-accent:#0b1220;--bg:#12151b;--card:#1a1f28;--ink:#e6e9ef;--sub:#99a3b3;--line:#2b323f;--accent:#7ea4f2;--accent-bg:#1f2b45;
---c-prog:#7ea4f2;--c-wait:#e0b050;--c-stock:#b79df0;--c-done:#6fcf97;--c-step:#58c6c6;--c-hold:#f08a7e;--c-print:#7d8696;--c-in:#f07fae;--warn:#f08a7e;--ok:#6fcf97;--g1:#7fd08a;--g2:#c3d86a;--g3:#fb923c;--g4:#f472b6;--g5:#22d3ee;--g0:#8b7cf6;--gx:#a3acba;color-scheme:dark}}
+--c-prog:#7ea4f2;--c-wait:#e0b050;--c-stock:#b79df0;--c-done:#6fcf97;--c-step:#58c6c6;--c-hold:#f08a7e;--c-print:#7d8696;--c-in:#f07fae;--warn:#f08a7e;--ok:#6fcf97;--g1:#7fd08a;--g2:#c3d86a;--g3:#fb923c;--g4:#f472b6;--g5:#22d3ee;--g0:#8b7cf6;--g6:#60a5fa;--g7:#facc15;--g8:#e879f9;--gx:#a3acba;color-scheme:dark}}
 :root[data-theme="dark"]{--on-accent:#0b1220;--bg:#12151b;--card:#1a1f28;--ink:#e6e9ef;--sub:#99a3b3;--line:#2b323f;--accent:#7ea4f2;--accent-bg:#1f2b45;
---c-prog:#7ea4f2;--c-wait:#e0b050;--c-stock:#b79df0;--c-done:#6fcf97;--c-step:#58c6c6;--c-hold:#f08a7e;--c-print:#7d8696;--c-in:#f07fae;--warn:#f08a7e;--ok:#6fcf97;--g1:#7fd08a;--g2:#c3d86a;--g3:#fb923c;--g4:#f472b6;--g5:#22d3ee;--g0:#8b7cf6;--gx:#a3acba;color-scheme:dark}
+--c-prog:#7ea4f2;--c-wait:#e0b050;--c-stock:#b79df0;--c-done:#6fcf97;--c-step:#58c6c6;--c-hold:#f08a7e;--c-print:#7d8696;--c-in:#f07fae;--warn:#f08a7e;--ok:#6fcf97;--g1:#7fd08a;--g2:#c3d86a;--g3:#fb923c;--g4:#f472b6;--g5:#22d3ee;--g0:#8b7cf6;--g6:#60a5fa;--g7:#facc15;--g8:#e879f9;--gx:#a3acba;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
@@ -198,7 +198,7 @@ body.jr-open #bEditFab,body.ad-open #bEditFab,body.lv-open #bEditFab{display:non
 .pdept small{font-weight:500;color:var(--sub);margin-left:8px;font-size:12px}
 @media print{.pdept.pb,.wgroup.pbk{break-before:page}.pdept{margin-top:0}}
 
-.g1{--g:var(--g1)}.g2{--g:var(--g2)}.g3{--g:var(--g3)}.g4{--g:var(--g4)}.g5{--g:var(--g5)}.gx{--g:var(--gx)}
+.g1{--g:var(--g1)}.g2{--g:var(--g2)}.g3{--g:var(--g3)}.g4{--g:var(--g4)}.g5{--g:var(--g5)}.g6{--g:var(--g6)}.g7{--g:var(--g7)}.g8{--g:var(--g8)}.gx{--g:var(--gx)}
 .wgroup h2{font-size:16px;margin:20px 0 12px;padding:8px 12px;border-left:6px solid var(--g);background:color-mix(in srgb,var(--g) 13%,var(--card));border-radius:6px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 .wgroup .card{border-top:3px solid var(--g)}
 .wgroup .card.idle{border-top:3px dashed var(--g)}
@@ -215,7 +215,7 @@ body.jr-open #bEditFab,body.ad-open #bEditFab,body.lv-open #bEditFab{display:non
 .card.idle .lbl{padding:2px 0}
 @page{size:A4 landscape;margin:10mm}
 @media print{
-  :root:root:root{--bg:#fff;--card:#fff;--ink:#000;--sub:#444;--line:#bbb;--accent:#1b3f94;--accent-bg:#fff;--c-prog:#2457c5;--c-wait:#b7791f;--c-stock:#7a5fb0;--c-done:#2f855a;--c-step:#0f8a8a;--c-hold:#c0392b;--c-print:#8a93a3;--c-in:#b83280;--warn:#c0392b;--g1:#2e7d32;--g2:#5f7312;--g3:#c2410c;--g4:#be185d;--g5:#0e7490;--g0:#6d28d9;--gx:#5b6472}
+  :root:root:root{--bg:#fff;--card:#fff;--ink:#000;--sub:#444;--line:#bbb;--accent:#1b3f94;--accent-bg:#fff;--c-prog:#2457c5;--c-wait:#b7791f;--c-stock:#7a5fb0;--c-done:#2f855a;--c-step:#0f8a8a;--c-hold:#c0392b;--c-print:#8a93a3;--c-in:#b83280;--warn:#c0392b;--g1:#2e7d32;--g2:#5f7312;--g3:#c2410c;--g4:#be185d;--g5:#0e7490;--g0:#6d28d9;--g6:#2563eb;--g7:#a16207;--g8:#c026d3;--gx:#5b6472}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{font-size:10px;background:#fff;padding:0}
   #dock,header,.kpis,.tabs,.bar,.banner,.note,.no-print,.act,#toast,#histBack,#secBack,#rkBack,#prBack{display:none!important}
@@ -830,7 +830,10 @@ const ORG=[
  ['출판1부 한글편집팀',['유은아','김우진','이혜숙'],'g2'],
  ['출판2부',['이미향','김희현'],'g3'],
  ['디자인부',['이연주','김진혜','강현희','박지은','정은진','방지예'],'g4'],
- ['영업마케팅부',['정경민','이은혜','이정현','김다인'],'g5']];
+ ['영업마케팅부',['정경민','이은혜','이정현','김다인'],'g5'],
+ ['경영지원본부',[],'g6'],
+ ['관리부',[],'g7'],
+ ['물류부',[],'g8']];
 const ORG_KNOWN=new Set(ORG.flatMap(g=>g[1]));
 /* 작업자 칸 구분: 담당자(편집) / 디자이너(조판·디자인).
    저장 필드: editors(담당자 배열), designers(디자이너 배열), workers(둘을 합친 전체 — 권한·필터·작업자별 화면이 계속 이 값을 씀).
