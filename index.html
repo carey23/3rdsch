@@ -2075,6 +2075,7 @@ syncPD();
 /* ---------- 시작 ---------- */
 drawTabs();render();renderMisc();drawTitle();
 const h0=(location.hash||'#worker').slice(1).replace(/[^a-z]/g,'');showTab(TABS.some(t=>t[0]===h0)?h0:'worker');
+if(h0==='leave')lvOpen(); /* #leave 주소로 들어오면 연차관리표를 바로 연다 (경영지원본부 화면에서 연결) */
 
 (async()=>{
   const cl=window.claude;
@@ -2084,6 +2085,7 @@ const h0=(location.hash||'#worker').slice(1).replace(/[^a-z]/g,'');showTab(TABS.
   try{dlCap=await cl.use('downloads')}catch(e){dlCap=null}
   if(!db){setConn('err','로그인 후 사용할 수 있습니다 (데이터를 불러올 수 없음)');loaded.books=true;render();return}
   if(userCap){try{myId=await userCap.id()}catch(e){}
+    if(lv.on&&!lv.target&&myId){lv.target=myId;lvRender()}
     let cw=null;try{cw=await userCap.can('data.write')}catch(e){}
     canWrite=cw!==false}
   else canWrite=false;
