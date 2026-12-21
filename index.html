@@ -260,31 +260,42 @@ body.lv-open>#dock,body.lv-open>.wrap,body.lv-open>#jr,body.lv-open>#ad{display:
 .lv-t .z{color:var(--sub)}
 .lv-set{margin-top:14px;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:18px}.lv-set h3{margin:0 0 4px;font-size:15px}.lv-set p{margin:0 0 8px;font-size:12px;color:var(--sub);line-height:1.5}
 .lv-set table{border-collapse:collapse;width:100%;font-size:13px}.lv-set td,.lv-set th{padding:5px 8px;border-top:1px solid var(--line);text-align:left;white-space:nowrap}.lv-set th{font-size:11.5px;color:var(--sub);border-top:0}.lv-set input{font:inherit;font-size:13px;padding:4px 7px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:inherit;width:130px}.lv-set input[type=number]{width:84px}
-.lv-box:has(.lv-cal){padding:8px 10px 12px;border-radius:20px}
-.lv-cal{width:100%;border-collapse:separate;border-spacing:6px;table-layout:fixed;min-width:760px}
-.lv-cal th{background:transparent;color:var(--sub);font-size:12.5px;font-weight:800;letter-spacing:.06em;padding:6px 0 2px;border:0;text-align:center}
+.lv-cal{width:100%;border-collapse:collapse;table-layout:fixed;min-width:760px}
+.lv-cal col.we{width:8%}.lv-cal col.wd{width:16.8%}
+.lv-cal th{background:var(--bg);color:var(--sub);font-size:12.5px;font-weight:800;letter-spacing:.04em;padding:9px 0;border-bottom:1px solid var(--line);text-align:center}
 .lv-cal th.sun{color:#e5484d}.lv-cal th.sat{color:#3b6fd9}
-.lv-cal td{vertical-align:top;border:1px solid var(--line);border-radius:14px;height:112px;padding:6px 6px 8px;cursor:pointer;background:var(--card);transition:box-shadow .15s,transform .15s,border-color .15s}
-.lv-cal td:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:0 6px 16px -8px rgba(30,50,110,.35);transform:translateY(-1px)}
-.lv-cal td.out{background:transparent;border-color:transparent;cursor:default;box-shadow:none;transform:none}
-.lv-cal td.today{background:color-mix(in srgb,var(--accent) 7%,var(--card));border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.lv-cal td{vertical-align:top;border-right:1px solid var(--line);border-bottom:1px solid var(--line);height:116px;padding:6px 7px 8px;cursor:pointer;background:var(--card);transition:background .12s}
+.lv-cal td:last-child{border-right:0}.lv-cal tr:last-child td{border-bottom:0}
+.lv-cal td.sun,.lv-cal td.sat{background:color-mix(in srgb,var(--bg) 70%,var(--card))}
+.lv-cal td:hover{background:color-mix(in srgb,var(--accent) 5%,var(--card))}
+.lv-cal td.out{background:color-mix(in srgb,var(--line) 28%,var(--card));cursor:default}
+.lv-cal td.today{background:color-mix(in srgb,var(--accent) 8%,var(--card))}
 .lv-cal td.sel{outline:2px solid var(--accent);outline-offset:-2px}
-.lv-cal .dn{display:flex;align-items:center;margin:0 0 4px;font-size:13px;font-weight:800;color:var(--ink)}
-.lv-cal .dn i{font-style:normal;min-width:24px;height:24px;line-height:24px;text-align:center;border-radius:99px;padding:0 4px}
+.lv-cal .dn{display:flex;align-items:center;margin:0 0 5px;font-size:13px;font-weight:800;color:var(--ink)}
+.lv-cal .dn i{font-style:normal;min-width:24px;height:24px;line-height:24px;text-align:center;border-radius:99px;padding:0 4px;margin-left:-3px}
 .lv-cal td.today .dn i{background:var(--accent);color:#fff}
 .lv-cal .sun .dn i{color:#e5484d}.lv-cal .sat .dn i{color:#3b6fd9}.lv-cal td.today .dn i{color:#fff!important}
 .lv-cal .dn small{margin-left:auto;font-size:11px;color:var(--sub);font-weight:700}
-.lv-e{display:flex;align-items:center;gap:5px;font-size:12.5px;line-height:1.25;padding:3px 7px 3px 6px;margin:0 0 3px;border-radius:9px;color:var(--ink,inherit);cursor:pointer;border-left:3px solid var(--gc,var(--accent));background:color-mix(in srgb,#0f8a8a 11%,var(--card));font-weight:600;transition:background .12s}
+.lv-e{display:flex;align-items:center;gap:6px;font-size:13px;line-height:1.3;padding:3px 7px;margin:0 0 3px;border-radius:7px;color:var(--ink,inherit);background:color-mix(in srgb,#0f8a8a 10%,var(--card));font-weight:600;white-space:nowrap}
+.lv-e .dot{flex:none;width:7px;height:7px;border-radius:50%;background:var(--gc,var(--accent))}
+.lv-e .nm{overflow:hidden;text-overflow:ellipsis}
 .lv-e em{font-style:normal;margin-left:auto;font-size:10.5px;font-weight:800;padding:0 6px;border-radius:99px;background:#16324a;color:#fff;white-space:nowrap}
-.lv-e.h{background:color-mix(in srgb,#2f7fd0 12%,var(--card))}.lv-e.h em{background:#2f7fd0}
-.lv-e:not(.ro):hover{background:color-mix(in srgb,#e5484d 14%,var(--card));text-decoration:line-through}.lv-e.ro:hover{text-decoration:none;cursor:default}
+.lv-e.h{background:color-mix(in srgb,#2f7fd0 11%,var(--card))}.lv-e.h em{background:#2f7fd0}
+.lv-e.ed{cursor:pointer}.lv-e.ed:hover{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 55%,transparent)}
+.lv-mod{position:fixed;inset:0;background:rgba(15,25,45,.45);display:grid;place-items:center;z-index:300}
+.lv-mc{background:var(--card);color:var(--ink);border-radius:18px;padding:20px 22px;width:min(400px,92vw);box-shadow:0 20px 50px rgba(10,20,40,.35)}
+.lv-mc h3{margin:0 0 4px;font-size:17px}.lv-mc .sub{font-size:12.5px;color:var(--sub);margin-bottom:12px}
+.lv-mc label{display:block;font-size:12px;font-weight:700;color:var(--sub);margin:10px 0 4px}
+.lv-mc select,.lv-mc input{width:100%;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:inherit;background:var(--card);color:inherit}
+.lv-mc .btns{display:flex;gap:8px;margin-top:18px}.lv-mc .btns .lv-sp{flex:1}
+.lv-btn.danger{color:#c0392b;border-color:#efc3be}.lv-btn.danger:hover{background:#fde3e0}
 .lv-leg{font-size:12px;color:var(--sub)}.lv-leg b{font-weight:600}
 @media(max-width:760px){.lv-hero h2{font-size:18px}}
 @media print{
  body.lv-open{background:#fff!important;color:#111;padding:0}#lv{--card:#fff;--line:#c9ced8;--sub:#555;color:#111;padding:0;max-width:none}
  #lv .no-print,.lv-form,.lv-set{display:none!important}.lv-hero{border:0;padding:0 0 6px}.lv-box{border-radius:0;overflow:visible;margin-top:6px}
  .lv-t{min-width:0;font-size:10.5px}.lv-t th{position:static;background:#444!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.lv-t td{padding:3px 4px}.lv-t td.tot,.lv-t td.rem{-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .lv-cal{min-width:0;border-spacing:3px}.lv-cal td{height:90px;border-radius:6px;padding:3px 4px}.lv-e,.lv-e em,.lv-cal th,.lv-cal td{-webkit-print-color-adjust:exact;print-color-adjust:exact}.lv-e{font-size:10.5px}
+ .lv-mod{display:none!important}.lv-cal{min-width:0}.lv-cal td{height:90px;padding:3px 4px}.lv-e,.lv-e em,.lv-cal th,.lv-cal td{-webkit-print-color-adjust:exact;print-color-adjust:exact}.lv-e{font-size:10.5px}
 }
 .admbtn:hover{transform:translateY(-1px)}
 .admbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -1051,7 +1062,7 @@ function subscribe(){
     if(id.startsWith('leave_')){const y=id.slice(6);if(c.type==='removed')LEAVEY.delete(y);else LEAVEY.set(y,c.doc.data());leaveRebuild();ch=true;return}
     if(id.startsWith('lvreq_')){const y=id.slice(6);if(c.type==='removed')REQY.delete(y);else REQY.set(y,c.doc.data());ch=true;return}
     if(!id.startsWith('log_'))return;ch=true;
-    if(c.type==='removed')LOGS.delete(id.slice(4));else LOGS.set(id.slice(4),c.doc.data())});if(ch&&jr.on&&!document.activeElement.matches('.jr-op'))jrRender();if(ch&&lv.on&&!document.activeElement.matches('#lv input'))lvRender();if(ch&&ad.on&&!ad.busy&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#adStaff,#adAtt')))adRender()},()=>{});
+    if(c.type==='removed')LOGS.delete(id.slice(4));else LOGS.set(id.slice(4),c.doc.data())});if(ch&&jr.on&&!document.activeElement.matches('.jr-op'))jrRender();if(ch&&lv.on&&!document.activeElement.matches('#lv input,#lv select'))lvRender();if(ch&&ad.on&&!ad.busy&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#adStaff,#adAtt')))adRender()},()=>{});
   db.doc('meta/staff').onSnapshot(s=>{const l=s.exists&&s.data().list;STAFF=Array.isArray(l)?l.filter(x=>x&&x.n):null;applyStaff(STAFF||DEFAULT_STAFF);requestRender(true);if(ad.on&&!ad.busy)adRender()},()=>{});
   db.doc('meta/ranks').onSnapshot(s=>{RANK_SAVED=s.exists&&s.data().map&&typeof s.data().map==='object'?s.data().map:null;requestRender()},()=>{});
   db.doc('meta/sections').onSnapshot(s=>{SEC_LIST=s.exists&&Array.isArray(s.data().list)?s.data().list:null;requestRender()},()=>{});
@@ -1815,11 +1826,11 @@ function lvRender(){
     const ent={};LEAVE.forEach(e=>{if(e.d.slice(0,7)!==Y+'-'+String(lv.m).padStart(2,'0'))return;if(!vis.has(e.w)&&(lv.dept||lv.who))return;(ent[+e.d.slice(8)]=ent[+e.d.slice(8)]||[]).push(e)});
     let cells='';for(let i=0;i<Math.ceil((pad+days)/7)*7;i++){const d=i-pad+1;if(i%7===0)cells+='<tr>';
       if(d<1||d>days)cells+='<td class="out"></td>';else{const D=Y+'-'+String(lv.m).padStart(2,'0')+'-'+String(d).padStart(2,'0'),wd=i%7;
-        const es=(ent[d]||[]).sort((a,b)=>byRank(a.w,b.w)).map(e=>{const can=lvCan(e.w),tag=e.r||(e.t==='연차'?'연차':e.t);return `<span class="lv-e${e.t==='연차'?'':' h'}${can?'':' ro'}" style="--gc:var(--${deptCls(deptOf(e.w))})" data-lvdel="${esc(e.w+'|'+e.d)}" title="${esc(nm(e.w)+' · '+e.t+(e.p?' · 선사용':'')+(e.r?' · '+e.r:''))}${can?' — 클릭하면 삭제':''}">${esc(e.w)}${e.p?' ·선':''}<em>${esc(tag)}</em></span>`}).join('');
+        const es=(ent[d]||[]).sort((a,b)=>byRank(a.w,b.w)).map(e=>{const can=lvCan(e.w),tag=e.r||(e.t==='연차'?'연차':e.t);return `<span class="lv-e${e.t==='연차'?'':' h'}${can?' ed':''}" style="--gc:var(--${deptCls(deptOf(e.w))})" data-lvdel="${esc(e.w+'|'+e.d)}" title="${esc(nm(e.w)+' · '+e.t+(e.p?' · 선사용':'')+(e.r?' · '+e.r:''))}${can?' — 눌러서 수정·삭제':''}"><i class="dot"></i><span class="nm">${esc(e.w)}${e.p?' ·선':''}</span><em>${esc(tag)}</em></span>`}).join('');
         const nEnt=(ent[d]||[]).length;
         cells+=`<td class="${wd===0?'sun':wd===6?'sat':''}${D===iso(TODAY)?' today':''}${D===lv.date?' sel':''}" data-lvday="${D}"><span class="dn"><i>${d}</i>${nEnt>1?`<small>${nEnt}명</small>`:''}</span>${es}</td>`}
       if(i%7===6)cells+='</tr>'}
-    body=`<div class="lv-box"><table class="lv-cal"><thead><tr>${['일','월','화','수','목','금','토'].map((x,i)=>`<th class="${i===0?'sun':i===6?'sat':''}">${x}</th>`).join('')}</tr></thead><tbody>${cells}</tbody></table></div><p class="lv-leg">연차 <b>진한 태그</b> / 반차 <span style="color:#2f7fd0"><b>파란 태그</b></span> · 칩 왼쪽 띠는 부서 색 · 날짜를 누르면 등록 날짜로 선택되고, 항목을 누르면 삭제(본인 것 또는 관리자)됩니다.</p>`}
+    body=`<div class="lv-box"><table class="lv-cal"><colgroup><col class="we"><col class="wd"><col class="wd"><col class="wd"><col class="wd"><col class="wd"><col class="we"></colgroup><thead><tr>${['일','월','화','수','목','금','토'].map((x,i)=>`<th class="${i===0?'sun':i===6?'sat':''}">${x}</th>`).join('')}</tr></thead><tbody>${cells}</tbody></table></div><p class="lv-leg">연차 <b>진한 태그</b> / 반차 <span style="color:#2f7fd0"><b>파란 태그</b></span> · 칩 앞 점은 부서 색 · 날짜를 누르면 등록 날짜로 선택되고, 이름 칩을 누르면 수정·삭제 창이 열립니다(본인 것 또는 관리자).</p>`}
   let listHtml='';
   if(lv.list){const rows=[...LEAVE.values()].filter(e=>+e.d.slice(0,4)===Y&&people.includes(e.w)).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:byRank(a.w,b.w));
     listHtml=`<div class="lv-box"><table class="lv-t" style="min-width:0"><thead><tr><th>날짜</th><th>이름</th><th>종류</th><th>사유</th><th>구분</th><th>등록자</th><th class="no-print"></th></tr></thead><tbody>${rows.map(e=>`<tr><td>${e.d.slice(5).replace('-','.')} (${WD[new Date(e.d+'T00:00:00').getDay()]})</td><td class="n">${esc(nm(e.w))}</td><td>${esc(e.t)}</td><td>${esc(e.r)}</td><td>${e.p?'선사용':''}</td><td>${esc(e.b)}</td><td class="no-print">${lvCan(e.w)?`<button class="lv-btn" data-lvdel="${esc(e.w+'|'+e.d)}">삭제</button>`:''}</td></tr>`).join('')||'<tr><td colspan="7" class="z" style="padding:24px">등록된 연차가 없습니다</td></tr>'}</tbody></table></div>`}
@@ -1830,7 +1841,7 @@ function lvRender(){
     <select id="lvDept" aria-label="부서"><option value="">- 부서 -</option>${DEPTS.map(d=>`<option${d===lv.dept?' selected':''}>${esc(d)}</option>`).join('')}</select>
     <select id="lvWho" aria-label="이름"><option value="">- 이름 -</option>${all.filter(w=>!lv.dept||deptOf(w)===lv.dept).map(w=>`<option value="${esc(w)}"${w===lv.who?' selected':''}>${esc(nm(w))}</option>`).join('')}</select>
     <span class="lv-sp"></span><button type="button" class="lv-btn no-print" id="lvList">${lv.list?'전체내역 닫기':'연차 전체내역보기'}</button><button type="button" class="lv-btn solid no-print" id="lvPrint">출력하기</button></div>
-    ${form}${body}${listHtml}`;
+    ${form}${body}${listHtml}${lvEditModal()}`;
   if(fk){const n=document.getElementById(fk);if(n&&n.focus)try{n.focus()}catch(e){}}}
 document.addEventListener('click',e=>{if(!lv.on)return;const t=e.target,c=t.closest&&t.closest.bind(t);if(!c)return;
   if(c('#lvBack')){lvClose();return}
@@ -1838,9 +1849,16 @@ document.addEventListener('click',e=>{if(!lv.on)return;const t=e.target,c=t.clos
   if(c('#lvList')){lv.list=!lv.list;lvRender();return}
   const v=c('[data-lvv]');if(v){lv.view=v.dataset.lvv;lvRender();return}
   const mm=c('[data-lvm]');if(mm){lv.view='cal';lv.m=+mm.dataset.lvm;lvRender();return}
-  const del=c('[data-lvdel]');if(del){const [w,d]=del.dataset.lvdel.split('|'),en=LEAVE.get(w+'|'+d);if(!en)return;
-    if(!lvCan(w)){toast('본인 연차만 삭제할 수 있습니다');return}
-    if(confirm(`${nm(w)} ${d.slice(5).replace('-','/')} ${en.t}${en.r?' ('+en.r+')':''} 을(를) 삭제할까요?`))lvWrite({[d.slice(0,4)]:{[lvKey(w,d)]:null}});return}
+  const del=c('[data-lvdel]');if(del){const [w,d]=del.dataset.lvdel.split('|');if(!LEAVE.get(w+'|'+d))return;
+    if(!lvCan(w)){toast('본인 연차만 수정·삭제할 수 있습니다');return}
+    lv.edit=w+'|'+d;lvRender();return}
+  if(c('[data-lvmodx]')||(t.classList&&t.classList.contains('lv-mod'))){lv.edit='';lvRender();return}
+  if(c('[data-lvsave]')&&lv.edit){const [w,d]=lv.edit.split('|'),en=LEAVE.get(w+'|'+d);if(!en||!isAdmin())return;
+    const tt=$('#lvEdT').value,rr=$('#lvEdR').value.trim();lv.edit='';
+    lvWrite({[d.slice(0,4)]:{[lvKey(w,d)]:Object.assign({t:tt,b:en.b||myId},rr?{r:rr}:{},en.p?{p:true}:{})}});toast('수정했습니다');return}
+  if(c('[data-lvdelok]')&&lv.edit){const [w,d]=lv.edit.split('|'),en=LEAVE.get(w+'|'+d);if(!en||!lvCan(w))return;
+    if(!confirm(`${nm(w)} ${d.slice(5).replace('-','/')} ${en.t}${en.r?' ('+en.r+')':''} 을(를) 삭제할까요?`))return;
+    lv.edit='';lvWrite({[d.slice(0,4)]:{[lvKey(w,d)]:null}});toast('삭제했습니다');return}
   const day=c('[data-lvday]');if(day&&!c('.lv-e')){lv.date=day.dataset.lvday;lv.end='';lvRender()}});
 document.addEventListener('change',e=>{if(!lv.on)return;const t=e.target;
   if(t.id==='lvY'){lv.y=+t.value;lvRender()}else if(t.id==='lvM'){lv.m=+t.value;lvRender()}
@@ -1881,7 +1899,12 @@ function lvDlbl(ds){const a=[...ds].sort(),out=[];if(!a.length)return '';
   return out.join(', ')}
 const lvChip=r=>({p:'<span class="rq-c w">승인 대기</span>',o:`<span class="rq-c o">승인 · ${esc(r.dn||'')}</span>`,x:'<span class="rq-c x">반려</span>',c:'<span class="rq-c n">취소</span>'})[r.st]||'';
 const lvFmtN=n=>Number.isInteger(n)?String(n):n.toFixed(1);
-lv.tab='sheet';lv.rq={t:'연차',a:iso(TODAY),b:'',r:'',ex:[],msg:'',busy:false};lv.paperId='';
+function lvEditModal(){if(!lv.edit)return '';const [w,d]=lv.edit.split('|'),en=LEAVE.get(w+'|'+d);if(!en||!lvCan(w)){lv.edit='';return ''}
+  const ad=isAdmin();
+  return `<div class="lv-mod no-print"><div class="lv-mc"><h3>${esc(nm(w))}</h3><div class="sub">${lvMd(d)}${en.p?' · 선사용':''}</div>
+   ${ad?`<label>종류</label><select id="lvEdT">${LV_T.map(t=>`<option${t===en.t?' selected':''}>${t}</option>`).join('')}</select><label>사유 (선택)</label><input id="lvEdR" maxlength="30" value="${esc(en.r||'')}">`:`<label>종류</label><div>${esc(en.t)}${en.r?' · '+esc(en.r):''}</div><div class="sub" style="margin-top:10px">승인된 연차의 종류를 바꾸려면 삭제한 뒤 다시 신청하세요.</div>`}
+   <div class="btns"><button type="button" class="lv-btn danger" data-lvdelok>삭제</button><span class="lv-sp"></span><button type="button" class="lv-btn" data-lvmodx>닫기</button>${ad?'<button type="button" class="lv-btn solid" data-lvsave>저장</button>':''}</div></div></div>`}
+lv.edit='';lv.tab='sheet';lv.rq={t:'연차',a:iso(TODAY),b:'',r:'',ex:[],msg:'',busy:false};lv.paperId='';
 function lvRqDates(){const q=lv.rq;if(!q.a)return [];const ds=[];
   if(!q.b||q.b===q.a)ds.push(q.a);
   else if(q.b>q.a){for(let d=new Date(q.a+'T00:00:00');iso(d)<=q.b&&ds.length<61;d.setDate(d.getDate()+1)){if([0,6].includes(d.getDay()))continue;ds.push(iso(d))}}
@@ -1965,6 +1988,7 @@ document.addEventListener('change',e=>{if(!lv.on)return;const t=e.target;
   else if(t.id==='rqB'){lv.rq.b=t.value;lv.rq.ex=[];lvRender()}
   else if(t.id==='rqPaperSel'){lv.paperId=t.value;lvRender()}});
 document.addEventListener('input',e=>{if(e.target.id==='rqR')lv.rq.r=e.target.value});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lv.on&&lv.edit){lv.edit='';lvRender()}});
 /* 상단 메뉴(관리 ▾ / 인쇄 ▾) */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-mn]');document.querySelectorAll('.menu.open').forEach(m=>{if(!b||m!==b.parentElement)m.classList.remove('open')});if(b)b.parentElement.classList.toggle('open')});
 
