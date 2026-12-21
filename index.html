@@ -8,11 +8,11 @@
 <style id="pagecss">
 /* layout: 상단 요약 카드 → 탭(도서 목록 / 작업자별 / 체크포인트 / 입고예정 / 보류) → 표. 편집 모드에서 칸을 직접 고치고 모든 접속자에게 실시간 반영 */
 :root{--on-accent:#fff;--bg:#f6f7f9;--card:#fff;--ink:#1c2330;--sub:#5d6778;--line:#e1e5ec;--accent:#2457c5;--accent-bg:#e8effc;
---c-prog:#2457c5;--c-wait:#b7791f;--c-stock:#7a5fb0;--c-done:#2f855a;--c-step:#0f8a8a;--c-hold:#c0392b;--c-print:#8a93a3;--c-in:#b83280;--warn:#c0392b;--ok:#2f855a;--g1:#2e7d32;--g2:#5f7312;--g3:#c2410c;--g4:#be185d;--g5:#0e7490;--g0:#6d28d9;--gx:#5b6472}
+--c-prog:#2457c5;--c-wait:#b7791f;--c-stock:#7a5fb0;--c-done:#2f855a;--c-step:#0f8a8a;--c-hold:#c0392b;--c-print:#8a93a3;--c-in:#b83280;--warn:#c0392b;--ok:#2f855a;--g1:#2e7d32;--g2:#5f7312;--g3:#c2410c;--g4:#be185d;--g5:#0e7490;--g6:#4338ca;--g7:#1d4ed8;--g8:#8a5a00;--g0:#6d28d9;--gx:#5b6472}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--on-accent:#0b1220;--bg:#12151b;--card:#1a1f28;--ink:#e6e9ef;--sub:#99a3b3;--line:#2b323f;--accent:#7ea4f2;--accent-bg:#1f2b45;
---c-prog:#7ea4f2;--c-wait:#e0b050;--c-stock:#b79df0;--c-done:#6fcf97;--c-step:#58c6c6;--c-hold:#f08a7e;--c-print:#7d8696;--c-in:#f07fae;--warn:#f08a7e;--ok:#6fcf97;--g1:#7fd08a;--g2:#c3d86a;--g3:#fb923c;--g4:#f472b6;--g5:#22d3ee;--g0:#8b7cf6;--gx:#a3acba;color-scheme:dark}}
+--c-prog:#7ea4f2;--c-wait:#e0b050;--c-stock:#b79df0;--c-done:#6fcf97;--c-step:#58c6c6;--c-hold:#f08a7e;--c-print:#7d8696;--c-in:#f07fae;--warn:#f08a7e;--ok:#6fcf97;--g1:#7fd08a;--g2:#c3d86a;--g3:#fb923c;--g4:#f472b6;--g5:#22d3ee;--g6:#818cf8;--g7:#60a5fa;--g8:#d4a24c;--g0:#8b7cf6;--gx:#a3acba;color-scheme:dark}}
 :root[data-theme="dark"]{--on-accent:#0b1220;--bg:#12151b;--card:#1a1f28;--ink:#e6e9ef;--sub:#99a3b3;--line:#2b323f;--accent:#7ea4f2;--accent-bg:#1f2b45;
---c-prog:#7ea4f2;--c-wait:#e0b050;--c-stock:#b79df0;--c-done:#6fcf97;--c-step:#58c6c6;--c-hold:#f08a7e;--c-print:#7d8696;--c-in:#f07fae;--warn:#f08a7e;--ok:#6fcf97;--g1:#7fd08a;--g2:#c3d86a;--g3:#fb923c;--g4:#f472b6;--g5:#22d3ee;--g0:#8b7cf6;--gx:#a3acba;color-scheme:dark}
+--c-prog:#7ea4f2;--c-wait:#e0b050;--c-stock:#b79df0;--c-done:#6fcf97;--c-step:#58c6c6;--c-hold:#f08a7e;--c-print:#7d8696;--c-in:#f07fae;--warn:#f08a7e;--ok:#6fcf97;--g1:#7fd08a;--g2:#c3d86a;--g3:#fb923c;--g4:#f472b6;--g5:#22d3ee;--g6:#818cf8;--g7:#60a5fa;--g8:#d4a24c;--g0:#8b7cf6;--gx:#a3acba;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
@@ -198,7 +198,7 @@ body.jr-open #bEditFab,body.ad-open #bEditFab,body.lv-open #bEditFab{display:non
 .pdept small{font-weight:500;color:var(--sub);margin-left:8px;font-size:12px}
 @media print{.pdept.pb,.wgroup.pbk{break-before:page}.pdept{margin-top:0}}
 
-.g1{--g:var(--g1)}.g2{--g:var(--g2)}.g3{--g:var(--g3)}.g4{--g:var(--g4)}.g5{--g:var(--g5)}.gx{--g:var(--gx)}
+.g1{--g:var(--g1)}.g2{--g:var(--g2)}.g3{--g:var(--g3)}.g4{--g:var(--g4)}.g5{--g:var(--g5)}.g6{--g:var(--g6)}.g7{--g:var(--g7)}.g8{--g:var(--g8)}.gx{--g:var(--gx)}
 .wgroup h2{font-size:16px;margin:20px 0 12px;padding:8px 12px;border-left:6px solid var(--g);background:color-mix(in srgb,var(--g) 13%,var(--card));border-radius:6px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 .wgroup .card{border-top:3px solid var(--g)}
 .wgroup .card.idle{border-top:3px dashed var(--g)}
@@ -215,7 +215,7 @@ body.jr-open #bEditFab,body.ad-open #bEditFab,body.lv-open #bEditFab{display:non
 .card.idle .lbl{padding:2px 0}
 @page{size:A4 landscape;margin:10mm}
 @media print{
-  :root:root:root{--bg:#fff;--card:#fff;--ink:#000;--sub:#444;--line:#bbb;--accent:#1b3f94;--accent-bg:#fff;--c-prog:#2457c5;--c-wait:#b7791f;--c-stock:#7a5fb0;--c-done:#2f855a;--c-step:#0f8a8a;--c-hold:#c0392b;--c-print:#8a93a3;--c-in:#b83280;--warn:#c0392b;--g1:#2e7d32;--g2:#5f7312;--g3:#c2410c;--g4:#be185d;--g5:#0e7490;--g0:#6d28d9;--gx:#5b6472}
+  :root:root:root{--bg:#fff;--card:#fff;--ink:#000;--sub:#444;--line:#bbb;--accent:#1b3f94;--accent-bg:#fff;--c-prog:#2457c5;--c-wait:#b7791f;--c-stock:#7a5fb0;--c-done:#2f855a;--c-step:#0f8a8a;--c-hold:#c0392b;--c-print:#8a93a3;--c-in:#b83280;--warn:#c0392b;--g1:#2e7d32;--g2:#5f7312;--g3:#c2410c;--g4:#be185d;--g5:#0e7490;--g6:#4338ca;--g7:#1d4ed8;--g8:#8a5a00;--g0:#6d28d9;--gx:#5b6472}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{font-size:10px;background:#fff;padding:0}
   #dock,header,.kpis,.tabs,.bar,.banner,.note,.no-print,.act,#toast,#histBack,#secBack,#rkBack,#prBack{display:none!important}
@@ -898,7 +898,10 @@ const ORG=[
  ['출판1부 한글편집팀',['유은아','김우진','이혜숙'],'g2'],
  ['출판2부',['이미향','김희현'],'g3'],
  ['디자인부',['이연주','김진혜','강현희','박지은','정은진','방지예'],'g4'],
- ['영업마케팅부',['정경민','이은혜','이정현','서미래','김다인'],'g5']];
+ ['영업마케팅부',['정경민','이은혜','이정현','서미래','김다인'],'g5'],
+ ['경영지원본부',['김동명'],'g6'],
+ ['관리부',['윤지연','김하림','김현정','김은영'],'g7'],
+ ['물류부',['장호준','이치훈','지경희','김동찬','양희','곽미화','이영지'],'g8']];
 const ORG_KNOWN=new Set(ORG.flatMap(g=>g[1]));
 /* 작업자 칸 구분: 담당자(편집) / 디자이너(조판·디자인).
    저장 필드: editors(담당자 배열), designers(디자이너 배열), workers(둘을 합친 전체 — 권한·필터·작업자별 화면이 계속 이 값을 씀).
@@ -1060,10 +1063,10 @@ function showTab(k){curTab=k;document.querySelectorAll('.tab').forEach(b=>b.clas
 $('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(b)showTab(b.dataset.t)};
 /* ===== 상단 고정(dock) ===== */
 (function(){const d=$('#dock'),b=$('#bDockT');if(!d||!b)return;
- let pref=lsGet('jp_dockmin');let min=pref===null?(innerHeight<760):pref==='1';
+ let pref=lsGet('jp_dockmin2');let min=pref===null?true:pref==='1'; /* 기본: 요약 카드·최근 수정 접힘 (펼치면 기억) */
  const set=m=>{min=m;d.classList.toggle('min',m);b.textContent=m?'요약 펼치기':'요약 접기';b.setAttribute('aria-expanded',String(!m));fit()};
  const fit=()=>{const n=matchMedia('(max-width:700px)').matches;document.documentElement.style.setProperty('--dock-h',(n?$('#tabs').offsetHeight+8:d.offsetHeight)+'px')};
- b.onclick=()=>{set(!min);try{localStorage.setItem('jp_dockmin',min?'1':'0')}catch(e){}};
+ b.onclick=()=>{set(!min);try{localStorage.setItem('jp_dockmin2',min?'1':'0')}catch(e){}};
  if(window.ResizeObserver){const ro=new ResizeObserver(fit);ro.observe(d);ro.observe($('#tabs'))}addEventListener('resize',fit);
  set(min)})();
 
@@ -1448,7 +1451,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-addfor]');
 
 /* ---------- 직원 명부 (관리자가 대시보드에서 편집, meta/staff {list:[{n,d,r}]} — 없으면 기본 명단) ---------- */
 const DEPT_OTHER='기타 · 외주';
-const DEFAULT_STAFF=ORG.flatMap(([d,m])=>m.map(n=>({n,d,r:({'강선혜':'상무','차인태':'부장','신보용':'차장','이미향':'부장','김희현':'사원','정지연':'대리','정경민':'차장','이은혜':'대리','이정현':'대리','서미래':'대리','김다인':'사원'})[n]||''})));
+const DEFAULT_STAFF=ORG.flatMap(([d,m])=>m.map(n=>({n,d,r:({'강선혜':'상무','차인태':'부장','신보용':'차장','이미향':'부장','김희현':'사원','정지연':'대리','정경민':'차장','이은혜':'대리','이정현':'대리','서미래':'대리','김다인':'사원','김동명':'전무','윤지연':'부장','김하림':'차장','김현정':'과장','김은영':'대리','장호준':'부장','이치훈':'과장','지경희':'대리','김동찬':'대리','양희':'주임','곽미화':'사원','이영지':'사원'})[n]||''})));
 function applyStaff(list){
   ORG.forEach(g=>{g[1].length=0;list.filter(x=>x.d===g[0]).forEach(x=>{if(!g[1].includes(x.n))g[1].push(x.n)})});
   STAFF_RANK={};list.forEach(x=>{STAFF_RANK[x.n]=x.r||''});
@@ -1648,7 +1651,7 @@ const jr={on:false,date:iso(TODAY),who:'',all:false,scroll:0,dept:'',pset:null,m
 const jrIn=w=>jr.pset?jr.pset.has(deptOf(w)):(!jr.dept||deptOf(w)===jr.dept);
 const jrDeptLbl=()=>jr.pset?[...jr.pset].join('·'):jr.dept;
 const DEPTS=[...ORG.map(g=>g[0]),'기타 · 외주'];
-const RANK_DEFAULT={'강선혜':'상무','차인태':'부장','신보용':'차장','이미향':'부장','김희현':'사원','정지연':'대리','정경민':'차장','이은혜':'대리','이정현':'대리','서미래':'대리','김다인':'사원'};
+const RANK_DEFAULT={'강선혜':'상무','차인태':'부장','신보용':'차장','이미향':'부장','김희현':'사원','정지연':'대리','정경민':'차장','이은혜':'대리','이정현':'대리','서미래':'대리','김다인':'사원','김동명':'전무','윤지연':'부장','김하림':'차장','김현정':'과장','김은영':'대리','장호준':'부장','이치훈':'과장','지경희':'대리','김동찬':'대리','양희':'주임','곽미화':'사원','이영지':'사원'};
 let RANK_SAVED=null; /* 관리자가 저장한 직급 (meta/ranks → {map:{이름:직급}}) */
 let STAFF=null,STAFF_RANK={};
 const rankOf=w=>{if(STAFF)return STAFF_RANK[w]||'';const m=RANK_SAVED&&Object.prototype.hasOwnProperty.call(RANK_SAVED,w)?RANK_SAVED[w]:RANK_DEFAULT[w];return m||''};
@@ -1847,13 +1850,16 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 $('#bLv').onclick=()=>lvOpen();
 
 /* ---------- 연차 신청 · 상무 승인 (신청 기록: meta/lvreq_YYYY, 신청·승인·취소는 서버 함수 jp_lv_*) ---------- */
-const LV_APPROVERS=['강선혜','차인태'];
-const lvIsAp=()=>!!myId&&LV_APPROVERS.includes(myId);
-const lvApproverOf=w=>w==='강선혜'?'차인태':'강선혜';
+const LV_MGMT=['경영지원본부','관리부','물류부']; /* 경영지원본부 소속은 윤지연 부장이 승인(전무 대신), 그 외는 강선혜 상무. 차인태는 모두 대리 승인 */
+const lvApprs=w=>[LV_MGMT.includes(deptOf(w))?'윤지연':'강선혜','차인태'];
+const lvIsAp=()=>!!myId&&['강선혜','윤지연','차인태'].includes(myId);
+const lvCanAp=r=>!!myId&&r.w!==myId&&lvApprs(r.w).includes(myId);
+const lvApproverOf=w=>{const a=lvApprs(w);return a[0]===w?a[1]:a[0]};
+const lvHeadLbl=w=>LV_MGMT.includes(deptOf(w))?'전무':'상무';
 const WDK=['일','월','화','수','목','금','토'];
 const lvMd=s=>{const d=new Date(s+'T00:00:00');return (d.getMonth()+1)+'/'+d.getDate()+'('+WDK[d.getDay()]+')'};
 function lvReqs(){const a=[];REQY.forEach(doc=>Object.keys(doc).forEach(k=>{const v=doc[k];if(k.startsWith('r_')&&v&&typeof v==='object'&&Array.isArray(v.ds)&&v.ds.length)a.push(Object.assign({id:k.slice(2)},v))}));return a.sort((x,y)=>(y.ts||0)-(x.ts||0))}
-const lvPend=()=>lvReqs().filter(r=>r.st==='p'&&r.w!==myId);
+const lvPend=()=>lvReqs().filter(r=>r.st==='p'&&lvCanAp(r));
 const lvRDays=r=>r.ds.length*lvAmt(r.t);
 function lvDlbl(ds){const a=[...ds].sort(),out=[];if(!a.length)return '';
   const nextWd=x=>{const d=new Date(x+'T00:00:00');do d.setDate(d.getDate()+1);while([0,6].includes(d.getDay()));return iso(d)};
@@ -1884,10 +1890,10 @@ function lvPanelReq(){
     <div class="rq-f"><label>종류</label><div class="rq-seg">${LV_T.map(t=>`<button type="button" data-rqt="${t}" class="${q.t===t?'on':''}">${t}</button>`).join('')}</div></div>
     <div class="rq-two"><div class="rq-f"><label>시작일</label><input type="date" id="rqA" value="${q.a}"></div><div class="rq-f"><label>종료일 (여러 날일 때만)</label><input type="date" id="rqB" value="${q.b}" min="${q.a}"></div></div>
     <div class="rq-f"><label>사유 (선택)</label><input id="rqR" maxlength="60" value="${esc(q.r)}" placeholder="예: 가족 행사"></div>
-    <div class="rq-f"><label>결재란 (종이 양식과 같은 순서)</label><div class="rq-appr"><div class="${isBu?'me':''}"><small>부장</small><b>${isBu?'본인 제출':'해당 시 도장'}</b></div><div><small>상무 (승인)</small><b>${esc(ap)}${ap!=='강선혜'?' (대리)':''}</b></div><div><small>사장</small><b>도장</b></div></div></div>
+    <div class="rq-f"><label>결재란 (종이 양식과 같은 순서)</label><div class="rq-appr"><div class="${isBu?'me':''}"><small>부장</small><b>${isBu?'본인 제출':'해당 시 도장'}</b></div><div><small>${lvHeadLbl(myId)} (승인)</small><b>${esc(ap)}${rankOf(ap)?' '+esc(rankOf(ap)):''}</b></div><div><small>사장</small><b>도장</b></div></div></div>
     <button type="button" class="rq-go" id="rqGo"${q.busy||!use.length?' disabled':''}>${q.busy?'신청 중…':`신청하기 (${lvFmtN(days)}일${rem==null?'':' · 잔여 '+lvFmtN(rem)+'개 예상'})`}</button>
     ${rem!=null&&rem<0?'<div class="rq-msg">잔여 연차보다 많이 신청했습니다. (신청은 가능하며 승인자가 판단합니다)</div>':''}${q.msg?`<div class="rq-msg">${esc(q.msg)}</div>`:''}
-    <div class="rq-hint">신청하면 ${esc(ap)}${ap==='강선혜'?' 상무':' 부장'}에게 승인 대기로 표시됩니다. 승인되면 연차관리표와 업무일지 근태에 자동으로 반영됩니다.</div></div>
+    <div class="rq-hint">신청하면 ${esc(nm(ap))}에게 승인 대기로 표시됩니다. 승인되면 연차관리표와 업무일지 근태에 자동으로 반영됩니다.</div></div>
     <div class="rq-card"><h3>신청 날짜 (${use.length}일)</h3>
     ${ds.length?`<div class="rq-chips">${ds.map(d=>`<button type="button" data-rqx="${d}" class="${q.ex.includes(d)?'off':''}" title="눌러서 이 날짜 빼기/넣기">${lvMd(d)}</button>`).join('')}</div>`:'<div class="rq-sub">시작일을 선택하세요.</div>'}
     <div class="rq-hint">여러 날을 고르면 주말은 자동으로 빠집니다. <b>공휴일은 자동으로 빠지지 않으니</b> 해당 날짜 칩을 눌러 빼 주세요(취소선으로 바뀝니다).</div>
@@ -1898,20 +1904,20 @@ function lvPanelMine(){
   <div class="rq-hint">승인되면 연차관리표에 자동 기록됩니다. 승인된 연차를 바꾸려면 연차관리표에서 본인 연차를 삭제한 뒤 다시 신청하세요.</div></div>`}
 function lvPanelInbox(){
   if(!lvIsAp())return `<div class="rq-card"><div class="rq-sub">승인 권한이 없습니다.</div></div>`;
-  const all=lvReqs(),pend=all.filter(r=>r.st==='p'),done=all.filter(r=>r.st!=='p').slice(0,20);
+  const all=lvReqs().filter(r=>lvApprs(r.w).includes(myId)),pend=all.filter(r=>r.st==='p'&&r.w!==myId),done=all.filter(r=>r.st!=='p').slice(0,20);
   const row=r=>{const Y=+r.ds[0].slice(0,4),I=lvInfo(r.w,Y),days=lvRDays(r),own=r.w===myId,ov=lvOverlap(r.w,r.ds);
-    return `<tr><td><b>${esc(nm(r.w))}</b><div class="rq-sub">${esc(deptOf(r.w))}</div></td><td>${esc(r.t)}</td><td>${esc(lvDlbl(r.ds))}${r.r?`<div class="rq-sub">${esc(r.r)}</div>`:''}</td><td>${lvFmtN(days)}일</td><td>${I.rem==null?'–':lvFmtN(I.rem)+' → <b>'+lvFmtN(I.rem-days)+'</b>'}</td><td>${ov.length?`<span style="color:#c77700;font-weight:700">${esc(ov.join(' / '))}</span>`:'<span class="rq-sub">없음</span>'}</td><td>${own?'<span class="rq-sub">본인 신청은 다른 승인자가 처리</span>':`<div class="rq-ib"><button type="button" class="rq-b ok" data-rqok="${r.id}">승인</button><button type="button" class="rq-b no" data-rqno="${r.id}">반려</button></div>`}</td></tr>`};
-  return `<div class="rq-card"><h3>승인함 <span class="rq-c ${pend.length?'w':'n'}">대기 ${pend.length}</span> <span class="rq-sub" style="font-weight:500">— 승인자: 강선혜 상무 · 차인태 부장(대리 승인)</span></h3>${pend.length?`<table class="rq-t"><thead><tr><th>신청자</th><th>종류</th><th>기간</th><th>일수</th><th>잔여 → 승인 후</th><th>같은 부서 겹침</th><th></th></tr></thead><tbody>${pend.map(row).join('')}</tbody></table>`:'<div class="rq-sub">대기 중인 신청이 없습니다.</div>'}</div>
+    return `<tr><td><b>${esc(nm(r.w))}</b><div class="rq-sub">${esc(deptOf(r.w))}</div></td><td>${esc(r.t)}</td><td>${esc(lvDlbl(r.ds))}${r.r?`<div class="rq-sub">${esc(r.r)}</div>`:''}</td><td>${lvFmtN(days)}일</td><td>${I.rem==null?'–':lvFmtN(I.rem)+' → <b>'+lvFmtN(I.rem-days)+'</b>'}</td><td>${ov.length?`<span style="color:#c77700;font-weight:700">${esc(ov.join(' / '))}</span>`:'<span class="rq-sub">없음</span>'}</td><td>${`<div class="rq-ib"><button type="button" class="rq-b ok" data-rqok="${r.id}">승인</button><button type="button" class="rq-b no" data-rqno="${r.id}">반려</button></div>`}</td></tr>`};
+  return `<div class="rq-card"><h3>승인함 <span class="rq-c ${pend.length?'w':'n'}">대기 ${pend.length}</span> <span class="rq-sub" style="font-weight:500">— 내가 승인할 수 있는 신청만 표시됩니다</span></h3>${pend.length?`<table class="rq-t"><thead><tr><th>신청자</th><th>종류</th><th>기간</th><th>일수</th><th>잔여 → 승인 후</th><th>같은 부서 겹침</th><th></th></tr></thead><tbody>${pend.map(row).join('')}</tbody></table>`:'<div class="rq-sub">대기 중인 신청이 없습니다.</div>'}</div>
   ${done.length?`<div class="rq-card"><h3>최근 처리 내역</h3><table class="rq-t"><tbody>${done.map(r=>`<tr><td>${esc(nm(r.w))}</td><td>${esc(r.t)}</td><td>${esc(lvDlbl(r.ds))}</td><td>${lvChip(r)}${r.st==='x'&&r.rr?` <span class="rq-sub">"${esc(r.rr)}"</span>`:''}</td><td>${r.st==='o'?`<button type="button" class="rq-b" data-rqpaper="${r.id}">계획서</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:''}`}
 function lvPanelPaper(){
-  const list=lvReqs().filter(r=>r.st==='o'&&(lvIsAp()||isAdmin()||r.w===myId));
+  const list=lvReqs().filter(r=>r.st==='o'&&(lvApprs(r.w).includes(myId)||isAdmin()||r.w===myId));
   if(!list.length)return `<div class="rq-card"><div class="rq-sub">승인된 신청이 없습니다. 승인되면 여기서 종이 양식 그대로 출력할 수 있습니다.</div></div>`;
   const r=list.find(x=>x.id===lv.paperId)||list[0],y=r.ds[0].slice(0,4),rk=rankOf(r.w)||'',half=r.t!=='연차';
   const dt=r.ts?new Date(r.ts):new Date(),sub=`${dt.getFullYear()}년 ${dt.getMonth()+1}월 ${dt.getDate()}일`;
   const dn=r.dt?new Date(r.dt):null,dnT=dn?String(dn.getMonth()+1).padStart(2,'0')+'.'+String(dn.getDate()).padStart(2,'0'):'';
   return `<div class="rq-card"><h3 class="no-print">승인된 계획서 <select id="rqPaperSel" style="margin-left:8px;border:1px solid var(--line);border-radius:8px;padding:4px 8px;font:inherit">${list.map(x=>`<option value="${x.id}"${x.id===r.id?' selected':''}>${esc(nm(x.w))} · ${esc(lvDlbl(x.ds))} · ${esc(x.t)}</option>`).join('')}</select><button type="button" class="rq-b" style="float:right" id="rqPrint">인쇄 · PDF 저장</button></h3>
   <div class="paper"><div class="top"><h4><span class="${half?'':'ci'}">연차</span>/<span class="${half?'ci':''}">반차</span> 계획서</h4>
-   <table class="sgn"><tr><th>부장</th><th>상무</th><th>사장</th></tr><tr><td>${rk==='부장'?`<span class="stamp g">${esc(r.w)}<br>제출</span>`:''}</td><td><span class="stamp">${esc(r.dn||'')}<br>${dnT}</span></td><td></td></tr></table></div>
+   <table class="sgn"><tr><th>부장</th><th>${lvHeadLbl(r.w)}</th><th>사장</th></tr><tr><td>${rk==='부장'?`<span class="stamp g">${esc(r.w)}<br>제출</span>`:''}</td><td><span class="stamp">${esc(r.dn||'')}<br>${dnT}</span></td><td></td></tr></table></div>
    <table class="ft"><tr><td class="k">소속부서</td><td colspan="3">${esc(deptOf(r.w))}</td></tr>
     <tr><td class="k">직 위</td><td style="width:34%">${esc(rk)}</td><td class="k">성 명</td><td>${esc(r.w)}</td></tr>
     <tr><td class="k">기 간</td><td colspan="3">${y}년 ${esc(lvDlbl(r.ds))} · ${esc(r.t)} ${lvFmtN(lvRDays(r))}일</td></tr>
