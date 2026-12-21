@@ -260,18 +260,31 @@ body.lv-open>#dock,body.lv-open>.wrap,body.lv-open>#jr,body.lv-open>#ad{display:
 .lv-t .z{color:var(--sub)}
 .lv-set{margin-top:14px;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:18px}.lv-set h3{margin:0 0 4px;font-size:15px}.lv-set p{margin:0 0 8px;font-size:12px;color:var(--sub);line-height:1.5}
 .lv-set table{border-collapse:collapse;width:100%;font-size:13px}.lv-set td,.lv-set th{padding:5px 8px;border-top:1px solid var(--line);text-align:left;white-space:nowrap}.lv-set th{font-size:11.5px;color:var(--sub);border-top:0}.lv-set input{font:inherit;font-size:13px;padding:4px 7px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:inherit;width:130px}.lv-set input[type=number]{width:84px}
-.lv-cal{width:100%;border-collapse:collapse;table-layout:fixed;min-width:760px}.lv-cal th{background:#c9ccd3;color:#222;font-size:13px;padding:6px;border:1px solid var(--line)}
-.lv-cal td{vertical-align:top;border:1px solid var(--line);height:112px;padding:0;cursor:pointer}.lv-cal td:hover{background:color-mix(in srgb,var(--accent) 5%,var(--card))}
-.lv-cal td.today{background:#d4f1f7}.lv-cal td.sel{outline:2px solid var(--accent);outline-offset:-2px}.lv-cal td.out{background:color-mix(in srgb,var(--line) 35%,var(--card));cursor:default}
-.lv-cal .dn{display:block;padding:2px 7px;font-size:13px;font-weight:700;background:color-mix(in srgb,var(--line) 70%,var(--card))}.lv-cal .sun .dn,.lv-cal .sun{color:#e02a2a}.lv-cal .sat .dn{color:#2a47e0}
-.lv-e{display:block;font-size:12.5px;padding:2px 7px;color:var(--ink,inherit);cursor:pointer}.lv-e.h{color:#2538d9}.lv-e:hover{text-decoration:line-through}.lv-e.ro:hover{text-decoration:none;cursor:default}
+.lv-box:has(.lv-cal){padding:8px 10px 12px;border-radius:20px}
+.lv-cal{width:100%;border-collapse:separate;border-spacing:6px;table-layout:fixed;min-width:760px}
+.lv-cal th{background:transparent;color:var(--sub);font-size:12.5px;font-weight:800;letter-spacing:.06em;padding:6px 0 2px;border:0;text-align:center}
+.lv-cal th.sun{color:#e5484d}.lv-cal th.sat{color:#3b6fd9}
+.lv-cal td{vertical-align:top;border:1px solid var(--line);border-radius:14px;height:112px;padding:6px 6px 8px;cursor:pointer;background:var(--card);transition:box-shadow .15s,transform .15s,border-color .15s}
+.lv-cal td:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:0 6px 16px -8px rgba(30,50,110,.35);transform:translateY(-1px)}
+.lv-cal td.out{background:transparent;border-color:transparent;cursor:default;box-shadow:none;transform:none}
+.lv-cal td.today{background:color-mix(in srgb,var(--accent) 7%,var(--card));border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.lv-cal td.sel{outline:2px solid var(--accent);outline-offset:-2px}
+.lv-cal .dn{display:flex;align-items:center;margin:0 0 4px;font-size:13px;font-weight:800;color:var(--ink)}
+.lv-cal .dn i{font-style:normal;min-width:24px;height:24px;line-height:24px;text-align:center;border-radius:99px;padding:0 4px}
+.lv-cal td.today .dn i{background:var(--accent);color:#fff}
+.lv-cal .sun .dn i{color:#e5484d}.lv-cal .sat .dn i{color:#3b6fd9}.lv-cal td.today .dn i{color:#fff!important}
+.lv-cal .dn small{margin-left:auto;font-size:11px;color:var(--sub);font-weight:700}
+.lv-e{display:flex;align-items:center;gap:5px;font-size:12.5px;line-height:1.25;padding:3px 7px 3px 6px;margin:0 0 3px;border-radius:9px;color:var(--ink,inherit);cursor:pointer;border-left:3px solid var(--gc,var(--accent));background:color-mix(in srgb,#0f8a8a 11%,var(--card));font-weight:600;transition:background .12s}
+.lv-e em{font-style:normal;margin-left:auto;font-size:10.5px;font-weight:800;padding:0 6px;border-radius:99px;background:#16324a;color:#fff;white-space:nowrap}
+.lv-e.h{background:color-mix(in srgb,#2f7fd0 12%,var(--card))}.lv-e.h em{background:#2f7fd0}
+.lv-e:not(.ro):hover{background:color-mix(in srgb,#e5484d 14%,var(--card));text-decoration:line-through}.lv-e.ro:hover{text-decoration:none;cursor:default}
 .lv-leg{font-size:12px;color:var(--sub)}.lv-leg b{font-weight:600}
 @media(max-width:760px){.lv-hero h2{font-size:18px}}
 @media print{
  body.lv-open{background:#fff!important;color:#111;padding:0}#lv{--card:#fff;--line:#c9ced8;--sub:#555;color:#111;padding:0;max-width:none}
  #lv .no-print,.lv-form,.lv-set{display:none!important}.lv-hero{border:0;padding:0 0 6px}.lv-box{border-radius:0;overflow:visible;margin-top:6px}
  .lv-t{min-width:0;font-size:10.5px}.lv-t th{position:static;background:#444!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.lv-t td{padding:3px 4px}.lv-t td.tot,.lv-t td.rem{-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .lv-cal{min-width:0}.lv-cal td{height:90px}.lv-e{font-size:10.5px}
+ .lv-cal{min-width:0;border-spacing:3px}.lv-cal td{height:90px;border-radius:6px;padding:3px 4px}.lv-e,.lv-e em,.lv-cal th,.lv-cal td{-webkit-print-color-adjust:exact;print-color-adjust:exact}.lv-e{font-size:10.5px}
 }
 .admbtn:hover{transform:translateY(-1px)}
 .admbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -1802,10 +1815,11 @@ function lvRender(){
     const ent={};LEAVE.forEach(e=>{if(e.d.slice(0,7)!==Y+'-'+String(lv.m).padStart(2,'0'))return;if(!vis.has(e.w)&&(lv.dept||lv.who))return;(ent[+e.d.slice(8)]=ent[+e.d.slice(8)]||[]).push(e)});
     let cells='';for(let i=0;i<Math.ceil((pad+days)/7)*7;i++){const d=i-pad+1;if(i%7===0)cells+='<tr>';
       if(d<1||d>days)cells+='<td class="out"></td>';else{const D=Y+'-'+String(lv.m).padStart(2,'0')+'-'+String(d).padStart(2,'0'),wd=i%7;
-        const es=(ent[d]||[]).sort((a,b)=>byRank(a.w,b.w)).map(e=>{const can=lvCan(e.w);return `<span class="lv-e${e.t==='연차'?'':' h'}${can?'':' ro'}" data-lvdel="${esc(e.w+'|'+e.d)}" title="${esc(nm(e.w)+' · '+e.t+(e.p?' · 선사용':'')+(e.r?' · '+e.r:''))}${can?' — 클릭하면 삭제':''}">${esc(e.w)} (${esc(e.r||e.t)})${e.p?' ·선':''}</span>`}).join('');
-        cells+=`<td class="${wd===0?'sun':wd===6?'sat':''}${D===iso(TODAY)?' today':''}${D===lv.date?' sel':''}" data-lvday="${D}"><span class="dn">${d} 일</span>${es}</td>`}
+        const es=(ent[d]||[]).sort((a,b)=>byRank(a.w,b.w)).map(e=>{const can=lvCan(e.w),tag=e.r||(e.t==='연차'?'연차':e.t);return `<span class="lv-e${e.t==='연차'?'':' h'}${can?'':' ro'}" style="--gc:var(--${deptCls(deptOf(e.w))})" data-lvdel="${esc(e.w+'|'+e.d)}" title="${esc(nm(e.w)+' · '+e.t+(e.p?' · 선사용':'')+(e.r?' · '+e.r:''))}${can?' — 클릭하면 삭제':''}">${esc(e.w)}${e.p?' ·선':''}<em>${esc(tag)}</em></span>`}).join('');
+        const nEnt=(ent[d]||[]).length;
+        cells+=`<td class="${wd===0?'sun':wd===6?'sat':''}${D===iso(TODAY)?' today':''}${D===lv.date?' sel':''}" data-lvday="${D}"><span class="dn"><i>${d}</i>${nEnt>1?`<small>${nEnt}명</small>`:''}</span>${es}</td>`}
       if(i%7===6)cells+='</tr>'}
-    body=`<div class="lv-box"><table class="lv-cal"><thead><tr>${['일','월','화','수','목','금','토'].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${cells}</tbody></table></div><p class="lv-leg">연차 <b>검은색</b> / 반차 <span style="color:#2538d9"><b>파란색</b></span> · 날짜를 누르면 등록 날짜로 선택되고, 항목을 누르면 삭제(본인 것 또는 관리자)됩니다.</p>`}
+    body=`<div class="lv-box"><table class="lv-cal"><thead><tr>${['일','월','화','수','목','금','토'].map((x,i)=>`<th class="${i===0?'sun':i===6?'sat':''}">${x}</th>`).join('')}</tr></thead><tbody>${cells}</tbody></table></div><p class="lv-leg">연차 <b>진한 태그</b> / 반차 <span style="color:#2f7fd0"><b>파란 태그</b></span> · 칩 왼쪽 띠는 부서 색 · 날짜를 누르면 등록 날짜로 선택되고, 항목을 누르면 삭제(본인 것 또는 관리자)됩니다.</p>`}
   let listHtml='';
   if(lv.list){const rows=[...LEAVE.values()].filter(e=>+e.d.slice(0,4)===Y&&people.includes(e.w)).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:byRank(a.w,b.w));
     listHtml=`<div class="lv-box"><table class="lv-t" style="min-width:0"><thead><tr><th>날짜</th><th>이름</th><th>종류</th><th>사유</th><th>구분</th><th>등록자</th><th class="no-print"></th></tr></thead><tbody>${rows.map(e=>`<tr><td>${e.d.slice(5).replace('-','.')} (${WD[new Date(e.d+'T00:00:00').getDay()]})</td><td class="n">${esc(nm(e.w))}</td><td>${esc(e.t)}</td><td>${esc(e.r)}</td><td>${e.p?'선사용':''}</td><td>${esc(e.b)}</td><td class="no-print">${lvCan(e.w)?`<button class="lv-btn" data-lvdel="${esc(e.w+'|'+e.d)}">삭제</button>`:''}</td></tr>`).join('')||'<tr><td colspan="7" class="z" style="padding:24px">등록된 연차가 없습니다</td></tr>'}</tbody></table></div>`}
@@ -1941,7 +1955,7 @@ document.addEventListener('click',async e=>{if(!lv.on)return;const c=e.target.cl
     q.busy=true;q.msg='';lvRender();
     const ok=await lvRpc('jp_lv_submit',{p_t:q.t,p_ds:use,p_r:q.r.trim()},'신청했습니다 — 승인 대기');
     q.busy=false;if(ok){lv.rq={t:'연차',a:iso(TODAY),b:'',r:'',ex:[],msg:'',busy:false};lv.tab='mine'}else q.msg='신청하지 못했습니다. 잠시 후 다시 시도하세요.';lvRender();return}
-  const cn=c('[data-rqcancel]');if(cn){if(!confirm('이 신청을 취소할까요?'))return;await lvRpc('jp_lv_cancel',{p_id:cn.dataset.rqcancel},'취소했습니다');lvRender();return}
+  const cn=c('[data-rqcancel]');if(cn){if(!confirm('이 신청을 취소할까요? 취소하면 신청 기록이 완전히 삭제됩니다.'))return;await lvRpc('jp_lv_cancel',{p_id:cn.dataset.rqcancel},'취소했습니다');lvRender();return}
   const ok=c('[data-rqok]');if(ok){await lvRpc('jp_lv_decide',{p_id:ok.dataset.rqok,p_ok:true,p_rr:''},'승인했습니다 — 연차관리표에 반영됨');lvRender();return}
   const no=c('[data-rqno]');if(no){const rr=prompt('반려 사유를 한 줄 적어 주세요 (신청자에게 표시됩니다)');if(rr===null)return;await lvRpc('jp_lv_decide',{p_id:no.dataset.rqno,p_ok:false,p_rr:rr},'반려했습니다');lvRender();return}
   const pp=c('[data-rqpaper]');if(pp){lv.paperId=pp.dataset.rqpaper;lv.tab='paper';lvRender();return}
