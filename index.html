@@ -371,6 +371,9 @@ body.ad-open>#dock,body.ad-open>.wrap,body.ad-open>#jr,body.ad-open>#lv{display:
 .ad-panel .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
 /* ===== 상단 정돈 (A안) ===== */
 #dock>header{display:block;padding:10px 0 4px}
+#dock .mthbtn{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 15px;border-radius:12px;background:linear-gradient(135deg,#0b5f63,#0f8a8a 60%,#2aa7a0);color:#fff;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap;box-shadow:0 3px 10px rgba(15,138,138,.28);transition:transform .12s,box-shadow .12s}
+#dock .mthbtn:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(15,138,138,.38)}
+#dock .hl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 #dock .hr1{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 #dock .hr2{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
 #dock .hr1 .status{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--sub)}
@@ -628,6 +631,7 @@ button.jr-tg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <header class="no-print">
   <div class="hr1">
     <div class="hl">
+    <a class="mthbtn" id="bMth" href="https://mth-chi.vercel.app/" title="월간계획서로 이동"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M7.5 14h2M11 14h2M14.5 14h2M7.5 17.5h2M11 17.5h2"/></svg><span>월간계획서</span></a>
     <h1><button type="button" id="bHome" class="home" title="홈으로 (처음 화면)" aria-label="홈으로 (처음 화면)"><span class="hico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5a.5.5 0 0 0 .5.5h4v-6h4v6h4a.5.5 0 0 0 .5-.5V10"/></svg></span><span id="ttl">주간계획서</span><span class="hlbl">홈</span></button></h1>
     <button type="button" class="admbtn" id="bAdm" hidden title="관리자 전용 대시보드"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>관리자 대시보드</span></button>
   </div>
@@ -919,7 +923,7 @@ const stepsLine=(r,eb)=>{const t=stepTags(r);if(!eb)return t?`<div class="stp">$
 const ORDER=['진행중','대기','원고입고','단계완료','재고대기','보류','인쇄완료'];
 const ORG=[
  ['도서출판본부',['강선혜'],'g0'],
- ['출판1부',['차인태','신보용','권윤주','김지혜','김진영','박온누리','윤소연','백혜림','정지연','임한나','김예민'],'g1'],
+ ['출판1부',['차인태','신보용','권윤주','김지혜','김진영','박온누리','윤소연','백혜림','정지연','임한나','김예민','이가영'],'g1'],
  ['출판1부 한글편집팀',['유은아','김우진','이혜숙'],'g2'],
  ['출판2부',['이미향','김희현'],'g3'],
  ['디자인부',['이연주','김진혜','강현희','박지은','정은진','방지예'],'g4'],
