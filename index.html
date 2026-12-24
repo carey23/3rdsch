@@ -1914,6 +1914,25 @@ function lvOpen(o){lv.tab=(o&&o.tab)||'sheet';if(jr.on)jrClose();if(ad.on)adClos
   if(o&&o.who)lv.target=o.who;if(!lv.target||(!isAdmin()&&lv.target!==myId))lv.target=myId||'';
   document.body.classList.add('lv-open');$('#lv').hidden=false;window.scrollTo(0,0);lvRender()}
 function lvClose(){lv.on=false;document.body.classList.remove('lv-open');$('#lv').hidden=true;window.scrollTo(0,lv.scroll||0)}
+function lvMonBody(Y,M,people){
+  const ym=Y+'-'+String(M).padStart(2,'0'),COLS=['오전반차','오후반차','연차'],fm=n=>Number.isInteger(n)?String(n):n.toFixed(1);
+  const use={};LEAVE.forEach(e=>{if(e.d.slice(0,7)!==ym)return;const a=use[e.w]=use[e.w]||{};(a[e.t]=a[e.t]||[]).push(e.d)});
+  const dd=a=>[...a].sort().map(d=>String(+d.slice(8))).join('·\u200b');
+  const cls={'오전반차':'var(--c-step)','오후반차':'var(--c-step)','연차':'var(--c-done)'};
+  let list=people.slice();const only=!!lv.only;if(only)list=list.filter(w=>use[w]);
+  const tot={'오전반차':0,'오후반차':0,'연차':0};let totAmt=0,last=null;const span=COLS.length+3;
+  const rows=list.map(w=>{const a=use[w]||{};COLS.forEach(f=>tot[f]+=(a[f]||[]).length);
+    const d=deptOf(w);let g='';if(d!==last){last=d;g=`<tr class="g" style="--gc:var(--${deptCls(d)})"><td colspan="${span}">${esc(d)}</td></tr>`}
+    const I=lvInfo(w,Y);const monAmt=COLS.reduce((n,f)=>n+(a[f]||[]).length*lvAmt(f),0);totAmt+=monAmt;
+    const badge=`<span class="lvc" title="${Y}년 연차 기준"><span class="t">휴가<b>${I.grant==null?'–':fm(I.grant)}개</b></span><span class="u${I.rem!=null&&I.rem<=0&&I.total>0?' hot':''}">사용<b>${fm(I.total)}개</b></span></span>`;
+    const remTxt=I.rem==null?'<span class="z">미입력</span>':`<b style="${I.rem<0?'color:#d9480f':''}">${fm(I.rem)}개</b>`;
+    return g+`<tr><td class="nm"><span class="nl">${esc(nm(w))}</span>${badge}</td>${COLS.map((f,i)=>{const n=(a[f]||[]).length;return `<td class="${i===0?'dv0':''} sk">${n?`<span class="n" style="--c:${cls[f]}">${n}</span><small>${dd(a[f])}일</small>`:'<span class="z">–</span>'}</td>`}).join('')}<td class="dv2 sk">${monAmt?`<b>${fm(monAmt)}개</b>`:'<span class="z">–</span>'}</td><td class="sk">${remTxt}</td></tr>`}).join('');
+  return `<div class="jr-abox"><h3>${M}월 휴가 현황 <small>칸 아래 숫자는 날짜 · 이름 옆 휴가는 ${Y}년 연차 전체/사용(반차 0.5일) · 남은 = 연차수 − 총 사용</small>
+    <label class="no-print" style="float:right;font-size:12.5px;font-weight:600;cursor:pointer"><input type="checkbox" id="lvOnly"${only?' checked':''}> 이 달 휴가자만 보기</label></h3>
+    <table class="jr-at"><thead><tr class="gh"><th rowspan="2">직원</th><th colspan="3" class="dv0 sk">${M}월 휴가</th><th rowspan="2" class="dv2">이달 사용</th><th rowspan="2">남은 연차</th></tr><tr>${COLS.map((f,i)=>`<th class="${i===0?'dv0':''} sk">${f}</th>`).join('')}</tr></thead>
+    <tbody>${rows||`<tr><td colspan="${span}" class="z" style="padding:30px;text-align:center">${only?'이 달에 휴가를 쓴 직원이 없습니다.':'표시할 직원이 없습니다.'}</td></tr>`}</tbody>
+    <tfoot><tr><td>합계</td>${COLS.map((f,i)=>`<td class="${i===0?'dv0':''} sk">${tot[f]||'<span class="z">–</span>'}</td>`).join('')}<td class="dv2 sk">${totAmt?fm(totAmt)+'개':'<span class="z">–</span>'}</td><td></td></tr></tfoot></table></div>
+    <p class="lv-leg">연차 1일 = 1개, 반차 = 0.5개. 승인된 연차만 집계됩니다. 위쪽의 부서·이름·연도·월 선택이 그대로 적용되고, '출력하기'로 이 표를 인쇄할 수 있습니다.</p>`}
 function lvRender(){
   if(!lv.on)return;lvBadge();if(lv.tab&&lv.tab!=='sheet'){lvRenderReq();return}const el=$('#lv'),Y=lv.y,people=lvPeople(),admin=isAdmin();
   const fk=document.activeElement&&document.activeElement.id;
@@ -1928,7 +1947,8 @@ function lvRender(){
     <input type="text" id="lvR" maxlength="30" placeholder="사유 (선택, 입력하면 달력에 사유로 표시)" style="min-width:230px">
     <button class="lv-btn solid" type="submit">등록</button>${lv.msg?`<span class="msg">${esc(lv.msg)}</span>`:''}</form>`:`<div class="lv-form no-print"><span class="msg">${canWrite&&myId?'연차는 위 \'연차 신청\' 탭에서 신청하세요. 상무 승인 후 이 표에 자동으로 반영됩니다.':'로그인해야 연차를 신청할 수 있습니다.'}</span></div>`;
   let body='';
-  if(lv.view==='table'){
+  if(lv.view==='mon'){body=lvMonBody(Y,lv.m,people)}
+  else if(lv.view==='table'){
     const rows=[];let last=null;
     people.forEach(w=>{const d=deptOf(w);if(d!==last){last=d;rows.push(`<tr class="gh" style="--gc:var(--${deptCls(d)})"><td colspan="20">${esc(d)}</td></tr>`)}
       const I=lvInfo(w,Y),mc=I.m.map((v,i)=>`<td>${v?lvFmt(v):'<span class="z">-</span>'}</td>`).join('');
@@ -1952,9 +1972,9 @@ function lvRender(){
   if(lv.list){const rows=[...LEAVE.values()].filter(e=>+e.d.slice(0,4)===Y&&people.includes(e.w)).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:byRank(a.w,b.w));
     listHtml=`<div class="lv-box"><table class="lv-t" style="min-width:0"><thead><tr><th>날짜</th><th>이름</th><th>종류</th><th>사유</th><th>구분</th><th>등록자</th><th class="no-print"></th></tr></thead><tbody>${rows.map(e=>`<tr><td>${e.d.slice(5).replace('-','.')} (${WD[new Date(e.d+'T00:00:00').getDay()]})</td><td class="n">${esc(nm(e.w))}</td><td>${esc(e.t)}</td><td>${esc(e.r)}</td><td>${e.p?'선사용':''}</td><td>${esc(e.b)}</td><td class="no-print">${lvCan(e.w)?`<button class="lv-btn" data-lvdel="${esc(e.w+'|'+e.d)}">삭제</button>`:''}</td></tr>`).join('')||'<tr><td colspan="7" class="z" style="padding:24px">등록된 연차가 없습니다</td></tr>'}</tbody></table></div>`}
   el.innerHTML=`${lvTabs()}<div class="lv-hero"><button type="button" class="lv-btn no-print" id="lvBack">← 현황판으로</button><h2>연차관리표</h2>
-    <div class="lv-seg no-print"><button type="button" data-lvv="table" class="${lv.view==='table'?'on':''}">연간 현황</button><button type="button" data-lvv="cal" class="${lv.view==='cal'?'on':''}">월간 달력</button></div>
+    <div class="lv-seg no-print"><button type="button" data-lvv="table" class="${lv.view==='table'?'on':''}">연간 현황</button><button type="button" data-lvv="cal" class="${lv.view==='cal'?'on':''}">월간 달력</button><button type="button" data-lvv="mon" class="${lv.view==='mon'?'on':''}">월간 휴가 현황</button></div>
     <select id="lvY" aria-label="연도">${yrs.map(y=>`<option${y===Y?' selected':''}>${y}</option>`).join('')}</select>
-    ${lv.view==='cal'?`<select id="lvM" aria-label="월">${[...Array(12)].map((_,i)=>`<option value="${i+1}"${i+1===lv.m?' selected':''}>${i+1}월</option>`).join('')}</select>`:''}
+    ${lv.view==='cal'||lv.view==='mon'?`<select id="lvM" aria-label="월">${[...Array(12)].map((_,i)=>`<option value="${i+1}"${i+1===lv.m?' selected':''}>${i+1}월</option>`).join('')}</select>`:''}
     <select id="lvDept" aria-label="부서"><option value="">- 부서 -</option>${DEPTS.map(d=>`<option${d===lv.dept?' selected':''}>${esc(d)}</option>`).join('')}</select>
     <select id="lvWho" aria-label="이름"><option value="">- 이름 -</option>${all.filter(w=>!lv.dept||deptOf(w)===lv.dept).map(w=>`<option value="${esc(w)}"${w===lv.who?' selected':''}>${esc(nm(w))}</option>`).join('')}</select>
     <span class="lv-sp"></span><button type="button" class="lv-btn no-print" id="lvList">${lv.list?'전체내역 닫기':'연차 전체내역보기'}</button><button type="button" class="lv-btn solid no-print" id="lvPrint">출력하기</button></div>
@@ -1964,6 +1984,7 @@ document.addEventListener('click',e=>{if(!lv.on)return;const t=e.target,c=t.clos
   if(c('#lvBack')){lvClose();return}
   if(c('#lvPrint')){window.print();return}
   if(c('#lvList')){lv.list=!lv.list;lvRender();return}
+  if(c('#lvOnly')){lv.only=c('#lvOnly').checked;lvRender();return}
   const v=c('[data-lvv]');if(v){lv.view=v.dataset.lvv;lvRender();return}
   const mm=c('[data-lvm]');if(mm){lv.view='cal';lv.m=+mm.dataset.lvm;lvRender();return}
   const del=c('[data-lvdel]');if(del){const [w,d]=del.dataset.lvdel.split('|');if(!LEAVE.get(w+'|'+d))return;
