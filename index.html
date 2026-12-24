@@ -622,17 +622,21 @@ button.jr-tg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
  .jr-mo{background:#fafafa!important;padding:6px 10px}.jr-mo p{font-size:11px}
  .jr-c.wide{break-inside:auto}
 }
-/* ===== 야근·철야·특근 보고서 ===== */
+/* ===== 잔업·야근·철야·특근 보고서 ===== */
 .otbtn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:14px;font-weight:700;color:#fff;border:0;cursor:pointer;padding:8px 16px 8px 13px;border-radius:99px;background:linear-gradient(135deg,#b4400c 0%,#e0641a 60%,#f08a24 100%);box-shadow:0 3px 12px rgba(200,90,20,.38);transition:transform .15s,box-shadow .15s}
 .otbtn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(200,90,20,.5)}.otbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .otbtn .otn{min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:#e5484d;color:#fff;font-size:12px;line-height:20px;text-align:center;font-weight:800}.otbtn .otn[hidden]{display:none}
 #otBack{position:fixed;inset:0;z-index:60;background:rgba(10,14,24,.55);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 12px}
 #otBack.on{display:flex}
-#otBox{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;width:100%;max-width:900px;box-shadow:0 24px 60px -20px rgba(0,0,0,.5);overflow:hidden}
-#otBox .oh{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,#b4400c,#e0641a);color:#fff}
+#otBox{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;width:100%;max-width:900px;box-shadow:0 24px 60px -20px rgba(0,0,0,.5)}
+#otBox.wide{max-width:1240px}
+#otBox .oh{display:flex;align-items:center;gap:10px;padding:14px 18px;border-radius:15px 15px 0 0;background:linear-gradient(135deg,#b4400c,#e0641a);color:#fff}
 #otBox .oh h2{margin:0;font-size:18px;flex:1}
 #otBox .oh .btn{background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.4)}
 #otBox .ob{padding:16px 18px 20px;display:flex;flex-direction:column;gap:14px}
+.ot-tabs{display:inline-flex;gap:3px;padding:3px;background:var(--bg);border:1px solid var(--line);border-radius:99px;align-self:flex-start}
+.ot-tabs button{font:inherit;font-size:14px;font-weight:600;border:0;background:transparent;color:var(--sub);padding:6px 18px;border-radius:99px;cursor:pointer}
+.ot-tabs button.on{background:var(--card);color:var(--ink);font-weight:800;box-shadow:0 1px 4px rgba(0,0,0,.15)}
 .ot-note{font-size:12.5px;color:var(--sub);line-height:1.6}
 .ot-form{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
 .ot-form h3{margin:0;font-size:15px}
@@ -646,6 +650,14 @@ button.jr-tg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .ot-kind span{display:inline-block;padding:7px 22px;border:1px solid var(--line);border-radius:99px;background:var(--card);font-size:15px;font-weight:700;color:var(--ink)}
 .ot-kind input:checked+span{background:#c2410c;border-color:#c2410c;color:#fff}
 .ot-kind input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.ot-tp{position:relative}
+.ot-tp input{cursor:pointer;text-align:center;font-weight:700;letter-spacing:.5px}
+.ot-tpl{display:none;position:absolute;left:0;right:0;top:100%;z-index:5;max-height:210px;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 24px rgba(0,0,0,.22);padding:4px;margin-top:-1px}
+.ot-tp:hover .ot-tpl,.ot-tp:focus-within .ot-tpl{display:block}
+.ot-tpl button{display:block;width:100%;font:inherit;font-size:14px;text-align:center;padding:6px 0;border:0;background:transparent;color:var(--ink);cursor:pointer;border-radius:6px}
+.ot-tpl button:hover{background:var(--accent-bg)}
+.ot-tpl button.on{background:#c2410c;color:#fff;font-weight:700}
+.ot-dur{font-size:12.5px;color:var(--sub)}
 .ot-who{font-size:13px;color:var(--sub)}.ot-who b{color:var(--ink)}
 .ot-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .ot-msg{font-size:12.5px;color:#c2410c;font-weight:600}
@@ -657,36 +669,64 @@ button.jr-tg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .ot-card.need{border-color:#e0641a;box-shadow:0 0 0 2px rgba(224,100,26,.18)}
 .ot-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .ot-kd{font-size:12.5px;font-weight:800;padding:2px 11px;border-radius:99px;background:#fde7d6;color:#b4400c}
+.ot-kd.k1{background:#dbeafe;color:#1d4ed8}.ot-kd.k3{background:#ede9fe;color:#6d28d9}.ot-kd.k4{background:#dcfce7;color:#15803d}
 .ot-date{font-weight:700}
 .ot-au{color:var(--sub);font-size:13px}
 .ot-wk{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.65;color:var(--ink)}
 .ot-ap{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12.5px}
 .ot-st{padding:2px 10px;border-radius:99px;border:1px dashed var(--line);color:var(--sub)}
 .ot-st.ok{border:1px solid #16a34a;background:#e7f7ec;color:#157a3b;font-weight:700}
-.ot-st.sg{border-style:dashed}
 .ot-bt{display:flex;gap:6px;flex-wrap:wrap}
 .ot-bt .btn.ok{background:#16a34a;border-color:#16a34a;color:#fff;font-weight:700}
 .ot-bt .btn.del{color:#c0392b;border-color:#c0392b}
 .ot-empty{padding:22px 8px;text-align:center;color:var(--sub)}
+.ot-mnav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ot-mnav h3{margin:0 6px;font-size:17px}
+.ot-leg{display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--sub);align-items:center}
+.ot-c{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;font-size:11.5px;font-weight:800;color:#fff;background:#c2410c;margin:1px}
+.ot-c.k1{background:#2563eb}.ot-c.k3{background:#7c3aed}.ot-c.k4{background:#15803d}
+.ot-c.pend{background:var(--card);color:#c2410c;border:1.5px dashed #c2410c}
+.ot-c.k1.pend{color:#2563eb;border-color:#2563eb}.ot-c.k3.pend{color:#7c3aed;border-color:#7c3aed}.ot-c.k4.pend{color:#15803d;border-color:#15803d}
+.ot-mw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.ot-mt{border-collapse:separate;border-spacing:0;font-size:12.5px;width:100%}
+.ot-mt th,.ot-mt td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:center;padding:4px 2px;min-width:26px;white-space:nowrap}
+.ot-mt th{background:var(--bg);font-weight:700;position:sticky;top:0}
+.ot-mt th small{display:block;font-weight:500;color:var(--sub);font-size:10.5px}
+.ot-mt th.sun,.ot-mt th.sun small{color:#d9344a}.ot-mt th.sat,.ot-mt th.sat small{color:#3b6fe0}
+.ot-mt td.we{background:rgba(120,130,150,.08)}
+.ot-mt .nm{position:sticky;left:0;z-index:2;background:var(--card);text-align:left;padding:6px 10px;min-width:120px;border-right:2px solid var(--line)}
+.ot-mt th.nm{background:var(--bg);z-index:3}
+.ot-mt .nm b{display:block;font-size:13.5px}.ot-mt .nm small{color:var(--sub)}
+.ot-mt .sm{min-width:54px;font-weight:700;background:var(--bg)}
+.ot-mt tr.tot td{background:var(--bg);font-weight:700}
 #otPrintArea{display:none}
-.otp{font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#111;width:100%;max-width:700px;margin:0 auto;padding:6mm 0}
-.otp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
-.otp-title{font-size:26px;font-weight:800;margin-top:44px;letter-spacing:-.5px;white-space:nowrap}
-.otp-title .cir,.otp-foot .cir{display:inline-block;border:2px solid #111;border-radius:50%;padding:0 3px;line-height:1.25}
-.otp-ap{border-collapse:collapse;text-align:center}
-.otp-ap{flex:none;width:228px!important;table-layout:fixed;margin:0}
-.otp-ap th,.otp-ap td{border:1.6px solid #111;width:76px;padding:0 2px;font-weight:600;font-size:14px;text-align:center}
-.otp-ap th{height:28px;padding:0}
-.otp-ap td{height:76px;font-size:13px;vertical-align:middle;line-height:1.4}
-.otp-ap td small{display:block;color:#444;font-size:10.5px}
-.otp-tb{width:100%;border-collapse:collapse;margin-top:26px;font-size:15px}
-.otp-tb th,.otp-tb td{border:1.6px solid #111;padding:12px 14px;text-align:center}
-.otp-tb th{width:96px;font-weight:700;letter-spacing:.5em;background:#fff}
-.otp-tb td.l{text-align:left;vertical-align:top}
-.otp-tb tr.big td{height:220px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8}
-.otp-foot{text-align:center;margin-top:34px;font-size:16px}
-.otp-foot p{margin:0 0 22px}
-.otp-foot .dt{text-align:right;margin-top:26px;font-size:16px}
+.otp{font-family:"Pretendard Variable",Pretendard,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#111827;width:100%;max-width:720px;margin:0 auto;padding:4mm 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.otp-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:18px;border-bottom:3px solid #111827}
+.otp-eyebrow{font-size:11px;font-weight:700;letter-spacing:.28em;color:#6b7280;margin-bottom:8px}
+.otp-h{margin:0;font-size:25px;font-weight:800;letter-spacing:-.6px;white-space:nowrap;display:flex;align-items:center;gap:4px;flex-wrap:nowrap}
+.otp-h i{font-style:normal;color:#9ca3af;font-weight:400;margin:0 2px}
+.otp-h .k{padding:1px 9px;border-radius:7px;color:#9ca3af;font-weight:700}
+.otp-h .k.on{background:#111827;color:#fff}
+.otp-h .t{margin-left:5px}
+.otp-ap{flex:none;width:222px!important;table-layout:fixed;border-collapse:separate;border-spacing:0;border:1px solid #9ca3af;border-radius:8px;overflow:hidden;margin:0}
+.otp-ap th{background:#f3f4f6;font-size:11.5px;font-weight:700;color:#374151;padding:5px 0;text-align:center;border-bottom:1px solid #9ca3af}
+.otp-ap th+th,.otp-ap td+td{border-left:1px solid #9ca3af}
+.otp-ap td{height:68px;text-align:center;font-size:12.5px;font-weight:700;line-height:1.35;padding:0 2px}
+.otp-ap td small{display:block;color:#6b7280;font-size:9.5px;font-weight:500}
+.otp-info{display:grid;grid-template-columns:1.4fr 1fr 1fr;margin-top:22px;border:1px solid #d1d5db;border-radius:10px;overflow:hidden}
+.otp-info>div{padding:11px 16px;border-right:1px solid #d1d5db;border-bottom:1px solid #d1d5db}
+.otp-info>div:nth-child(3n){border-right:0}
+.otp-info>div.w{grid-column:1/-1;border-right:0}
+.otp-info>div:last-child{border-bottom:0}
+.otp-info span,.otp-work>span{display:block;font-size:10.5px;font-weight:700;letter-spacing:.14em;color:#6b7280;margin-bottom:3px}
+.otp-info b{font-size:15px;font-weight:700}
+.otp-info em{font-style:normal;color:#6b7280;font-size:13px;margin-left:8px}
+.otp-work{margin-top:14px;border:1px solid #d1d5db;border-radius:10px;padding:14px 18px;min-height:230px}
+.otp-work div{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px;line-height:1.9}
+.otp-foot{margin-top:34px;text-align:center}
+.otp-foot p{margin:0;font-size:15.5px;font-weight:600}
+.otp-foot .dt{margin-top:26px;font-size:14.5px;color:#374151;line-height:2}
+.otp-foot .dt b{margin-left:6px;font-size:16px;color:#111827}
 @media print{
  @page{size:A4;margin:16mm}
  body.ot-printing>*:not(#otPrintArea){display:none!important}
@@ -713,7 +753,7 @@ button.jr-tg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   </div>
   <div class="hr2">
     <button type="button" class="lvbtn" id="bLv" title="연차관리표 열기"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><span>연차</span><b class="lvn" id="lvN" hidden>0</b></button>
-    <button type="button" class="otbtn" id="bOt" title="야근·철야·특근 보고서 열기"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>야근 보고서</span><b class="otn" id="otN" hidden>0</b></button>
+    <button type="button" class="otbtn" id="bOt" title="잔업·야근·철야·특근 보고서 열기"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>야근 보고서</span><b class="otn" id="otN" hidden>0</b></button>
     <button type="button" class="jrbtn" id="bJr" title="오늘의 업무일지 열기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/></svg><span>오늘의 업무일지</span><b id="jrN">0</b></button>
     <i class="vsep"></i>
     <span class="grp"><span class="gl">작업</span><button class="btn primary" id="bAddTop" hidden>+ 도서 추가</button><button class="btn" id="bEdit" hidden>편집 모드</button></span>
@@ -2394,28 +2434,35 @@ if(h0==='leave')lvOpen(); /* #leave 주소로 들어오면 연차관리표를 �
 window.PD_DIRECT=true;var bd=document.getElementById('bPrintDept');if(bd)bd.textContent='부서별 인쇄';
 (function(){var b=document.getElementById('bPrint');b.textContent='전체 인쇄';b.onclick=function(){if(st.edit)setEdit(false);render();window.print()}})();
 </script>
-<div id="otBack" class="no-print"><div id="otBox" role="dialog" aria-label="야근·철야·특근 보고서"><div class="oh"><h2>🌙 야근·철야·특근 보고서</h2><button type="button" class="btn" id="otClose">닫기</button></div><div class="ob" id="otBody"></div></div></div>
+<div id="otBack" class="no-print"><div id="otBox" role="dialog" aria-label="잔업·야근·철야·특근 보고서"><div class="oh"><h2>🌙 잔업·야근·철야·특근 보고서</h2><button type="button" class="btn" id="otClose">닫기</button></div><div class="ob" id="otBody"></div></div></div>
 <div id="otPrintArea"></div>
 <script>
 (function(){
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const DOW=['일','월','화','수','목','금','토'];
+const KINDS=['잔업','야근','철야','특근'];
+const KI={'잔업':1,'야근':2,'철야':3,'특근':4};
 const pad=n=>(n<10?'0':'')+n;
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-const S={rows:[],me:null,f:'all',edit:null,err:'',loaded:false,setup:false,busy:false};
+const NOW=new Date();
+const S={rows:[],me:null,f:'all',tab:'list',y:NOW.getFullYear(),m:NOW.getMonth()+1,edit:null,err:'',loaded:false,setup:false,busy:false};
 const say=m=>{const t=$('#toast');if(!t)return;t.textContent=m;t.classList.add('show');clearTimeout(say._t);say._t=setTimeout(()=>t.classList.remove('show'),3500)};
 const call=(fn,a)=>window.JPX.adm(fn,a||{});
 function errText(e){const m=(e&&e.message)||'';
-  if(/Could not find|does not exist|PGRST20|404/i.test(m+(e&&e.code||'')))return '야근 보고서 기능을 쓰려면 먼저 ot_setup.sql 을 Supabase에서 실행해야 합니다.';
+  if(/Could not find|does not exist|PGRST20|404/i.test(m+(e&&e.code||'')))return '이 기능을 쓰려면 먼저 ot_setup.sql 을 Supabase에서 실행해야 합니다.';
+  if(/ot_reports_kind_check|bad_kind/.test(m))return '"잔업" 구분을 쓰려면 ot_setup.sql 을 다시 한 번 실행해야 합니다.';
   if(/forbidden/.test(m))return '권한이 없거나 이미 결재가 진행되어 바꿀 수 없습니다.';
   if(/bad_date/.test(m))return '날짜를 확인해 주세요. (너무 오래됐거나 한 달 넘게 미래입니다)';
   if(/bad_work/.test(m))return '진행업무를 입력해 주세요. (1000자 이내)';
   if(/bad_time/.test(m))return '시간을 확인해 주세요.';
   if(/bad_password/.test(m))return '로그인 정보가 맞지 않습니다. 다시 로그인해 주세요.';
   return '처리하지 못했습니다. 연결을 확인하고 다시 시도해 주세요.'}
-function dText(s){const d=new Date(s+'T00:00:00');return d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일('+DOW[d.getDay()]+')'}
+const dText=s=>{const d=new Date(s+'T00:00:00');return d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일('+DOW[d.getDay()]+')'};
 function tsText(t){if(!t)return '';const d=new Date(t);return (d.getMonth()+1)+'/'+d.getDate()+' '+pad(d.getHours())+':'+pad(d.getMinutes())}
+const mins=(a,b)=>{const x=a.split(':'),y=b.split(':');return ((+y[0]*60+ +y[1])-(+x[0]*60+ +x[1])+1440)%1440};
+const durText=n=>{const h=Math.floor(n/60),m=n%60;return (h?h+'시간':'')+(m?(h?' ':'')+m+'분':'')||'0분'};
+const nextDay=r=>r.t_to<=r.t_from?' (익일)':'';
 function pendingN(){return S.rows.filter(r=>r.f.can1||r.f.can2).length}
 function badge(){const b=$('#otN');if(!b)return;const n=pendingN();b.hidden=!n;b.textContent=n}
 async function load(){
@@ -2424,11 +2471,10 @@ async function load(){
   catch(e){S.setup=/Could not find|does not exist|PGRST20|404/i.test((e&&e.message||'')+(e&&e.code||''));S.err=errText(e);return false}
   badge();return true}
 function aprState(r){
-  const a=(by,at,lab,can,slot)=>by?`<span class="ot-st ok">${lab} ✔ ${esc(by)} · ${esc(tsText(at))}</span>`:`<span class="ot-st">${lab} 대기</span>`;
-  return a(r.ok1_by,r.ok1_at,'부장')+a(r.ok2_by,r.ok2_at,'상무')+'<span class="ot-st sg">사장 · 인쇄 후 서명</span>'}
+  const a=(by,at,lab)=>by?`<span class="ot-st ok">${lab} ✔ ${esc(by)} · ${esc(tsText(at))}</span>`:`<span class="ot-st">${lab} 대기</span>`;
+  return a(r.ok1_by,r.ok1_at,'부장')+a(r.ok2_by,r.ok2_at,'상무')+'<span class="ot-st">사장 · 인쇄 후 서명</span>'}
 function cardHtml(r){
-  const need=r.f.can1||r.f.can2;
-  const bt=[];
+  const need=r.f.can1||r.f.can2,bt=[];
   if(r.f.can1)bt.push(`<button type="button" class="btn ok" data-ota="ap1" data-id="${r.id}">부장 결재</button>`);
   if(r.f.can2)bt.push(`<button type="button" class="btn ok" data-ota="ap2" data-id="${r.id}">상무 결재</button>`);
   bt.push(`<button type="button" class="btn" data-ota="print" data-id="${r.id}">인쇄 / 보기</button>`);
@@ -2436,31 +2482,58 @@ function cardHtml(r){
   if(r.f.undo2)bt.push(`<button type="button" class="btn" data-ota="un2" data-id="${r.id}">상무 결재 취소</button>`);
   if(r.f.undo1)bt.push(`<button type="button" class="btn" data-ota="un1" data-id="${r.id}">부장 결재 취소</button>`);
   if(r.f.del)bt.push(`<button type="button" class="btn del" data-ota="del" data-id="${r.id}">삭제</button>`);
-  return `<div class="ot-card${need?' need':''}"><div class="ot-top"><span class="ot-kd">${esc(r.kind)}</span><span class="ot-date">${esc(dText(r.work_date))} ${esc(r.t_from)}~${esc(r.t_to)}</span><span class="ot-au">${esc(r.dept)} ${esc(r.rank)} <b>${esc(r.author)}</b></span></div>
+  return `<div class="ot-card${need?' need':''}"><div class="ot-top"><span class="ot-kd k${KI[r.kind]}">${esc(r.kind)}</span><span class="ot-date">${esc(dText(r.work_date))} ${esc(r.t_from)}~${esc(r.t_to)}${nextDay(r)}</span><span class="ot-au">${esc(r.dept)} ${esc(r.rank)} <b>${esc(r.author)}</b></span></div>
   <div class="ot-wk">${esc(r.work)}</div><div class="ot-ap">${aprState(r)}</div><div class="ot-bt">${bt.join('')}</div></div>`}
+function slots(){const a=[];for(let i=0;i<48;i++)a.push(pad(Math.floor(i/2))+':'+(i%2?'30':'00'));return a}
+function tpHtml(id,val){
+  return `<div class="ot-tp"><input type="text" id="${id}" value="${esc(val)}" readonly aria-label="시간 선택"><div class="ot-tpl">${slots().map(t=>`<button type="button" data-tp="${id}" data-v="${t}"${t===val?' class="on"':''}>${t}</button>`).join('')}</div></div>`}
 function formHtml(){
   const e=S.edit,me=S.me||{};
   const v=e&&e.id?e:{kind:'야근',work_date:ymd(new Date()),t_from:'17:30',t_to:'20:30',work:''};
   if(!e)return `<div class="ot-acts"><button type="button" class="btn primary" id="otNew">＋ 새 보고서 작성</button><span class="ot-note">작성 후 부장 결재 → 상무 결재 순서로 진행됩니다. 사장님 칸은 인쇄해서 서명하세요.</span></div>`;
   return `<form class="ot-form" id="otForm"><h3>${e.id?'보고서 수정':'새 보고서'}</h3>
   <div class="ot-who">소속부서 <b>${esc(me.dept||'-')}</b> · 직위 <b>${esc(me.rank||'-')}</b> · 성명 <b>${esc(me.name||'')}</b></div>
-  <div class="ot-f"><span>구분</span><div class="ot-kind">${['야근','철야','특근'].map(k=>`<label><input type="radio" name="otk" value="${k}"${v.kind===k?' checked':''}><span>${k}</span></label>`).join('')}</div></div>
+  <div class="ot-f"><span>구분</span><div class="ot-kind">${KINDS.map(k=>`<label><input type="radio" name="otk" value="${k}"${v.kind===k?' checked':''}><span>${k}</span></label>`).join('')}</div></div>
   <div class="ot-row"><label class="ot-f"><span>날짜</span><input type="date" id="otD" value="${esc(v.work_date)}" required></label>
-  <label class="ot-f"><span>시작</span><input type="time" id="otT1" value="${esc(v.t_from)}" required></label>
-  <label class="ot-f"><span>종료</span><input type="time" id="otT2" value="${esc(v.t_to)}" required></label></div>
+  <div class="ot-f"><span>시작 <small style="font-weight:400">(30분 단위 · 마우스를 올리면 목록)</small></span>${tpHtml('otT1',v.t_from)}</div>
+  <div class="ot-f"><span>종료 <small style="font-weight:400">(시작보다 빠르면 다음날)</small></span>${tpHtml('otT2',v.t_to)}</div></div>
+  <div class="ot-dur" id="otDur"></div>
   <label class="ot-f"><span>진행업무 <small style="font-weight:400">(예: [도서명/담당자] 최종원고 정리 완료, 그림 수정 …)</small></span><textarea id="otW" maxlength="1000" placeholder="진행한 업무를 구체적으로 적어 주세요.">${esc(v.work)}</textarea></label>
   <div class="ot-acts"><button type="submit" class="btn primary">저장</button><button type="button" class="btn" id="otCancel">취소</button><span class="ot-msg" id="otMsg"></span></div></form>`}
-function render(){
-  const box=$('#otBody');if(!box)return;
-  if(S.setup){box.innerHTML=`<div class="ot-empty"><b>설정이 아직 안 되어 있습니다.</b><br>Supabase SQL Editor에서 <b>ot_setup.sql</b> 을 한 번 실행해 주세요.</div>`;return}
-  if(!S.loaded){box.innerHTML=`<div class="ot-empty">${esc(S.err||'불러오는 중…')}</div>`;return}
+function durUpd(){const a=$('#otT1'),b=$('#otT2'),d=$('#otDur');if(!a||!b||!d)return;const n=mins(a.value,b.value);d.textContent='근무 시간 '+(a.value===b.value?'-':durText(n)+(b.value<=a.value?' (다음날 종료)':''))}
+function listView(){
   const all=S.rows,wait=all.filter(r=>r.f.can1||r.f.can2),done=all.filter(r=>r.ok1_by&&r.ok2_by),mine=all.filter(r=>r.author===S.me.name);
   const F={all:['전체',all],wait:['내 결재 대기',wait],mine:['내 보고서',mine],done:['결재 완료',done]};
   const list=F[S.f][1];
-  box.innerHTML=formHtml()+`<div class="ot-filter">${Object.keys(F).map(k=>`<button type="button" data-otf="${k}" class="${S.f===k?'on':''}">${F[k][0]} ${F[k][1].length}</button>`).join('')}</div>
-  <div class="ot-list">${list.length?list.map(cardHtml).join(''):'<div class="ot-empty">해당하는 보고서가 없습니다.</div>'}</div>
-  <div class="ot-note">보이는 범위: 작성자 본인, 같은 부서 부장, 상무, 차인태(관리자)만 볼 수 있습니다. 결재가 시작되면 작성자는 수정할 수 없고, 결재 취소 후에 수정할 수 있습니다.</div>`;
-  const f=$('#otForm');if(f)f.addEventListener('submit',save)}
+  return formHtml()+`<div class="ot-filter">${Object.keys(F).map(k=>`<button type="button" data-otf="${k}" class="${S.f===k?'on':''}">${F[k][0]} ${F[k][1].length}</button>`).join('')}</div>
+  <div class="ot-list">${list.length?list.map(cardHtml).join(''):'<div class="ot-empty">해당하는 보고서가 없습니다.</div>'}</div>`}
+function monthView(){
+  const y=S.y,m=S.m,N=new Date(y,m,0).getDate(),pre=y+'-'+pad(m)+'-';
+  const rs=S.rows.filter(r=>r.work_date.startsWith(pre));
+  const by={};rs.forEach(r=>{(by[r.author]=by[r.author]||{dept:r.dept,rank:r.rank,list:[]}).list.push(r)});
+  const names=Object.keys(by).sort((a,b)=>by[a].dept.localeCompare(by[b].dept,'ko')||a.localeCompare(b,'ko'));
+  const head=[];for(let d=1;d<=N;d++){const w=new Date(y,m-1,d).getDay();head.push(`<th class="${w===0?'sun':w===6?'sat':''}">${d}<small>${DOW[w]}</small></th>`)}
+  const colTot=new Array(N+1).fill(0);let allN=0,allM=0;
+  const body=names.map(n=>{const o=by[n];let cnt=0,mn=0;
+    const cells=[];for(let d=1;d<=N;d++){const ds=pre+pad(d),w=new Date(y,m-1,d).getDay();
+      const L=o.list.filter(r=>r.work_date===ds);
+      L.forEach(r=>{cnt++;mn+=mins(r.t_from,r.t_to);colTot[d]++});
+      cells.push(`<td class="${w===0||w===6?'we':''}">${L.map(r=>`<span class="ot-c k${KI[r.kind]}${r.ok2_by?'':' pend'}" title="${esc(r.kind+' '+r.t_from+'~'+r.t_to+nextDay(r)+' ('+durText(mins(r.t_from,r.t_to))+') · '+(r.ok2_by?'결재 완료':r.ok1_by?'상무 결재 대기':'부장 결재 대기'))}">${r.kind[0]}</span>`).join('')}</td>`)}
+    allN+=cnt;allM+=mn;
+    return `<tr><td class="nm"><b>${esc(n)}</b><small>${esc(o.dept)} ${esc(o.rank)}</small></td>${cells.join('')}<td class="sm">${cnt}건</td><td class="sm">${durText(mn)}</td></tr>`}).join('');
+  const tot=names.length>1?`<tr class="tot"><td class="nm">합계 (${names.length}명)</td>${colTot.slice(1).map(c=>`<td>${c||''}</td>`).join('')}<td class="sm">${allN}건</td><td class="sm">${durText(allM)}</td></tr>`:'';
+  const scope=S.me&&S.me.rank==='상무'?'전체 부서':S.me&&S.me.rank==='부장'?'소속 부서 전원':'본인';
+  return `<div class="ot-mnav"><button type="button" class="btn" data-otm="-1">◀</button><h3>${y}년 ${m}월</h3><button type="button" class="btn" data-otm="1">▶</button><button type="button" class="btn" data-otm="0">이번 달</button></div>
+  <div class="ot-leg"><span><i class="ot-c k1">잔</i> 잔업</span><span><i class="ot-c k2">야</i> 야근</span><span><i class="ot-c k3">철</i> 철야</span><span><i class="ot-c k4">특</i> 특근</span><span>실선 = 상무까지 결재 완료 · 점선 = 결재 진행 중</span></div>
+  <div class="ot-mw"><table class="ot-mt"><thead><tr><th class="nm">이름</th>${head.join('')}<th class="sm">건수</th><th class="sm">총 시간</th></tr></thead><tbody>${body||`<tr><td class="nm" colspan="${N+3}" style="text-align:center;padding:22px;color:var(--sub)">이 달에 등록된 보고서가 없습니다.</td></tr>`}${tot}</tbody></table></div>
+  <div class="ot-note">표시 범위(${scope}): 개인은 본인 것만, 부장은 소속 부서 전원, 상무는 전체가 표시됩니다. 칸에 마우스를 올리면 시간과 결재 상태가 보입니다.</div>`}
+function render(){
+  const box=$('#otBody');if(!box)return;
+  $('#otBox').classList.toggle('wide',S.tab==='month');
+  if(S.setup){box.innerHTML=`<div class="ot-empty"><b>설정이 아직 안 되어 있습니다.</b><br>Supabase SQL Editor에서 <b>ot_setup.sql</b> 을 한 번 실행해 주세요.</div>`;return}
+  if(!S.loaded){box.innerHTML=`<div class="ot-empty">${esc(S.err||'불러오는 중…')}</div>`;return}
+  box.innerHTML=`<div class="ot-tabs"><button type="button" data-ott="list" class="${S.tab==='list'?'on':''}">보고서 목록</button><button type="button" data-ott="month" class="${S.tab==='month'?'on':''}">월간 현황표</button></div>`+(S.tab==='month'?monthView():listView()+`<div class="ot-note">보이는 범위 : 작성자 본인, 같은 부서 부장, 상무만 볼 수 있습니다. 결재가 시작되면 작성자는 수정할 수 없고, 결재 취소 후에 수정할 수 있습니다.</div>`);
+  const f=$('#otForm');if(f){f.addEventListener('submit',save);durUpd()}}
 async function save(ev){
   ev.preventDefault();const msg=$('#otMsg');msg.textContent='';
   const kind=(document.querySelector('input[name=otk]:checked')||{}).value,d=$('#otD').value,t1=$('#otT1').value,t2=$('#otT2').value,w=$('#otW').value.trim();
@@ -2472,17 +2545,15 @@ async function save(ev){
   catch(e){msg.textContent=errText(e)}
   finally{S.busy=false}}
 function printHtml(r){
-  const cir=k=>`<span class="cir">${k}</span>`;
-  const ks=['야근','철야','특근'];
-  const title=ks.map(k=>k===r.kind?cir(k):k).join('/');
   const ap=(by,at)=>by?`${esc(by)}<small>${esc(tsText(at))}</small>`:'';
-  return `<div class="otp"><div class="otp-head"><div class="otp-title">${title} 보고서</div>
+  const title=KINDS.map(k=>`<span class="k${k===r.kind?' on':''}">${k}</span>`).join('<i>/</i>');
+  const n=mins(r.t_from,r.t_to);
+  return `<div class="otp"><div class="otp-top"><div><div class="otp-eyebrow">OVERTIME REPORT</div><h1 class="otp-h">${title}<span class="t">보고서</span></h1></div>
   <table class="otp-ap"><tr><th>부장</th><th>상무</th><th>사장</th></tr><tr><td>${ap(r.ok1_by,r.ok1_at)}</td><td>${ap(r.ok2_by,r.ok2_at)}</td><td></td></tr></table></div>
-  <table class="otp-tb"><tr><th>소속부서</th><td colspan="3" class="l">${esc(r.dept)}</td></tr>
-  <tr><th>직위</th><td>${esc(r.rank)}</td><th>성명</th><td>${esc(r.author)}</td></tr>
-  <tr><th>기간</th><td colspan="3" class="l">${esc(dText(r.work_date))} ${esc(r.t_from)}~${esc(r.t_to)}</td></tr>
-  <tr class="big"><th>진행업무</th><td colspan="3" class="l">${esc(r.work)}</td></tr></table>
-  <div class="otp-foot"><p>위와 같이 ${ks.map(k=>k===r.kind?cir(k):k).join('/')} 보고서를 제출합니다</p><div class="dt">${esc(dText(r.work_date).replace(/\(.*\)/,''))}</div></div></div>`}
+  <div class="otp-info"><div><span>소속부서</span><b>${esc(r.dept)}</b></div><div><span>직위</span><b>${esc(r.rank)}</b></div><div><span>성명</span><b>${esc(r.author)}</b></div>
+  <div class="w"><span>기간</span><b>${esc(dText(r.work_date))} ${esc(r.t_from)} ~ ${esc(r.t_to)}${nextDay(r)}</b><em>총 ${esc(durText(n))}</em></div></div>
+  <div class="otp-work"><span>진행업무</span><div>${esc(r.work)}</div></div>
+  <div class="otp-foot"><p>위와 같이 ${esc(r.kind)} 보고서를 제출합니다.</p><div class="dt">${esc(dText(r.work_date).replace(/\(.*\)/,''))}<br>작성자<b>${esc(r.author)}</b> (서명)</div></div></div>`}
 function doPrint(r){
   $('#otPrintArea').innerHTML=printHtml(r);document.body.classList.add('ot-printing');
   const off=()=>{document.body.classList.remove('ot-printing');window.removeEventListener('afterprint',off)};
@@ -2491,7 +2562,7 @@ async function act(a,id){
   const r=S.rows.find(x=>x.id===id);if(!r)return;
   try{
     if(a==='print'){doPrint(r);return}
-    if(a==='edit'){S.edit=r;render();$('#otBox').scrollIntoView({block:'start'});return}
+    if(a==='edit'){S.edit=r;S.tab='list';render();$('#otBox').scrollIntoView({block:'start'});return}
     if(a==='del'){if(!confirm('이 보고서를 삭제할까요? 되돌릴 수 없습니다.'))return;await call('ot_delete',{p_id:id});say('삭제했습니다.')}
     else{const slot=/1$/.test(a)?1:2,undo=a.startsWith('un');
       if(undo&&!confirm((slot===1?'부장':'상무')+' 결재를 취소할까요?'))return;
@@ -2503,13 +2574,19 @@ async function open(){
   S.edit=null;$('#otBack').classList.add('on');document.body.style.overflow='hidden';render();await load();render()}
 function close(){$('#otBack').classList.remove('on');document.body.style.overflow='';S.edit=null}
 document.addEventListener('click',e=>{
-  const t=e.target;
-  if(t.closest&&t.closest('#bOt')){open();return}
+  const t=e.target;if(!t.closest)return;
+  if(t.closest('#bOt')){open();return}
   if(t.id==='otBack'||t.id==='otClose'){close();return}
   if(t.id==='otNew'){S.edit={};render();return}
   if(t.id==='otCancel'){S.edit=null;render();return}
-  const f=t.closest&&t.closest('[data-otf]');if(f){S.f=f.dataset.otf;render();return}
-  const a=t.closest&&t.closest('[data-ota]');if(a)act(a.dataset.ota,a.dataset.id)});
+  const tp=t.closest('[data-tp]');if(tp){const i=$('#'+tp.dataset.tp);i.value=tp.dataset.v;tp.closest('.ot-tpl').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===tp));durUpd();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();return}
+  const tt=t.closest('[data-ott]');if(tt){S.tab=tt.dataset.ott;S.edit=null;render();return}
+  const mv=t.closest('[data-otm]');if(mv){const k=+mv.dataset.otm;if(k===0){S.y=NOW.getFullYear();S.m=NOW.getMonth()+1}else{const d=new Date(S.y,S.m-1+k,1);S.y=d.getFullYear();S.m=d.getMonth()+1}render();return}
+  const f=t.closest('[data-otf]');if(f){S.f=f.dataset.otf;render();return}
+  const a=t.closest('[data-ota]');if(a)act(a.dataset.ota,a.dataset.id)});
+/* 시간 목록: 마우스를 올리면 열리고, 선택된 시간이 가운데 보이게 맞춘다 */
+document.addEventListener('mouseover',e=>{const w=e.target.closest&&e.target.closest('.ot-tp');if(!w||w._o)return;w._o=1;const l=w.querySelector('.ot-tpl'),on=l.querySelector('button.on');if(on)l.scrollTop=on.offsetTop-l.clientHeight/2+on.offsetHeight/2});
+document.addEventListener('mouseout',e=>{const w=e.target.closest&&e.target.closest('.ot-tp');if(w&&!(e.relatedTarget&&w.contains(e.relatedTarget)))w._o=0});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#otBack').classList.contains('on'))close()});
 function tick(){if(document.hidden)return;load().then(ok=>{if(ok&&$('#otBack').classList.contains('on')&&!S.edit)render()})}
 window.addEventListener('jp-me',()=>setTimeout(tick,300));
