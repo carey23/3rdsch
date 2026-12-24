@@ -753,7 +753,7 @@ button.jr-tg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   </div>
   <div class="hr2">
     <button type="button" class="lvbtn" id="bLv" title="연차관리표 열기"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><span>연차</span><b class="lvn" id="lvN" hidden>0</b></button>
-    <button type="button" class="otbtn" id="bOt" title="잔업·야근·철야·특근 보고서 열기"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>야근 보고서</span><b class="otn" id="otN" hidden>0</b></button>
+    <button type="button" class="otbtn" id="bOt" title="추가 근무 보고서 열기 (잔업·야근·철야·특근)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>추가 근무 보고서</span><b class="otn" id="otN" hidden>0</b></button>
     <button type="button" class="jrbtn" id="bJr" title="오늘의 업무일지 열기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/></svg><span>오늘의 업무일지</span><b id="jrN">0</b></button>
     <i class="vsep"></i>
     <span class="grp"><span class="gl">작업</span><button class="btn primary" id="bAddTop" hidden>+ 도서 추가</button><button class="btn" id="bEdit" hidden>편집 모드</button></span>
@@ -1914,7 +1914,10 @@ function lvOpen(o){lv.tab=(o&&o.tab)||'sheet';if(jr.on)jrClose();if(ad.on)adClos
   if(o&&o.who)lv.target=o.who;if(!lv.target||(!isAdmin()&&lv.target!==myId))lv.target=myId||'';
   document.body.classList.add('lv-open');$('#lv').hidden=false;window.scrollTo(0,0);lvRender()}
 function lvClose(){lv.on=false;document.body.classList.remove('lv-open');$('#lv').hidden=true;window.scrollTo(0,lv.scroll||0)}
-function lvMonBody(Y,M,people){
+const lvTok=w=>String(deptOf(w)||'').split(' ')[0];
+function lvScope(){if(!myId)return 'none';if(isAdmin())return 'all';const rk=rankOf(myId)||'';if(/^(상무|전무|사장|대표|이사)/.test(rk))return 'all';if(rk==='부장')return 'dept';return 'self'}
+function lvScopeOk(w){const sc=lvScope();return sc==='all'||(sc==='dept'?(w===myId||lvTok(w)===lvTok(myId)):sc==='self'&&w===myId)}
+function lvMonBody(Y,M,people){people=people.filter(lvScopeOk);
   const ym=Y+'-'+String(M).padStart(2,'0'),COLS=['오전반차','오후반차','연차'],fm=n=>Number.isInteger(n)?String(n):n.toFixed(1);
   const use={};LEAVE.forEach(e=>{if(e.d.slice(0,7)!==ym)return;const a=use[e.w]=use[e.w]||{};(a[e.t]=a[e.t]||[]).push(e.d)});
   const dd=a=>[...a].sort().map(d=>String(+d.slice(8))).join('·\u200b');
@@ -1932,7 +1935,7 @@ function lvMonBody(Y,M,people){
     <table class="jr-at"><thead><tr class="gh"><th rowspan="2">직원</th><th colspan="3" class="dv0 sk">${M}월 휴가</th><th rowspan="2" class="dv2">이달 사용</th><th rowspan="2">남은 연차</th></tr><tr>${COLS.map((f,i)=>`<th class="${i===0?'dv0':''} sk">${f}</th>`).join('')}</tr></thead>
     <tbody>${rows||`<tr><td colspan="${span}" class="z" style="padding:30px;text-align:center">${only?'이 달에 휴가를 쓴 직원이 없습니다.':'표시할 직원이 없습니다.'}</td></tr>`}</tbody>
     <tfoot><tr><td>합계</td>${COLS.map((f,i)=>`<td class="${i===0?'dv0':''} sk">${tot[f]||'<span class="z">–</span>'}</td>`).join('')}<td class="dv2 sk">${totAmt?fm(totAmt)+'개':'<span class="z">–</span>'}</td><td></td></tr></tfoot></table></div>
-    <p class="lv-leg">연차 1일 = 1개, 반차 = 0.5개. 승인된 연차만 집계됩니다. 위쪽의 부서·이름·연도·월 선택이 그대로 적용되고, '출력하기'로 이 표를 인쇄할 수 있습니다.</p>`}
+    <p class="lv-leg"><b>보이는 범위 :</b> ${{all:'전체 직원',dept:'소속 부서 직원',self:'본인',none:'없음'}[lvScope()]} (개인은 본인, 부장은 소속 부서, 상무는 전체). 연차 1일 = 1개, 반차 = 0.5개. 승인된 연차만 집계됩니다. 위쪽의 부서·이름·연도·월 선택이 그대로 적용되고, '출력하기'로 이 표를 인쇄할 수 있습니다.</p>`}
 function lvRender(){
   if(!lv.on)return;lvBadge();if(lv.tab&&lv.tab!=='sheet'){lvRenderReq();return}const el=$('#lv'),Y=lv.y,people=lvPeople(),admin=isAdmin();
   const fk=document.activeElement&&document.activeElement.id;
@@ -2096,14 +2099,15 @@ function lvPanelPaper(){
   const dt=r.ts?new Date(r.ts):new Date(),sub=`${dt.getFullYear()}년 ${dt.getMonth()+1}월 ${dt.getDate()}일`;
   const a1d=r.a1&&r.a1.t?new Date(r.a1.t):null,a1T=a1d?String(a1d.getMonth()+1).padStart(2,'0')+'.'+String(a1d.getDate()).padStart(2,'0'):'';
   const dn=r.dt?new Date(r.dt):null,dnT=dn?String(dn.getMonth()+1).padStart(2,'0')+'.'+String(dn.getDate()).padStart(2,'0'):'';
+  const ap1=r.a1?`${esc(r.a1.n)}<small>${a1T}</small>`:rk==='부장'?`${esc(r.w)}<small>제출</small>`:'';
+  const n=lvRDays(r);
   return `<div class="rq-card"><h3 class="no-print">승인된 계획서 <select id="rqPaperSel" style="margin-left:8px;border:1px solid var(--line);border-radius:8px;padding:4px 8px;font:inherit">${list.map(x=>`<option value="${x.id}"${x.id===r.id?' selected':''}>${esc(nm(x.w))} · ${esc(lvDlbl(x.ds))} · ${esc(x.t)}</option>`).join('')}</select><button type="button" class="rq-b" style="float:right" id="rqPrint">인쇄 · PDF 저장</button></h3>
-  <div class="paper"><div class="top"><h4><span class="${half?'':'ci'}">연차</span>/<span class="${half?'ci':''}">반차</span> 계획서</h4>
-   <table class="sgn"><tr><th>부장</th><th>${lvHeadLbl(r.w)}</th><th>사장</th></tr><tr><td>${r.a1?`<span class="stamp">${esc(r.a1.n)}<br>${a1T}</span>`:rk==='부장'?`<span class="stamp g">${esc(r.w)}<br>제출</span>`:''}</td><td><span class="stamp">${esc(r.dn||'')}<br>${dnT}</span></td><td></td></tr></table></div>
-   <table class="ft"><tr><td class="k">소속부서</td><td colspan="3">${esc(deptOf(r.w))}</td></tr>
-    <tr><td class="k">직 위</td><td style="width:34%">${esc(rk)}</td><td class="k">성 명</td><td>${esc(r.w)}</td></tr>
-    <tr><td class="k">기 간</td><td colspan="3">${y}년 ${esc(lvDlbl(r.ds))} · ${esc(r.t)} ${lvFmtN(lvRDays(r))}일</td></tr>
-    <tr><td class="k">사 유</td><td colspan="3">${esc(r.r||'')}</td></tr></table>
-   <div class="end">위와 같이 계획서를 제출합니다<div class="dt">${sub}</div></div></div></div>`}
+  <div class="otp lvp"><div class="otp-top"><div><div class="otp-eyebrow">LEAVE REQUEST</div><h1 class="otp-h"><span class="k${half?'':' on'}">연차</span><i>/</i><span class="k${half?' on':''}">반차</span><span class="t">계획서</span></h1></div>
+   <table class="otp-ap"><tr><th>부장</th><th>${esc(lvHeadLbl(r.w))}</th><th>사장</th></tr><tr><td>${ap1}</td><td>${esc(r.dn||'')}${dnT?`<small>${dnT}</small>`:''}</td><td></td></tr></table></div>
+   <div class="otp-info"><div><span>소속부서</span><b>${esc(deptOf(r.w))}</b></div><div><span>직위</span><b>${esc(rk)}</b></div><div><span>성명</span><b>${esc(r.w)}</b></div>
+   <div class="w"><span>기간</span><b>${y}년 ${esc(lvDlbl(r.ds))}</b><em>${esc(r.t)} · 총 ${lvFmtN(n)}일</em></div></div>
+   <div class="otp-work" style="min-height:130px"><span>사유</span><div>${esc(r.r||'')}</div></div>
+   <div class="otp-foot"><p>위와 같이 ${half?'반차':'연차'} 계획서를 제출합니다.</p><div class="dt">${sub}<br>신청자<b>${esc(r.w)}</b> (서명)</div></div></div></div>`}
 function lvRenderReq(){
   const el=$('#lv'),fk=document.activeElement&&document.activeElement.id;
   const P={req:lvPanelReq,mine:lvPanelMine,inbox:lvPanelInbox,paper:lvPanelPaper}[lv.tab]||lvPanelReq;
@@ -2455,7 +2459,7 @@ if(h0==='leave')lvOpen(); /* #leave 주소로 들어오면 연차관리표를 �
 window.PD_DIRECT=true;var bd=document.getElementById('bPrintDept');if(bd)bd.textContent='부서별 인쇄';
 (function(){var b=document.getElementById('bPrint');b.textContent='전체 인쇄';b.onclick=function(){if(st.edit)setEdit(false);render();window.print()}})();
 </script>
-<div id="otBack" class="no-print"><div id="otBox" role="dialog" aria-label="잔업·야근·철야·특근 보고서"><div class="oh"><h2>🌙 잔업·야근·철야·특근 보고서</h2><button type="button" class="btn" id="otClose">닫기</button></div><div class="ob" id="otBody"></div></div></div>
+<div id="otBack" class="no-print"><div id="otBox" role="dialog" aria-label="추가 근무 보고서"><div class="oh"><h2>🌙 추가 근무 보고서 <small style="font-weight:500;font-size:12.5px;color:#6b7280;margin-left:6px">잔업·야근·철야·특근</small></h2><button type="button" class="btn" id="otClose">닫기</button></div><div class="ob" id="otBody"></div></div></div>
 <div id="otPrintArea"></div>
 <script>
 (function(){
