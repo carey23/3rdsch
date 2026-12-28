@@ -32,6 +32,11 @@
 .mwk.book em{font-weight:700}
 .mwinfo{background:var(--accent-bg);border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.55;margin:4px 0 2px;word-break:break-all}
 /* ----- 주간 달력(체크포인트+도서목록) ----- */
+.mwbar{flex-direction:column;align-items:stretch;gap:8px}
+.mwtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mwdeptbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.mwdl{font-weight:800;font-size:13px;display:flex;flex-direction:column;line-height:1.25}.mwdl small{font-weight:600;color:var(--sub);font-size:11px}
+
 .memo-grid[hidden],#mwSch[hidden]{display:none!important}
 .mwbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .mwseg{display:inline-flex;background:var(--accent-bg);border-radius:10px;padding:3px}
@@ -2254,7 +2259,7 @@ function htmlHold(){return list('hold').map(g=>`<div class="card"><h3>${esc(g.ti
 const MW_STEPS={'원고정리':'#7c3aed','초교':'#2457c5','재교':'#0f8a8a','삼교':'#c2410c','내지 디자인':'#be185d','표지 디자인':'#2e7d32','마감(발주)':'#475569'};
 const MW_WD=['월','화','수','목','금','토','일'];
 const MW_HOL={'2026-12-25':'성탄절','2027-01-01':'신정','2027-02-06':'설날 연휴','2027-02-07':'설날','2027-02-08':'설날 연휴','2027-02-09':'대체공휴일'};
-const mw={srcM:true,srcB:true,view:lsGet('jp_mwview')||'sch',weeks:1,start:null,hideEmpty:true,hideDone:false,open:{},pk:null};
+const mw={srcM:true,srcB:true,dept:'',view:'sch',weeks:1,start:null,hideEmpty:true,hideDone:false,open:{},pk:null};
 const mwMon=d=>{const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));x.setHours(0,0,0,0);return x};
 const mwAdd=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 mw.start=mwMon(TODAY);
@@ -2282,16 +2287,16 @@ function mwRender(){const box=$('#mwSch'),bar=$('#mwBar'),memo=$('#memo');if(!bo
   const sch=mw.view==='sch';box.hidden=!sch;memo.hidden=sch;
   const ds=[];for(let i=0;i<mw.weeks*7;i++)ds.push(mwAdd(mw.start,i));
   const f=ds[0],l=ds[ds.length-1];
-  bar.innerHTML=`<div class="mwseg"><button data-mwv="sch" class="${sch?'on':''}">스케줄러</button><button data-mwv="card" class="${sch?'':'on'}">카드 (기존)</button></div>`+(sch?
+  bar.innerHTML=`<div class="mwtop">`+(sch?
    `<div class="mwseg"><button data-mww="1" class="${mw.weeks===1?'on':''}">1주</button><button data-mww="2" class="${mw.weeks===2?'on':''}">2주</button></div>
     <span class="mwnav"><button data-mwn="-1" aria-label="이전">‹</button><b>${f.getMonth()+1}/${f.getDate()} (월) ~ ${l.getMonth()+1}/${l.getDate()} (일)</b><button data-mwn="1" aria-label="다음">›</button><button data-mwn="0">오늘</button></span>
-    <span class="mwsp"></span><button class="chip${mw.srcM?' on':''}" data-mwsm title="체크포인트 카드에서 읽은 일정">체크포인트</button><button class="chip${mw.srcB?' on':''}" data-mwsb title="도서 목록의 작업자별 줄 — 마감일을 안 넣었으면 최종 갱신일에 표시">도서 목록</button><button class="chip${mw.hideEmpty?' on':''}" data-mwhe>빈 줄 숨김</button><button class="chip${mw.hideDone?' on':''}" data-mwhd>완료 숨김</button>`+(isAdmin()?`<button class="btn primary" data-mwadd>+ 일정 추가</button>`:''):'');
+    <span class="mwsp"></span><button class="chip${mw.srcM?' on':''}" data-mwsm title="체크포인트 카드에서 읽은 일정">체크포인트</button><button class="chip${mw.srcB?' on':''}" data-mwsb title="도서 목록의 작업자별 줄 — 마감일을 안 넣었으면 최종 갱신일에 표시">도서 목록</button><button class="chip${mw.hideEmpty?' on':''}" data-mwhe>빈 줄 숨김</button><button class="chip${mw.hideDone?' on':''}" data-mwhd>완료 숨김</button>`+(isAdmin()?`<button class="btn primary" data-mwadd>+ 일정 추가</button>`:''):'')+`</div><div class="mwdeptbar"><span class="mwdl">부서별 보기<small>눌러서 선택하세요</small></span><div class="jr-chips">`+['',...DEPTS].map(d=>`<button type="button" class="jr-chip${mw.dept===d?' on':''}" style="--gc:var(--${d?deptCls(d):'accent'})" data-mwd="${esc(d)}">${d||'전체'}</button>`).join('')+`</div></div>`;
   if(!sch)return;
   const all=[...(mw.srcM?mwItems():[]),...(mw.srcB?mwBookItems():[])],inR=new Set(ds.map(iso));
   const cols='112px '+ds.map(d=>(d.getDay()===0||d.getDay()===6)?'minmax(0,.42fr)':'minmax(0,1fr)').join(' ');
   const T=iso(TODAY);
   const known=new Set(ORG.flatMap(o=>o[1]));const extra=[...new Set(all.filter(x=>x.w&&!known.has(x.w)&&inR.has(x.date)).map(x=>x.w))];
-  const groups=ORG.map(([dn,ns,cl])=>[dn,ns,`var(--${cl})`]);if(extra.length)groups.push(['기타(외부)',extra,'var(--gx)']);
+  const groups=ORG.filter(o=>!mw.dept||o[0]===mw.dept).map(([dn,ns,cl])=>[dn,ns,`var(--${cl})`]);if(extra.length&&(!mw.dept||mw.dept==='기타 · 외주'))groups.push(['기타(외부)',extra,'var(--gx)']);
   let h=`<div class="mwrow mwhd" style="grid-template-columns:${cols}"><div></div>`+ds.map(d=>{const k=iso(d),we=d.getDay()===0||d.getDay()===6;
     return `<div class="mwc${k===T?' today':''}${we?' we':''}${MW_HOL[k]?' hol':''}">${MW_WD[(d.getDay()+6)%7]}<small>${d.getMonth()+1}/${d.getDate()}${MW_HOL[k]?' '+MW_HOL[k]:''}</small></div>`}).join('')+'</div>';
   let shown=0;
@@ -2335,7 +2340,7 @@ function mwBookPanel(r,w){const e=eff(r,w),due=r['pq_'+w]||'',step=r['pt_'+w]||'
 const mwClose=()=>{const p=document.getElementById('mwPn');if(p){p.classList.remove('on');document.getElementById('mwShade').classList.remove('on')}mw.pk=null};
 function mwStale(){const x=mw.pk;if(!x||x.kind==='b')return false;const it=(x.g.items||[])[x.j];if(!it||it.text!==x.orig){toast('다른 사람이 먼저 수정했습니다. 다시 열어 주세요.');mwClose();mwRender();return true}return false}
 document.addEventListener('click',e=>{const T=e.target;
-  const v=T.closest('[data-mwv]');if(v){mw.view=v.dataset.mwv;lsSet('jp_mwview',mw.view);mwRender();return}
+  const dp=T.closest('[data-mwd]');if(dp){mw.dept=dp.dataset.mwd;mwRender();return}
   const w=T.closest('[data-mww]');if(w){mw.weeks=+w.dataset.mww;mwRender();return}
   const n=T.closest('[data-mwn]');if(n){const k=+n.dataset.mwn;mw.start=k===0?mwMon(TODAY):mwAdd(mw.start,7*mw.weeks*k);mwRender();return}
   if(T.closest('[data-mwsm]')){mw.srcM=!mw.srcM;mwRender();return}
