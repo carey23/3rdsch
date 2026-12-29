@@ -560,6 +560,13 @@ body.ad-open>#dock,body.ad-open>.wrap,body.ad-open>#jr,body.ad-open>#lv{display:
 .paper .ft tr:first-child td{border-top:0}.paper .ft td:first-child{border-left:0}
 .paper .ft td.k{width:104px;text-align:center;letter-spacing:.2em;white-space:nowrap;background:var(--pb);font-weight:700;color:#3b4a6b;font-size:13px}
 .paper .ft td.v{white-space:pre-wrap;word-break:break-word}.paper .ft td.work{min-height:120px;vertical-align:top;padding:16px}
+.sgb{display:inline-flex;align-items:center;gap:6px;margin-left:10px;vertical-align:middle}.sgb img{height:44px;max-width:150px;object-fit:contain}
+.sgn0{font:inherit;font-size:12.5px;font-weight:700;color:var(--accent);background:var(--accent-bg);border:1px dashed var(--accent);border-radius:99px;padding:4px 12px;cursor:pointer}
+.sgx{font:inherit;font-size:11px;border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:99px;padding:1px 8px;cursor:pointer}
+.only-print{display:none}@media print{.only-print{display:inline-block!important}.sgn0,.sgx{display:none!important}.sigmod{display:none!important}}
+.sigmod{position:fixed;inset:0;z-index:9999;background:rgba(20,28,45,.5);display:grid;place-items:center;padding:16px}
+.sigbox{background:#fff;color:#1c2333;border-radius:16px;padding:18px 20px;width:min(680px,100%);box-shadow:0 20px 60px rgba(0,0,0,.3)}.sigbox h3{margin:0 0 10px;font-size:17px}.sigbox h3 small{font-weight:500;color:#667;font-size:12px;margin-left:8px}
+.sigbox canvas{width:100%;aspect-ratio:8/3;border:2px dashed #b9c2d6;border-radius:12px;background:#fbfcfe;touch-action:none;cursor:crosshair;display:block}.sigbox p{margin:8px 0;font-size:12px;color:#667}.sigbt{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .paper .ft .sg{display:inline-block;min-width:90px;margin-left:10px;border-bottom:1px solid #9aa3b5;color:#9aa3b5;font-size:11.5px;text-align:right;letter-spacing:.1em}
 .paper .end{text-align:center;padding:34px 0 8px;font-size:15px;color:#1c2333}
 .paper .end b{color:var(--pa);border-bottom:2px solid var(--pa);padding:0 4px}
@@ -2062,7 +2069,7 @@ function otPaper(){const r=ot.rows.find(x=>x.id===ot.paper);if(!r){ot.paper='';r
    <div class="paper otp"><div class="top"><div class="tt"><small>OVERTIME REPORT</small><h4>추가 근무 보고서</h4><div class="opts">${OT_KINDS.map(k=>`<span class="opt${r.kind===k?' on':''}">${k}</span>`).join('')}</div></div>
     <table class="sgn"><tr><th>부장</th><th>상무</th><th>사장</th></tr><tr><td>${stamp(r.ok1_by,r.ok1_at)}</td><td>${stamp(r.ok2_by,r.ok2_at)}</td><td></td></tr></table></div>
     <table class="ft"><tr><td class="k">소속부서</td><td colspan="3" class="v">${esc(r.dept||'')}</td></tr>
-     <tr><td class="k">직 위</td><td style="width:34%" class="v">${esc(r.rank||'')}</td><td class="k">성 명</td><td class="v">${esc(r.author)}<span class="sg">(서명)</span></td></tr>
+     <tr><td class="k">직 위</td><td style="width:34%" class="v">${esc(r.rank||'')}</td><td class="k">성 명</td><td class="v">${esc(r.author)}${sigBox(r.author)}</td></tr>
      <tr><td class="k">기 간</td><td colspan="3" class="v"><b>${esc(per)}</b> · ${otDur(r.t_from,r.t_to)}</td></tr>
      <tr><td class="k">진행업무</td><td colspan="3" class="v work">${esc(r.work)}</td></tr></table>
     <div class="end">위와 같이 <b>${esc(r.kind)}</b> 보고서를 제출합니다.<div class="dt">${ko}</div><div class="by">작성자 ${esc(r.author)}<i></i></div></div></div>`}
@@ -2184,6 +2191,35 @@ function lvPanelInbox(){
     return `<tr><td><b>${esc(nm(r.w))}</b><div class="rq-sub">${esc(deptOf(r.w))}${r.a1?' · 1차 '+esc(r.a1.n)+' 승인':''}</div></td><td>${esc(r.t)}</td><td>${esc(lvDlbl(r.ds))}${r.r?`<div class="rq-sub">${esc(r.r)}</div>`:''}</td><td>${lvFmtN(days)}일</td><td>${I.rem==null?'–':lvFmtN(I.rem)+' → <b>'+lvFmtN(I.rem-days)+'</b>'}</td><td>${ov.length?`<span style="color:#c77700;font-weight:700">${esc(ov.join(' / '))}</span>`:'<span class="rq-sub">없음</span>'}</td><td>${`<div class="rq-ib"><button type="button" class="rq-b ok" data-rqok="${r.id}">${fin?'승인':'1차 승인'}</button><button type="button" class="rq-b no" data-rqno="${r.id}">반려</button></div>`}</td></tr>`};
   return `<div class="rq-card"><h3>승인함 <span class="rq-c ${pend.length?'w':'n'}">대기 ${pend.length}</span> <span class="rq-sub" style="font-weight:500">— 내가 승인할 수 있는 신청만 표시됩니다</span></h3>${pend.length?`<table class="rq-t"><thead><tr><th>신청자</th><th>종류</th><th>기간</th><th>일수</th><th>잔여 → 승인 후</th><th>같은 부서 겹침</th><th></th></tr></thead><tbody>${pend.map(row).join('')}</tbody></table>`:'<div class="rq-sub">대기 중인 신청이 없습니다.</div>'}</div>
   ${done.length?`<div class="rq-card"><h3>최근 처리 내역</h3><table class="rq-t"><tbody>${done.map(r=>`<tr><td>${esc(nm(r.w))}</td><td>${esc(r.t)}</td><td>${esc(lvDlbl(r.ds))}</td><td>${lvChip(r)}${r.st==='x'&&r.rr?` <span class="rq-sub">"${esc(r.rr)}"</span>`:''}</td><td>${r.st==='o'?`<button type="button" class="rq-b" data-rqpaper="${r.id}">계획서</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:''}`}
+/* ----- 직접 서명 (이 기기의 브라우저에만 저장, 서버로 보내지 않음) ----- */
+const SIG_K=w=>'jp-sig-'+w;
+const sigGet=w=>{try{return localStorage.getItem(SIG_K(w))||''}catch(e){return ''}};
+function sigBox(w){const img=sigGet(w),mine=!!myId&&myId===w;
+  if(img)return `<span class="sgb"><img src="${img}" alt="서명">${mine?`<button type="button" class="sgx no-print" data-sig="${esc(w)}" title="다시 서명">다시</button>`:''}</span>`;
+  return mine?`<button type="button" class="sgb sgn0 no-print" data-sig="${esc(w)}">✍ 서명하기</button><span class="sg only-print">(서명)</span>`:`<span class="sg">(서명)</span>`}
+function sigOpen(w){if(document.getElementById('sigMod'))return;
+  const m=document.createElement('div');m.id='sigMod';m.className='sigmod';
+  m.innerHTML=`<div class="sigbox"><h3>서명하기 <small>${esc(w)} · 마우스·손가락·펜으로 그려 주세요</small></h3><canvas id="sigCv" width="640" height="240"></canvas>
+   <p>서명은 이 기기의 브라우저에만 저장되며 서버로 전송되지 않습니다.</p>
+   <div class="sigbt"><button type="button" class="lv-btn" id="sigClr">지우기</button><button type="button" class="lv-btn" id="sigDel">저장된 서명 삭제</button><span class="lv-sp"></span><button type="button" class="lv-btn" id="sigNo">취소</button><button type="button" class="lv-btn primary" id="sigOk">저장</button></div></div>`;
+  document.body.appendChild(m);
+  const cv=m.querySelector('#sigCv'),cx=cv.getContext('2d');cx.lineWidth=4;cx.lineCap='round';cx.lineJoin='round';cx.strokeStyle='#1b2a4a';
+  let dn=false,dirty=false;const pt=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+  cv.onpointerdown=e=>{dn=true;cv.setPointerCapture(e.pointerId);const [x,y]=pt(e);cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+.1,y+.1);cx.stroke();dirty=true;e.preventDefault()};
+  cv.onpointermove=e=>{if(!dn)return;const [x,y]=pt(e);cx.lineTo(x,y);cx.stroke();e.preventDefault()};
+  cv.onpointerup=cv.onpointercancel=()=>{dn=false};
+  const done=()=>{m.remove();if(lv.on)lvRender();else if(ot.on)otRender()};
+  m.querySelector('#sigClr').onclick=()=>{cx.clearRect(0,0,cv.width,cv.height);dirty=false};
+  m.querySelector('#sigNo').onclick=()=>m.remove();
+  m.querySelector('#sigDel').onclick=()=>{try{localStorage.removeItem(SIG_K(w))}catch(e){}toast('저장된 서명을 삭제했습니다');done()};
+  m.querySelector('#sigOk').onclick=()=>{if(!dirty){toast('서명을 먼저 그려 주세요');return}
+    /* 여백 잘라내기 */
+    const d=cx.getImageData(0,0,cv.width,cv.height).data;let x0=cv.width,y0=cv.height,x1=0,y1=0;
+    for(let y=0;y<cv.height;y++)for(let x=0;x<cv.width;x++)if(d[(y*cv.width+x)*4+3]>8){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+    const p=8,W=Math.min(cv.width,x1-x0+2*p),H=Math.min(cv.height,y1-y0+2*p),o=document.createElement('canvas');o.width=W;o.height=H;
+    o.getContext('2d').drawImage(cv,Math.max(0,x0-p),Math.max(0,y0-p),W,H,0,0,W,H);
+    try{localStorage.setItem(SIG_K(w),o.toDataURL('image/png'));toast('서명을 저장했습니다')}catch(e){toast('이 브라우저에서는 서명을 저장할 수 없습니다')}done()}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sig]');if(b){e.preventDefault();sigOpen(b.dataset.sig)}});
 function lvPanelPaper(){
   const list=lvReqs().filter(r=>r.st==='o'&&(lvInChain(r)||isAdmin()||r.w===myId));
   if(!list.length)return `<div class="rq-card"><div class="rq-sub">승인된 신청이 없습니다. 승인되면 여기서 종이 양식 그대로 출력할 수 있습니다.</div></div>`;
@@ -2195,7 +2231,7 @@ function lvPanelPaper(){
   <div class="paper"><div class="top"><div class="tt"><small>LEAVE PLAN</small><h4>연차 · 반차 계획서</h4><div class="opts"><span class="opt${half?'':' on'}">연차</span><span class="opt${half?' on':''}">반차</span></div></div>
    <table class="sgn"><tr><th>부장</th><th>${lvHeadLbl(r.w)}</th><th>사장</th></tr><tr><td>${r.a1?`<span class="stamp">${esc(r.a1.n)}<br>${a1T}</span>`:rk==='부장'?`<span class="stamp g">${esc(r.w)}<br>제출</span>`:''}</td><td><span class="stamp">${esc(r.dn||'')}<br>${dnT}</span></td><td></td></tr></table></div>
    <table class="ft"><tr><td class="k">소속부서</td><td colspan="3" class="v">${esc(deptOf(r.w))}</td></tr>
-    <tr><td class="k">직 위</td><td style="width:34%" class="v">${esc(rk)}</td><td class="k">성 명</td><td class="v">${esc(r.w)}<span class="sg">(서명)</span></td></tr>
+    <tr><td class="k">직 위</td><td style="width:34%" class="v">${esc(rk)}</td><td class="k">성 명</td><td class="v">${esc(r.w)}${sigBox(r.w)}</td></tr>
     <tr><td class="k">기 간</td><td colspan="3" class="v"><b>${y}년 ${esc(lvDlbl(r.ds))}</b> · ${esc(r.t)} ${lvFmtN(lvRDays(r))}일</td></tr>
     <tr><td class="k">사 유</td><td colspan="3" class="v">${esc(r.r||'')||'<span style="color:#9aa3b5">-</span>'}</td></tr></table>
    <div class="end">위와 같이 <b>${half?'반차':'연차'}</b> 계획서를 제출합니다.<div class="dt">${sub}</div><div class="by">신청자 ${esc(r.w)}<i></i></div></div></div></div>`}
