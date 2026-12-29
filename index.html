@@ -552,7 +552,7 @@ body.ad-open>#dock,body.ad-open>.wrap,body.ad-open>#jr,body.ad-open>#lv{display:
 .paper .opt.on{background:var(--pa);border-color:var(--pa);color:#fff}
 .paper .sgn{border-collapse:separate;border-spacing:0;font-size:12.5px;width:auto;flex:none;border:1px solid var(--pl);border-radius:10px;overflow:hidden}
 .paper .sgn th{background:var(--pa);color:#fff;font-weight:700;letter-spacing:.2em;padding:5px 0;width:84px;text-align:center;border-left:1px solid rgba(255,255,255,.22)}.paper .sgn th:first-child{border-left:0}
-.paper .sgn td{height:70px;text-align:center;vertical-align:middle;border-left:1px solid var(--pl);background:#fff}.paper .sgn td:first-child{border-left:0}
+.paper .sgn th small{font-size:9.5px;font-weight:500;letter-spacing:.1em;opacity:.8}.paper .sgn td{height:70px;text-align:center;vertical-align:middle;border-left:1px solid var(--pl);background:#fff}.paper .sgn td:first-child{border-left:0}
 .paper .stamp{display:inline-grid;place-items:center;width:50px;height:50px;border:2px solid #d33;border-radius:50%;color:#d33;font-size:11px;font-weight:800;line-height:1.15;transform:rotate(-8deg);box-shadow:inset 0 0 0 2px rgba(221,51,51,.12)}
 .paper .stamp.g{border-color:#9aa3b5;color:#8a94ab;box-shadow:none}
 .paper .ft{width:100%;border-collapse:separate;border-spacing:0;margin-top:26px;font-size:14.5px;border:1px solid var(--pl);border-radius:12px;overflow:hidden}
@@ -2048,6 +2048,10 @@ $('#bLv').onclick=()=>lvOpen();
 /* ---------- 추가 근무 보고서 (서버: ot_reports · ot_list / ot_save / ot_approve / ot_delete) ----------
    결재: 1차 = 같은 부서 부장(부장이 없는 부서는 차인태), 최종 = 강선혜 상무. 1차 승인 전까지만 작성자가 수정·삭제 가능. */
 const OT_KINDS=['잔업','야근','철야','특근'];
+const OT_S1={'출판1부':'차인태','출판2부':'이미향','디자인부':'이연주','영업마케팅부':'정경민','경영지원본부':'윤지연','관리부':'윤지연','물류부':'윤지연'};
+const otS1=d=>OT_S1[String(d||'').split(' ')[0]]||'차인태';
+const OT_RK={'차인태':'부장','이미향':'부장','이연주':'차장','정경민':'차장','윤지연':'부장','강선혜':'상무'};
+const otRk=w=>rankOf(w)||OT_RK[w]||'결재';
 const ot={paper:'',on:false,rows:[],me:null,flt:'all',mon:'',form:null,busy:false,scroll:0,loaded:false};
 const otWd=d=>'일월화수목금토'[new Date(d+'T00:00:00').getDay()];
 const otDur=(a,b)=>{const m=x=>(+x.slice(0,2))*60+(+x.slice(3,5));let d=m(b)-m(a);if(d<=0)d+=1440;const h=Math.floor(d/60),n=d%60;return h+'시간'+(n?' '+n+'분':'')};
@@ -2077,7 +2081,7 @@ function otPaper(){const r=ot.rows.find(x=>x.id===ot.paper);if(!r){ot.paper='';r
   const stamp=(by,at)=>by?`<span class="stamp">${esc(by)}<br>${otMd(at)}</span>`:'';
   $('#ot').innerHTML=`<div class="lv-hero no-print"><button type="button" class="lv-btn" id="otPBack">← 목록으로</button><h2>추가 근무 보고서</h2><span class="lv-sp"></span><button type="button" class="lv-btn primary" id="otPrint">인쇄 · PDF 저장</button></div>
    <div class="paper otp"><div class="top"><div class="tt"><small>OVERTIME REPORT</small><h4>추가 근무 보고서</h4><div class="opts">${OT_KINDS.map(k=>`<span class="opt${r.kind===k?' on':''}">${k}</span>`).join('')}</div></div>
-    <table class="sgn"><tr><th>부장</th><th>상무</th><th>사장</th></tr><tr><td>${stamp(r.ok1_by,r.ok1_at)}</td><td>${stamp(r.ok2_by,r.ok2_at)}</td><td></td></tr></table></div>
+    <table class="sgn"><tr><th>${esc(otRk(otS1(r.dept)))}<br><small>1차</small></th><th>${esc(otRk('강선혜'))}<br><small>최종</small></th></tr><tr><td>${stamp(r.ok1_by,r.ok1_at)}</td><td>${stamp(r.ok2_by,r.ok2_at)}</td></tr></table></div>
     <table class="ft"><tr><td class="k">소속부서</td><td colspan="3" class="v">${esc(r.dept||'')}</td></tr>
      <tr><td class="k">직 위</td><td style="width:34%" class="v">${esc(r.rank||'')}</td><td class="k">성 명</td><td class="v">${esc(r.author)}${sigBox(r.author,'ot'+r.id)}</td></tr>
      <tr><td class="k">기 간</td><td colspan="3" class="v"><b>${esc(per)}</b> · ${otDur(r.t_from,r.t_to)}</td></tr>
@@ -2088,7 +2092,7 @@ function otRender(){const el=$('#ot');if(!el||!ot.on)return;if(ot.paper)return o
   const L=otList(),todo=otTodo().length,wait=ot.rows.filter(r=>!r.ok2_by).length;
   const chip=(k,t,n)=>`<button type="button" class="jr-chip${ot.flt===k?' on':''}" style="--gc:var(--accent)" data-otf="${k}">${t}${n!=null?' '+n:''}</button>`;
   el.innerHTML=`<div class="lv-hero no-print"><button type="button" class="lv-btn" id="otBack">← 현황판으로</button><h2>추가 근무 보고서</h2>
-    <span class="ot-guide">잔업·야근·철야·특근을 보고하면 <b>같은 부서 부장 → 강선혜 상무</b> 순서로 승인합니다. 1차 승인 전까지만 수정·삭제할 수 있습니다.</span><span class="lv-sp"></span>
+    <span class="ot-guide">잔업·야근·철야·특근을 보고하면 <b>부서 1차 승인자(출판1부 차인태·출판2부 이미향·디자인부 이연주·영업마케팅부 정경민) → 강선혜 상무</b> 순서로 승인합니다. 1차 승인 전까지만 수정·삭제할 수 있습니다.</span><span class="lv-sp"></span>
     <button type="button" class="lv-btn" id="otPrint" title="선택한 달(기본: 이번 달)의 목록을 인쇄합니다">월간 목록</button><button type="button" class="lv-btn primary" id="otNew">+ 보고서 작성</button></div>
    <div class="ot-bar no-print">${chip('all','전체')}${chip('mine','내가 쓴 것')}${chip('todo','내가 승인할 것',todo)}${chip('wait','승인 진행 중',wait)}${chip('done','승인 완료')}
     <span class="lv-sp"></span><select id="otMon" aria-label="월"><option value="">전체 기간</option>${mons.map(m=>`<option value="${m}"${ot.mon===m?' selected':''}>${m.slice(0,4)}년 ${+m.slice(5)}월</option>`).join('')}</select></div>
@@ -2240,7 +2244,9 @@ function lvPanelPaper(){
   const dn=r.dt?new Date(r.dt):null,dnT=dn?String(dn.getMonth()+1).padStart(2,'0')+'.'+String(dn.getDate()).padStart(2,'0'):'';
   return `<div class="rq-card"><h3 class="no-print">승인된 계획서 <select id="rqPaperSel" style="margin-left:8px;border:1px solid var(--line);border-radius:8px;padding:4px 8px;font:inherit">${list.map(x=>`<option value="${x.id}"${x.id===r.id?' selected':''}>${esc(nm(x.w))} · ${esc(lvDlbl(x.ds))} · ${esc(x.t)}</option>`).join('')}</select><button type="button" class="rq-b" style="float:right" id="rqPrint">인쇄 · PDF 저장</button></h3>
   <div class="paper"><div class="top"><div class="tt"><small>LEAVE PLAN</small><h4>연차 · 반차 계획서</h4><div class="opts"><span class="opt${half?'':' on'}">연차</span><span class="opt${half?' on':''}">반차</span></div></div>
-   <table class="sgn"><tr><th>부장</th><th>${lvHeadLbl(r.w)}</th><th>사장</th></tr><tr><td>${r.a1?`<span class="stamp">${esc(r.a1.n)}<br>${a1T}</span>`:rk==='부장'?`<span class="stamp g">${esc(r.w)}<br>제출</span>`:''}</td><td><span class="stamp">${esc(r.dn||'')}<br>${dnT}</span></td><td></td></tr></table></div>
+   ${(()=>{const ch=lvChain(r.w),two=ch.length>1,L=w=>rankOf(w)||({'차인태':'부장','이미향':'부장','이연주':'차장','정경민':'차장','강선혜':'상무','윤지연':'부장'})[w]||'결재',fin=`<td><span class="stamp">${esc(r.dn||'')}<br>${dnT}</span></td>`;
+     return two?`<table class="sgn"><tr><th>${esc(L(ch[0]))}<br><small>1차</small></th><th>${esc(L(ch[1]))}<br><small>최종</small></th></tr><tr><td>${r.a1?`<span class="stamp">${esc(r.a1.n)}<br>${a1T}</span>`:''}</td>${fin}</tr></table>`
+      :`<table class="sgn"><tr><th>${esc(L(ch[0]))}<br><small>최종</small></th></tr><tr>${fin}</tr></table>`})()}</div>
    <table class="ft"><tr><td class="k">소속부서</td><td colspan="3" class="v">${esc(deptOf(r.w))}</td></tr>
     <tr><td class="k">직 위</td><td style="width:34%" class="v">${esc(rk)}</td><td class="k">성 명</td><td class="v">${esc(r.w)}${sigBox(r.w,'lv'+r.id)}</td></tr>
     <tr><td class="k">기 간</td><td colspan="3" class="v"><b>${y}년 ${esc(lvDlbl(r.ds))}</b> · ${esc(r.t)} ${lvFmtN(lvRDays(r))}일</td></tr>
