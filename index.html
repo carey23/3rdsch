@@ -561,7 +561,7 @@ body.ad-open>#dock,body.ad-open>.wrap,body.ad-open>#jr,body.ad-open>#lv{display:
 .paper .ft td.k{width:104px;text-align:center;letter-spacing:.2em;white-space:nowrap;background:var(--pb);font-weight:700;color:#3b4a6b;font-size:13px}
 .paper .ft td.v{white-space:pre-wrap;word-break:break-word}.paper .ft td.work{min-height:120px;vertical-align:top;padding:16px}
 .sgb{display:inline-flex;align-items:center;gap:6px;margin-left:10px;vertical-align:middle}.sgb img{height:44px;max-width:150px;object-fit:contain}
-.lv-btn.redsolid{background:#d92d3a;border-color:#d92d3a;color:#fff}.lv-btn.redsolid:hover{background:#b91f2c;border-color:#b91f2c}
+.jr-keep{display:none}.lv-btn.redsolid{background:#d92d3a;border-color:#d92d3a;color:#fff}.lv-btn.redsolid:hover{background:#b91f2c;border-color:#b91f2c}
 .sgn0{font:inherit;font-size:12.5px;font-weight:700;color:var(--accent);background:var(--accent-bg);border:1px dashed var(--accent);border-radius:99px;padding:4px 12px;cursor:pointer}
 .sgx{font:inherit;font-size:11px;border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:99px;padding:1px 8px;cursor:pointer}
 .only-print{display:none}@media print{.only-print{display:inline-block!important}.sgn0,.sgx{display:none!important}.sigmod{display:none!important}}
@@ -758,6 +758,7 @@ button.jr-tg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
  .jr-mt{font-size:11px}.jr-mt th{color:#444}.jr-mt td{padding:4px 5px}.jr-mt tr{break-inside:avoid}
  .jr-mo{background:#fafafa!important;padding:6px 10px}.jr-mo p{font-size:11px}
  .jr-c.wide{break-inside:auto}
+ .jr-keep{display:block;font-size:10px;line-height:1.35;color:#444;border-top:1px dashed #bbb;margin-top:3px;padding-top:3px}.jr-keep b{color:#111}
  /* 쪽수 줄이기: 한 쪽에 더 많이 담는 촘촘한 인쇄 (내용은 줄이지 않음) */
  .jr-grid{column-count:2;column-gap:8px}.jr-grid .jr-gh,.jr-grid .jr-c.wide{column-span:all}
  .jr-c{margin:0 0 6px}.jr-ch{padding:4px 8px}.jr-av{width:20px;height:20px;font-size:10.5px;border-radius:5px}.jr-nm{font-size:12.5px}
@@ -1849,6 +1850,13 @@ const jrFl=(D,w)=>{const a=jrFlRaw(D,w),e=LEAVE.get(w+'|'+D);const s=new Set(a);
 const jrOp=(D,w)=>{const d=LOGS.get(D);return d&&typeof d['lg_'+w]==='string'?d['lg_'+w]:''};
 /* 오늘 이 사람이 직접 저장한 도서(진행일자를 안 바꿔도 내용·상태·비고를 고쳤다면 '오늘 갱신'으로 본다) */
 const jrTouched=(r,w,D)=>!!(r.by===w&&r.at&&iso(new Date(r.at))===D&&D===iso(TODAY));
+/* ----- 매일 저녁 서버가 저장한 '그날 진행 중이던 도서' ----- */
+const SNAP={};   /* 'YYYY-MM' → {rows:[...], loading, err} */
+function jrSnapMonth(ym){return SNAP[ym]&&SNAP[ym].rows}
+async function jrSnapLoad(ym){const c=SNAP[ym]||(SNAP[ym]={rows:null,loading:false,err:null});if(c.rows||c.loading||c.err)return;c.loading=true;
+  try{const [y,m]=ym.split('-').map(Number),f=`${ym}-01`,t=iso(new Date(y,m,0));c.rows=await window.JPX.adm('jp_snap_list',{p_from:f,p_to:t});c.err=null}catch(e){c.err=(e&&e.message)||'err';c.rows=null}
+  c.loading=false;if(jr.on)jrRender()}
+function jrSnapOf(D,w){const rs=jrSnapMonth(D.slice(0,7));if(!rs)return null;return rs.filter(x=>x.d===D&&x.w===w)}
 function jrCalc(D){
   const isNow=D===iso(TODAY);
   const people=jrPeopleAll();
@@ -1860,7 +1868,10 @@ function jrCalc(D){
       if(v.date===D||jrTouched(r,w,D))done.push([r,v]);else if(isNow&&GO_ACT.includes(v.stage))going.push([r,v])});
     done.sort((a,b)=>ORDER.indexOf(a[1].stage)-ORDER.indexOf(b[1].stage)||(a[0].title||'').localeCompare(b[0].title||'','ko'));
     going.sort((a,b)=>(b[1].age??0)-(a[1].age??0));
-    return {w,done,going,op:jrOp(D,w),fl:jrFl(D,w)}});
+    let keep=[];
+    if(isNow)keep=going.map(([r,v])=>({t:r.title,s:v.stage}));
+    else{const sn=jrSnapOf(D,w)||[],dn=new Set(done.map(([r])=>String(r.id)));keep=sn.filter(x=>!dn.has(String(x.id))).map(x=>({t:x.t,s:x.s}))}
+    return {w,done,going,keep,op:jrOp(D,w),fl:jrFl(D,w)}});
   rows.sort((x,y)=>byRank(x.w,y.w));
   return {isNow,rows};
 }
@@ -1888,6 +1899,7 @@ function jrRender(){
   if(!jr.on)return;
   jrChrome();
   if(jr.mode==='month')return jrRenderMonth();
+  if(jr.mode!=='month')jrSnapLoad(jr.date.slice(0,7));
   const D=jr.date,calc=jrCalc(D),isNow=calc.isNow,rows=calc.rows.filter(x=>jrIn(x.w));
   $('#jrTitle').innerHTML=jrTitleOf(D);
   $('#jrDate').value=D;$('#jrDate').max=iso(TODAY);
@@ -1900,7 +1912,7 @@ function jrRender(){
   whoSel.innerHTML='<option value="">전체</option>'+(myId&&names.includes(myId)?`<option value="${esc(myId)}">나 (${esc(nm(myId))})</option>`:'')+names.filter(n=>n!==myId).map(n=>`<option value="${esc(n)}">${esc(nm(n))}</option>`).join('');
   whoSel.value=names.includes(jr.who)||jr.who===myId?jr.who:'';jr.who=whoSel.value;
   $('#jrAll').checked=jr.all;
-  $('#jrHint').textContent=isNow?'작업자로 지정된 도서의 오늘 진행 내용이 자동으로 모입니다. 카드 아래 칸에 본인 의견을 적으면 자동 저장됩니다.':'지난 날짜는 그날 마지막으로 갱신된 업무 기준입니다.';
+  $('#jrHint').textContent=isNow?'작업자로 지정된 도서의 오늘 진행 내용이 자동으로 모입니다. 카드 아래 칸에 본인 의견을 적으면 자동 저장됩니다.':'지난 날짜는 그날 갱신한 업무와, 매일 저녁 자동 저장된 “변경 없이 진행 중인 도서”를 함께 보여줍니다.';
   const shown=rows.filter(x=>jr.who?x.w===jr.who:true).sort((a,b)=>byRank(a.w,b.w));
   let lastD=null;const hdr=x=>{const d=deptOf(x.w);if(d===lastD)return '';const first=lastD===null;lastD=d;const m=shown.filter(y=>deptOf(y.w)===d);return `<div class="jr-gh${first?'':' pb'}" style="--gc:var(--${deptCls(d)})"><b>${esc(d)}</b><span>${m.length}명 · ${m.reduce((t,y)=>t+y.done.length,0)}건 갱신</span></div>`};
   const ae=document.activeElement,keepFocus=ae&&ae.classList&&ae.classList.contains('jr-op')?{w:ae.dataset.w,s:ae.selectionStart,e:ae.selectionEnd}:null;
@@ -1909,12 +1921,13 @@ function jrRender(){
     const items=x.done.map(([r,v])=>{const co=(r.workers||[]).filter(n=>n!==w);
       return `<div class="jr-it"><span class="jr-st" style="--c:${col(v.stage)}">${esc(v.stage)}</span><div class="jr-tt">${esc(r.title)}${r.rev?`<em>${revH(r.rev)}</em>`:''}${stepsLine(r,false)}</div>
        ${v.note?`<div class="jr-nt">${esc(v.note)}</div>`:''}${co.length?`<div class="jr-co">함께: ${esc(co.join(', '))}</div>`:''}</div>`}).join('');
-    const going=x.going.length?`<details class="jr-on"><summary>계속 진행 중인 도서 ${x.going.length}건</summary>${x.going.map(([r,v])=>`<div class="o" style="--c:${col(v.stage)}"><i></i><b>${esc(r.title)}</b><span>${esc(v.stage)} · ${v.age==null?'상시':v.age+'일 전'}</span></div>`).join('')}</details>`:'';
+    const keepLine=x.keep&&x.keep.length?`<div class="jr-keep"><b>변경 없이 진행 중 ${x.keep.length}건</b> ${x.keep.map(k=>esc(k.t)+'('+esc(k.s)+')').join(' · ')}</div>`:'';
+    const going=!isNow&&x.keep&&x.keep.length?`<details class="jr-on"><summary>변경 없이 진행 중이던 도서 ${x.keep.length}건</summary>${x.keep.map(k=>`<div class="o" style="--c:${col(k.s)}"><i></i><b>${esc(k.t)}</b><span>${esc(k.s)}</span></div>`).join('')}</details>${keepLine}`:x.going.length?`<details class="jr-on"><summary>계속 진행 중인 도서 ${x.going.length}건</summary>${x.going.map(([r,v])=>`<div class="o" style="--c:${col(v.stage)}"><i></i><b>${esc(r.title)}</b><span>${esc(v.stage)} · ${v.age==null?'상시':v.age+'일 전'}</span></div>`).join('')}</details>${keepLine}`:'';
     const op=can?`<label for="op-${esc(w)}">${w===myId?'내 의견·메모':esc(nm(w))+' 의견·메모 (관리자 수정)'}<span class="jr-sv" data-k="${esc(D+'|'+w)}"></span></label><textarea class="jr-op" id="op-${esc(w)}" data-jw="${esc(w)}" rows="2" placeholder="오늘 업무에 대한 의견, 이슈, 내일 계획을 남겨 보세요" maxlength="3000">${esc(x.op)}</textarea><div class="op-p">${esc(x.op)}</div>`
       :(x.op.trim()?`<label>${esc(nm(w))}의 의견·메모</label><div class="jr-ro op-p2">${esc(x.op)}</div><div class="op-p">${esc(x.op)}</div>`:'');
-    return hdr(x)+`<article class="jr-c${w===myId?' me':''}${(!x.done.length&&!x.op.trim()&&!x.fl.length)?' idle':''}" style="--gc:var(--${gc})"><div class="jr-ch"><span class="jr-av">${esc(w.slice(0,1))}</span><div class="jr-nm">${esc(nm(w))}<small>${esc(gn)}</small></div><span class="jr-cnt${x.done.length?'':' z'}">${x.done.length?x.done.length+'건 갱신':'갱신 없음'}</span></div>
+    return hdr(x)+`<article class="jr-c${w===myId?' me':''}${(!x.done.length&&!x.op.trim()&&!x.fl.length&&!(x.keep&&x.keep.length))?' idle':''}" style="--gc:var(--${gc})"><div class="jr-ch"><span class="jr-av">${esc(w.slice(0,1))}</span><div class="jr-nm">${esc(nm(w))}<small>${esc(gn)}</small></div><span class="jr-cnt${x.done.length?'':' z'}">${x.done.length?x.done.length+'건 갱신':'갱신 없음'}</span></div>
       ${jrAttHtml(w,x.fl,canWrite&&(isSuper()||w===myId))}
-      <div class="jr-b">${items||'<div class="jr-none">'+(isNow?'오늘 갱신한 업무가 없습니다.':'이 날 갱신한 업무가 없습니다.')+'</div>'}${going}</div>
+      <div class="jr-b">${items||'<div class="jr-none">'+(isNow?'오늘 갱신한 업무가 없습니다.':'이 날 갱신한 업무가 없습니다.'+(x.keep&&x.keep.length?' (아래 진행 중 도서 참고)':''))+'</div>'}${going}</div>
       ${op?`<div class="jr-opw${x.op.trim()?'':' empty'}">${op}</div>`:''}</article>`}).join('')
     :'<div class="jr-empty">표시할 내용이 없습니다. 위에서 “갱신 없는 사람도 보기”를 켜 보세요.</div>';
   document.querySelectorAll('#jrGrid .jr-op').forEach(t=>{t.style.height='auto';t.style.height=Math.max(64,t.scrollHeight+2)+'px'});
@@ -2352,6 +2365,7 @@ function jrRenderMonth(){
   const c=jr.hc[ym];
   if(!c||(!c.rows&&!c.err)){$('#jrK').innerHTML='';$('#jrGrid').innerHTML='<div class="jr-load">변경 이력을 불러오는 중…</div>';jrLoadHist(ym);return}
   if(c.err){$('#jrK').innerHTML='';$('#jrGrid').innerHTML=`<div class="jr-empty">변경 이력을 불러오지 못했습니다 (${esc(c.err)}). <button type="button" class="btn" id="jrRetry">다시 시도</button></div>`;return}
+  jrSnapLoad(ym);
   const m=jrMonthCalc(ym);
   const inD=w=>jrIn(w);
   const list=m.people.filter(inD).sort((a,b)=>DEPTS.indexOf(deptOf(a))-DEPTS.indexOf(deptOf(b))||(ORG.flatMap(g=>g[1]).indexOf(a)+1||999)-(ORG.flatMap(g=>g[1]).indexOf(b)+1||999)||a.localeCompare(b,'ko'));
@@ -2377,7 +2391,7 @@ function jrRenderMonth(){
       return bk+op}).join('');
     const rows={length:nRows};
     return hdr(w)+`<article class="jr-c jr-wide wide${w===myId?' me':''}" style="--gc:var(--${gc})"><div class="jr-ch"><span class="jr-av">${esc(w.slice(0,1))}</span><div class="jr-nm">${esc(nm(w))}<small>${esc(gn)}</small></div><span class="jr-cnt">${rows.length}건 · ${Object.keys(m.per[w]||{}).length}일</span></div>
-      ${(()=>{const a=m.att[w];const t=a?[...FLAGS,...LEAVES].filter(f=>a[f]).map(f=>`${f} ${a[f].length}일`).join(' · '):'';return t?`<div class="jr-sum">근태: ${esc(t)}</div>`:''})()}
+      ${(()=>{const rs=jrSnapMonth(ym);if(!rs)return '';const days=new Set(rs.filter(x=>x.w===w&&!(m.per[w]||{})[x.d]).map(x=>x.d));if(!days.size)return '';const bk=[...new Set(rs.filter(x=>x.w===w).map(x=>x.t))];return `<div class="jr-sum">갱신 없이 담당 도서가 진행 중이던 날: <b>${days.size}일</b> <span class="none">(매일 저녁 자동 저장 기준 · 이 달 담당 진행 도서 ${bk.length}권)</span></div>`})()}${(()=>{const a=m.att[w];const t=a?[...FLAGS,...LEAVES].filter(f=>a[f]).map(f=>`${f} ${a[f].length}일`).join(' · '):'';return t?`<div class="jr-sum">근태: ${esc(t)}</div>`:''})()}
       <div class="jr-b">${body?`<table class="jr-mt"><thead><tr><th style="width:84px">날짜</th><th style="width:30%">도서</th><th style="width:76px">단계</th><th>진행 내용</th></tr></thead><tbody>${body}</tbody></table>`:'<div class="jr-none">이 달에 기록된 진행 내용이 없습니다.</div>'}</div></article>`}).join('')
     :'<div class="jr-empty">이 달에 표시할 기록이 없습니다.</div>';
   const now=new Date();
