@@ -729,6 +729,11 @@ button.jr-tg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .jr-op:focus{outline:2px solid color-mix(in srgb,var(--gc) 60%,transparent);outline-offset:0;border-color:transparent}
 .jr-ro{font-size:13px;white-space:pre-wrap;line-height:1.55}
 .op-p{display:none}
+.of-r{color:#d92f2f;font-weight:700}.of-b{color:#1d5fd6;font-weight:700}.of-g{color:#14833f;font-weight:700}.of-y{background:#fff17a;color:#111;padding:0 2px;border-radius:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.op-tb{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0 6px}.op-tb button{font:inherit;font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:3px 10px;cursor:pointer}
+.op-tb button:hover{border-color:var(--accent)}.op-tb .c-r{color:#d92f2f}.op-tb .c-b{color:#1d5fd6}.op-tb .c-g{color:#14833f}.op-tb .c-y{background:#fff17a;color:#111}.op-tb small{color:var(--sub);font-size:11.5px;margin-left:4px}
+.op-prev{margin-top:6px;padding:8px 11px;border-radius:10px;background:color-mix(in srgb,var(--bg) 70%,var(--card));border:1px dashed var(--line);font-size:13px;line-height:1.55;white-space:pre-wrap}.op-prev:empty{display:none}
+.op-prev::before{content:'미리보기';display:block;font-size:10.5px;font-weight:700;color:var(--sub);margin-bottom:2px}
 .jr-foot{margin:16px 4px 0;color:var(--sub);font-size:12px}
 .jr-empty{grid-column:1/-1;text-align:center;color:var(--sub);padding:50px 10px;background:var(--card);border:1px dashed var(--line);border-radius:18px}
 @media(max-width:760px){.jr-grid{grid-template-columns:1fr}.jr-kpis{grid-template-columns:repeat(2,1fr)}.jr-date h2{font-size:26px}.jr-hero{padding:16px}}
@@ -1861,6 +1866,12 @@ async function jrSnapLoad(ym){const c=SNAP[ym]||(SNAP[ym]={rows:null,loading:fal
   try{const [y,m]=ym.split('-').map(Number),f=`${ym}-01`,t=iso(new Date(y,m,0));c.rows=await window.JPX.adm('jp_snap_list',{p_from:f,p_to:t});c.err=null}catch(e){c.err=(e&&e.message)||'err';c.rows=null}
   c.loading=false;if(jr.on)jrRender()}
 function jrSnapOf(D,w){const rs=jrSnapMonth(D.slice(0,7));if(!rs)return null;return rs.filter(x=>x.d===D&&x.w===w)}
+/* 의견·메모 서식: **굵게**, {빨강:글자} {파랑:글자} {초록:글자} {형광:글자} — 저장은 글자 그대로, 표시할 때만 서식 적용(허용한 서식 외에는 모두 글자로 표시) */
+const OP_CL={'빨강':'r','파랑':'b','초록':'g','형광':'y'};
+function opFmt(t){let s=esc(t||'');
+  s=s.replace(/\{(빨강|파랑|초록|형광):([^{}\n]+?)\}/g,(m,c,x)=>`<span class="of-${OP_CL[c]}">${x}</span>`);
+  s=s.replace(/\*\*([^*\n]+?)\*\*/g,'<b>$1</b>');return s}
+const opHasFmt=t=>/\*\*[^*\n]+?\*\*|\{(빨강|파랑|초록|형광):[^{}\n]+?\}/.test(t||'');
 function jrCalc(D){
   const isNow=D===iso(TODAY);
   const people=jrPeopleAll();
@@ -1927,8 +1938,8 @@ function jrRender(){
        ${v.note?`<div class="jr-nt">${esc(v.note)}</div>`:''}${co.length?`<div class="jr-co">함께: ${esc(co.join(', '))}</div>`:''}</div>`}).join('');
     const keepLine=x.keep&&x.keep.length?`<div class="jr-keep"><b>변경 없이 진행 중 ${x.keep.length}건</b> ${x.keep.map(k=>esc(k.t)+'('+esc(k.s)+')').join(' · ')}</div>`:'';
     const going=!isNow&&x.keep&&x.keep.length?`<details class="jr-on"><summary>변경 없이 진행 중이던 도서 ${x.keep.length}건</summary>${x.keep.map(k=>`<div class="o" style="--c:${col(k.s)}"><i></i><b>${esc(k.t)}</b><span>${esc(k.s)}</span></div>`).join('')}</details>${keepLine}`:x.going.length?`<details class="jr-on"><summary>계속 진행 중인 도서 ${x.going.length}건</summary>${x.going.map(([r,v])=>`<div class="o" style="--c:${col(v.stage)}"><i></i><b>${esc(r.title)}</b><span>${esc(v.stage)} · ${v.age==null?'상시':v.age+'일 전'}</span></div>`).join('')}</details>${keepLine}`:'';
-    const op=can?`<label for="op-${esc(w)}">${w===myId?'내 의견·메모':esc(nm(w))+' 의견·메모 (관리자 수정)'}<span class="jr-sv" data-k="${esc(D+'|'+w)}"></span></label><textarea class="jr-op" id="op-${esc(w)}" data-jw="${esc(w)}" rows="2" placeholder="오늘 업무에 대한 의견, 이슈, 내일 계획을 남겨 보세요" maxlength="3000">${esc(x.op)}</textarea><div class="op-p">${esc(x.op)}</div>`
-      :(x.op.trim()?`<label>${esc(nm(w))}의 의견·메모</label><div class="jr-ro op-p2">${esc(x.op)}</div><div class="op-p">${esc(x.op)}</div>`:'');
+    const op=can?`<label for="op-${esc(w)}">${w===myId?'내 의견·메모':esc(nm(w))+' 의견·메모 (관리자 수정)'}<span class="jr-sv" data-k="${esc(D+'|'+w)}"></span></label><div class="op-tb no-print"><button type="button" data-fmt="b" title="굵게 (선택한 글자)"><b>B</b> 굵게</button><button type="button" data-fmt="빨강" class="c-r">빨강</button><button type="button" data-fmt="파랑" class="c-b">파랑</button><button type="button" data-fmt="초록" class="c-g">초록</button><button type="button" data-fmt="형광" class="c-y">형광펜</button><small>글자를 드래그해 선택한 뒤 누르세요</small></div><textarea class="jr-op" id="op-${esc(w)}" data-jw="${esc(w)}" rows="2" placeholder="오늘 업무에 대한 의견, 이슈, 내일 계획을 남겨 보세요" maxlength="3000">${esc(x.op)}</textarea><div class="op-prev no-print">${opHasFmt(x.op)?opFmt(x.op):''}</div><div class="op-p">${opFmt(x.op)}</div>`
+      :(x.op.trim()?`<label>${esc(nm(w))}의 의견·메모</label><div class="jr-ro op-p2">${opFmt(x.op)}</div><div class="op-p">${opFmt(x.op)}</div>`:'');
     return hdr(x)+`<article class="jr-c${w===myId?' me':''}${(!x.done.length&&!x.op.trim()&&!x.fl.length&&!(x.keep&&x.keep.length))?' idle':''}" style="--gc:var(--${gc})"><div class="jr-ch"><span class="jr-av">${esc(w.slice(0,1))}</span><div class="jr-nm">${esc(nm(w))}<small>${esc(gn)}</small></div><span class="jr-cnt${x.done.length?'':' z'}">${x.done.length?x.done.length+'건 갱신':'갱신 없음'}</span></div>
       ${jrAttHtml(w,x.fl,canWrite&&(isSuper()||w===myId))}
       <div class="jr-b">${items||'<div class="jr-none">'+(isNow?'오늘 갱신한 업무가 없습니다.':'이 날 갱신한 업무가 없습니다.'+(x.keep&&x.keep.length?' (아래 진행 중 도서 참고)':''))+'</div>'}${going}</div>
@@ -2391,7 +2402,7 @@ function jrRenderMonth(){
       const be=Object.entries(per[d]||{}),ops=opd[d]||[],span=be.length+ops.length;let first=true;
       const dcell=()=>{if(!first)return '';first=false;return `<td class="d dg" rowspan="${span}">${dd(d)}</td>`};
       const bk=be.map(([t,e])=>{nRows++;const fr=first;return `<tr${fr?' class="dgs"':''}>${dcell()}<td class="t">${esc(t)}</td><td>${(()=>{const sg=e.stage||(e.note!==undefined?autoStage(e.note):'');return sg?`<span class="jr-st" style="--c:${col(sg)}">${esc(sg)}</span>`:''})()}</td><td class="nt2">${e.note!==undefined?esc(e.note):'<span class="none">(단계만 변경)</span>'}</td></tr>`}).join('');
-      const op=ops.map(t=>{const fr=first;return `<tr class="mop${fr?' dgs':''}">${dcell()}<td colspan="3"><span class="mop-l">의견·메모</span><div class="mop-t">${esc(t)}</div></td></tr>`}).join('');
+      const op=ops.map(t=>{const fr=first;return `<tr class="mop${fr?' dgs':''}">${dcell()}<td colspan="3"><span class="mop-l">의견·메모</span><div class="mop-t">${opFmt(t)}</div></td></tr>`}).join('');
       return bk+op}).join('');
     const rows={length:nRows};
     return hdr(w)+`<article class="jr-c jr-wide wide${w===myId?' me':''}" style="--gc:var(--${gc})"><div class="jr-ch"><span class="jr-av">${esc(w.slice(0,1))}</span><div class="jr-nm">${esc(nm(w))}<small>${esc(gn)}</small></div><span class="jr-cnt">${rows.length}건 · ${Object.keys(m.per[w]||{}).length}일</span></div>
@@ -2446,9 +2457,17 @@ function jrSaveNow(D,w,text){const key=D+'|'+w;clearTimeout(jrTimers[key]);delet
     e=>{set('저장 실패');toast('의견을 저장하지 못했습니다: '+(e&&e.message?e.message:'다시 시도해 주세요'))})}
 document.addEventListener('input',e=>{const t=e.target.closest&&e.target.closest('.jr-op');if(!t)return;
   t.style.height='auto';t.style.height=Math.max(64,t.scrollHeight+2)+'px';
-  const pp=t.parentElement.querySelector('.op-p');if(pp)pp.textContent=t.value;t.parentElement.classList.toggle('empty',!t.value.trim());
+  const pp=t.parentElement.querySelector('.op-p');if(pp)pp.innerHTML=opFmt(t.value);const pv=t.parentElement.querySelector('.op-prev');if(pv)pv.innerHTML=opHasFmt(t.value)?opFmt(t.value):'';t.parentElement.classList.toggle('empty',!t.value.trim());
   const D=jr.date,w=t.dataset.jw,key=D+'|'+w;const sv=document.querySelector(`.jr-sv[data-k="${CSS.escape(key)}"]`);if(sv)sv.textContent='입력 중…';
   clearTimeout(jrTimers[key]);jrTimers[key]=setTimeout(()=>jrSaveNow(D,w,t.value),900)});
+document.addEventListener('mousedown',e=>{if(e.target.closest&&e.target.closest('[data-fmt]'))e.preventDefault()});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-fmt]');if(!b)return;
+  const ta=b.closest('.jr-opw')&&b.closest('.jr-opw').querySelector('.jr-op');if(!ta)return;
+  const f=b.dataset.fmt,a=ta.selectionStart,z=ta.selectionEnd,sel=ta.value.slice(a,z)||'글자',L=f==='b'?'**':'{'+f+':',R=f==='b'?'**':'}';
+  if(/[\n{}]/.test(sel)&&f!=='b'){toast('한 줄 안에서, 중괄호 없이 선택해 주세요');return}
+  if(f==='b'&&/\n|\*\*/.test(sel)){toast('한 줄 안에서 선택해 주세요');return}
+  ta.focus();ta.setRangeText(L+sel+R,a,z,'end');ta.setSelectionRange(a+L.length,a+L.length+sel.length);
+  ta.dispatchEvent(new Event('input',{bubbles:true}))});
 document.addEventListener('focusout',e=>{const t=e.target.closest&&e.target.closest('.jr-op');if(!t)return;
   const key=jr.date+'|'+t.dataset.jw;if(jrTimers[key])jrSaveNow(jr.date,t.dataset.jw,t.value)});
 window.addEventListener('pagehide',()=>{Object.keys(jrTimers).forEach(k=>{const [D,w]=k.split('|');const t=document.querySelector(`.jr-op[data-jw="${CSS.escape(w)}"]`);if(t&&D===jr.date)jrSaveNow(D,w,t.value)})});
