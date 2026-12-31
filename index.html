@@ -2006,10 +2006,10 @@ async function lvWrite(byYear){ /* {연도:{키:값}} */
   leaveRebuild();lvRender();if(jr.on)jrRender();
   try{for(const [y,pt] of Object.entries(byYear))await db.doc('meta/leave_'+y).update(pt)}
   catch(e){toast('연차를 저장하지 못했습니다'+(e&&e.code==='forbidden'?' (권한 없음 — 서버 SQL을 적용했는지 확인하세요)':''));}}
-function lvOpen(o){lv.tab=(o&&o.tab)||'sheet';if(jr.on)jrClose();if(ad.on)adClose();lv.scroll=window.scrollY;lv.on=true;
+function lvOpen(o){lv.tab=(o&&o.tab)||(isLvOnly()?'req':'sheet');if(isLvOnly()&&!['req','mine','paper'].includes(lv.tab))lv.tab='req';if(jr.on)jrClose();if(ad.on)adClose();lv.scroll=window.scrollY;lv.on=true;
   if(o&&o.who)lv.target=o.who;if(!lv.target||(!isAdmin()&&lv.target!==myId))lv.target=myId||'';
   document.body.classList.add('lv-open');$('#lv').hidden=false;window.scrollTo(0,0);lvRender()}
-function lvClose(){lv.on=false;document.body.classList.remove('lv-open');$('#lv').hidden=true;window.scrollTo(0,lv.scroll||0)}
+function lvClose(){if(isLvOnly())return;lv.on=false;document.body.classList.remove('lv-open');$('#lv').hidden=true;window.scrollTo(0,lv.scroll||0)}
 function lvRender(){
   if(!lv.on)return;lvBadge();if(lv.tab&&lv.tab!=='sheet'){lvRenderReq();return}const el=$('#lv'),Y=lv.y,people=lvPeople(),admin=isAdmin();
   const fk=document.activeElement&&document.activeElement.id;
@@ -2070,6 +2070,8 @@ function lvRender(){
   if(fk){const n=document.getElementById(fk);if(n&&n.focus)try{n.focus()}catch(e){}}}
 document.addEventListener('click',e=>{if(!lv.on)return;const t=e.target,c=t.closest&&t.closest.bind(t);if(!c)return;
   if(c('#lvBack')){lvClose();return}
+  if(c('#lvOut')){const x=document.getElementById('jpOut');if(x)x.click();return}
+  if(c('#lvPw')){const x=document.getElementById('jpPwBtn');if(x)x.click();return}
   if(c('#lvPrint')){window.print();return}
   if(c('#lvList')){lv.list=!lv.list;lvRender();return}
   const v=c('[data-lvv]');if(v){lv.view=v.dataset.lvv;lvRender();return}
@@ -2197,15 +2199,16 @@ setTimeout(()=>otLoad(true),3000);setTimeout(()=>otLoad(true),10000);setInterval
 
 /* ---------- 연차 신청 · 상무 승인 (신청 기록: meta/lvreq_YYYY, 신청·승인·취소는 서버 함수 jp_lv_*) ---------- */
 const LV_MGMT=['경영지원본부','관리부','물류부'];
-/* 연차 승인 단계: 부서별 1차 승인자 → 강선혜 상무(최종). 경영지원본부는 윤지연 단독, 도서출판본부(강선혜)는 차인태. 본인 단계는 건너뛰고, 차인태는 모든 단계 대리 승인 */
+/* 연차 승인 단계: 부서별 1차 승인자 → 강선혜 상무(최종). 관리부·물류부는 김하림 차장 단독(최종), 경영지원본부는 윤지연 단독, 도서출판본부(강선혜)는 차인태. 본인 단계는 건너뛰고, 차인태는 모든 단계 대리 승인 */
 const LV_DEPT1={'출판1부':'차인태','출판1부 한글편집팀':'차인태','출판2부':'이미향','디자인부':'이연주','영업마케팅부':'정경민'};
 function lvChain(w){const d=deptOf(w);let c;
-  if(LV_DEPT1[d])c=[LV_DEPT1[d],'강선혜'];else if(d==='도서출판본부')c=['차인태'];else if(LV_MGMT.includes(d))c=['윤지연'];else c=['강선혜'];
-  c=c.filter(x=>x!==w);return c.length?c:['차인태']}
+  if(LV_DEPT1[d])c=[LV_DEPT1[d],'강선혜'];else if(d==='도서출판본부')c=['차인태'];else if(LV_MGMT.includes(d))c=[d==='경영지원본부'?'윤지연':'김하림'];else c=['강선혜'];
+  c=c.filter(x=>x!==w||w==='김하림');return c.length?c:['차인태']}
+const isLvOnly=()=>!!myId&&deptOf(myId)==='물류부';   /* 물류부: 연차 신청만 가능한 계정 (서버에서도 다른 쓰기 차단) */
 const lvStage=r=>r.a1?2:1;
-const lvCanAp=r=>{if(!myId||r.st!=='p'||r.w===myId)return false;const c=lvChain(r.w),n=Math.min(lvStage(r),c.length);return c[n-1]===myId||myId==='차인태'};
+const lvCanAp=r=>{if(!myId||r.st!=='p'||(r.w===myId&&myId!=='김하림'))return false;const c=lvChain(r.w),n=Math.min(lvStage(r),c.length);return c[n-1]===myId||myId==='차인태'};
 const lvInChain=r=>!!myId&&(lvChain(r.w).includes(myId)||myId==='차인태');
-const lvIsAp=()=>!!myId&&['차인태','이미향','이연주','정경민','강선혜','윤지연'].includes(myId);
+const lvIsAp=()=>!!myId&&['차인태','이미향','이연주','정경민','강선혜','윤지연','김하림'].includes(myId);
 const lvHeadLbl=w=>LV_MGMT.includes(deptOf(w))?'전무':'상무';
 const WDK=['일','월','화','수','목','금','토'];
 const lvMd=s=>{const d=new Date(s+'T00:00:00');return (d.getMonth()+1)+'/'+d.getDate()+'('+WDK[d.getDay()]+')'};
@@ -2231,7 +2234,7 @@ function lvRqDates(){const q=lv.rq;if(!q.a)return [];const ds=[];
 function lvBadge(){const b=document.getElementById('lvN');if(!b)return;const n=lvIsAp()?lvPend().length:0;b.hidden=!n;b.textContent=n}
 setInterval(lvBadge,1500);
 function lvTabs(){const n=lvIsAp()?lvPend().length:0;
-  const T=[['sheet','연차관리표'],['req','연차 신청'],['mine','내 신청 현황'],...(lvIsAp()?[['inbox','승인함'+(n?` <b class="bd">${n}</b>`:'')]]:[]),['paper','계획서 출력']];
+  const T=isLvOnly()?[['req','연차 신청'],['mine','내 신청 현황'],['paper','계획서 출력']]:[['sheet','연차관리표'],['req','연차 신청'],['mine','내 신청 현황'],...(lvIsAp()?[['inbox','승인함'+(n?` <b class="bd">${n}</b>`:'')]]:[]),['paper','계획서 출력']];
   return `<div class="lv-tabs no-print">${T.map(([k,l])=>`<button type="button" data-lvtab="${k}" class="${lv.tab===k?'on':''}">${l}</button>`).join('')}</div>`}
 function lvOverlap(w,ds){const d=deptOf(w),out=[];ORG.forEach(g=>{if(g[0]!==d)return;g[1].forEach(x=>{if(x===w)return;const hit=ds.filter(z=>LEAVE.has(x+'|'+z));if(hit.length)out.push(nm(x)+' '+hit.map(z=>lvMd(z).replace(/\(.\)/,'')).join('·'))})});return out.slice(0,3)}
 function lvPanelReq(){
@@ -2304,7 +2307,7 @@ function lvPanelPaper(){
   const dn=r.dt?new Date(r.dt):null,dnT=dn?String(dn.getMonth()+1).padStart(2,'0')+'.'+String(dn.getDate()).padStart(2,'0'):'';
   return `<div class="rq-card"><h3 class="no-print">승인된 계획서 <select id="rqPaperSel" style="margin-left:8px;border:1px solid var(--line);border-radius:8px;padding:4px 8px;font:inherit">${list.map(x=>`<option value="${x.id}"${x.id===r.id?' selected':''}>${esc(nm(x.w))} · ${esc(lvDlbl(x.ds))} · ${esc(x.t)}</option>`).join('')}</select><button type="button" class="rq-b" style="float:right" id="rqPrint">인쇄 · PDF 저장</button></h3>
   <div class="paper"><div class="top"><div class="tt"><small>LEAVE PLAN</small><h4>연차 · 반차 계획서</h4><div class="opts"><span class="opt${half?'':' on'}">연차</span><span class="opt${half?' on':''}">반차</span></div></div>
-   ${(()=>{const ch=lvChain(r.w),two=ch.length>1,L=w=>rankOf(w)||({'차인태':'부장','이미향':'부장','이연주':'차장','정경민':'차장','강선혜':'상무','윤지연':'부장'})[w]||'결재',fin=`<td><span class="stamp">${esc(r.dn||'')}<br>${dnT}</span></td>`;
+   ${(()=>{const ch=lvChain(r.w),two=ch.length>1,L=w=>rankOf(w)||({'차인태':'부장','이미향':'부장','이연주':'차장','정경민':'차장','강선혜':'상무','윤지연':'부장','김하림':'차장'})[w]||'결재',fin=`<td><span class="stamp">${esc(r.dn||'')}<br>${dnT}</span></td>`;
      return two?`<table class="sgn"><tr><th>${esc(L(ch[0]))}<br><small>1차</small></th><th>${esc(L(ch[1]))}<br><small>최종</small></th></tr><tr><td>${r.a1?`<span class="stamp">${esc(r.a1.n)}<br>${a1T}</span>`:''}</td>${fin}</tr></table>`
       :`<table class="sgn"><tr><th>${esc(L(ch[0]))}<br><small>최종</small></th></tr><tr>${fin}</tr></table>`})()}</div>
    <table class="ft"><tr><td class="k">소속부서</td><td colspan="3" class="v">${esc(deptOf(r.w))}</td></tr>
@@ -2315,7 +2318,7 @@ function lvPanelPaper(){
 function lvRenderReq(){
   const el=$('#lv'),fk=document.activeElement&&document.activeElement.id;
   const P={req:lvPanelReq,mine:lvPanelMine,inbox:lvPanelInbox,paper:lvPanelPaper}[lv.tab]||lvPanelReq;
-  el.innerHTML=`${lvTabs()}<div class="lv-hero no-print"><button type="button" class="lv-btn no-print" id="lvBack">← 현황판으로</button><h2>${{req:'연차 신청',mine:'내 신청 현황',inbox:'연차 승인함',paper:'연차/반차 계획서'}[lv.tab]||''}</h2></div>${P()}`;
+  el.innerHTML=`${lvTabs()}<div class="lv-hero no-print">${isLvOnly()?'<span class="lv-btn" style="pointer-events:none;border:0;background:transparent;font-weight:800">'+esc(nm(myId))+'님</span>':'<button type="button" class="lv-btn no-print" id="lvBack">← 현황판으로</button>'}<h2>${{req:'연차 신청',mine:'내 신청 현황',inbox:'연차 승인함',paper:'연차/반차 계획서'}[lv.tab]||''}</h2>${isLvOnly()?'<span class="lv-sp"></span><button type="button" class="lv-btn" id="lvPw">비밀번호 변경</button><button type="button" class="lv-btn" id="lvOut">로그아웃</button>':''}</div>${P()}`;
   if(fk){const n=document.getElementById(fk);if(n&&n.focus)try{n.focus()}catch(e){}}}
 async function lvRpc(fn,args,ok){try{await window.JPX.adm(fn,args);try{await window.JPX.poll()}catch(e){}if(ok)toast(ok);return true}
   catch(e){toast('처리하지 못했습니다: '+(e.code==='forbidden'?'권한이 없습니다':/not_pending/.test(e.message||'')?'이미 처리된 신청입니다':/not_found/.test(e.message||'')?'신청을 찾을 수 없습니다':(e.message||'오류')));try{await window.JPX.poll()}catch(x){}return false}}
@@ -2784,6 +2787,7 @@ const h0=(location.hash||'#worker').slice(1).replace(/[^a-z]/g,'');showTab(TABS.
   else canWrite=false;
   $('#bEdit').hidden=!canWrite;syncFab();$('#bAdd').hidden=!canWrite;$('#bAddTop').hidden=!canWrite;$('#roBanner').classList.toggle('show',!canWrite);
   subscribe();
+  if(isLvOnly())setTimeout(()=>{try{lvOpen({tab:'req'})}catch(e){}},300);
 })();
 </script>
 
