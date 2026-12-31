@@ -511,6 +511,14 @@ body.ad-open>#dock,body.ad-open>.wrap,body.ad-open>#jr,body.ad-open>#lv{display:
 .lvbtn .lvn[hidden]{display:none}
 @media (max-width:700px){.vsep{display:none}.hsp{display:none}}
 /* ===== 연차 신청·승인 ===== */
+.lvbtn.lv-ping,.otbtn.lv-ping{animation:lvping 1.1s ease-in-out infinite}
+@keyframes lvping{0%,100%{box-shadow:0 0 0 0 rgba(229,72,77,.55)}50%{box-shadow:0 0 0 8px rgba(229,72,77,0);background:#fff1f1}}
+.apalert{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #e5484d;border-radius:14px;padding:12px 14px 12px 18px;box-shadow:0 10px 30px rgba(0,0,0,.22);max-width:calc(100vw - 24px);animation:lvain .45s ease-out,lvab 1.2s ease-in-out .45s 4}
+.apalert .lva-t{display:flex;flex-direction:column;gap:2px;font-size:14px}.apalert .lva-t span{font-size:12px;color:#6b7280}
+.apalert button{font:inherit;font-size:13px;font-weight:800;border-radius:9px;padding:8px 13px;cursor:pointer;border:1px solid #d6d9e0;background:#fff;white-space:nowrap}
+.apalert .lva-go{background:#e5484d;border-color:#e5484d;color:#fff}.apalert .lva-x{border:0;font-size:20px;padding:2px 8px;color:#6b7280}
+@keyframes lvain{from{opacity:0;transform:translate(-50%,-16px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes lvab{0%,100%{box-shadow:0 10px 30px rgba(0,0,0,.22)}50%{box-shadow:0 0 0 6px rgba(229,72,77,.35),0 10px 30px rgba(0,0,0,.22)}}
 .lv-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
 .lv-tabs button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 15px;font:inherit;font-size:14px;font-weight:700;color:var(--sub);cursor:pointer}
 .lv-tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -2121,7 +2129,13 @@ const otMd=s=>{if(!s)return'';const d=new Date(s);return String(d.getMonth()+1).
 const otErr=e=>{const m=String(e&&e.message||'');return /bad_date/.test(m)?'날짜가 범위를 벗어났습니다 (오늘부터 31일 이내)':/bad_time/.test(m)?'시간 형식이 올바르지 않습니다':/bad_work/.test(m)?'한 일을 입력해 주세요 (1000자 이내)':/forbidden/.test(m)?'권한이 없거나 이미 승인되어 수정할 수 없습니다':/not_found/.test(m)?'보고서를 찾을 수 없습니다':'처리하지 못했습니다'};
 async function otLoad(quiet){if(!window.JPX||!myId)return;try{const r=await window.JPX.adm('ot_list',{});ot.rows=(r&&r.rows)||[];ot.me=r&&r.me;ot.loaded=true;otBadge();if(ot.on&&!ot.form)otRender()}catch(e){if(!quiet)toast('추가 근무 보고서를 불러오지 못했습니다')}}
 const otTodo=()=>ot.rows.filter(r=>r.f&&(r.f.can1||r.f.can2));
-function otBadge(){const b=document.getElementById('otN');if(!b)return;const n=otTodo().length;b.hidden=!n;b.textContent=n}
+const otSeen=new Set();
+function otBadge(){const b=document.getElementById('otN'),btn=document.getElementById('bOt');if(!b)return;const P=otTodo(),n=P.length;b.hidden=!n;b.textContent=n;if(btn)btn.classList.toggle('lv-ping',n>0);
+  const fresh=P.filter(r=>!otSeen.has(r.id));P.forEach(r=>otSeen.add(r.id));
+  if(fresh.length&&!ot.on){lvAlertShow(n,fresh.length,'ot');lvBeep();
+    if('Notification' in window&&Notification.permission==='granted'&&document.hidden){try{new Notification('추가 근무 보고서 승인 요청 '+fresh.length+'건',{body:fresh.slice(0,3).map(r=>r.author+' '+String(r.work_date).slice(5)+' '+r.kind).join('\n')})}catch(x){}}}
+  if(!n||ot.on){const x=document.getElementById('otAlert');if(x)x.remove()}
+  apCnt.ot=n;apTitle()}
 function otOpen(){if(jr.on)jrClose();if(lv.on)lvClose();if(ad.on)adClose();ot.scroll=window.scrollY;ot.on=true;document.body.classList.add('ot-open');$('#ot').hidden=false;window.scrollTo(0,0);otRender();otLoad()}
 function otClose(){ot.on=false;ot.form=null;ot.paper='';document.body.classList.remove('ot-open');$('#ot').hidden=true;window.scrollTo(0,ot.scroll||0)}
 function otList(){let a=ot.rows;if(ot.mon)a=a.filter(r=>String(r.work_date).slice(0,7)===ot.mon);
@@ -2194,7 +2208,7 @@ document.addEventListener('input',e=>{if(!ot.form)return;const t=e.target;if(t.i
   if(t.id==='otF'||t.id==='otT'){const a=$('#otF').value,b=$('#otT').value;if(a&&b)document.getElementById('otDur').textContent=otDur(a,b)}});
 document.addEventListener('change',e=>{if(e.target.id==='otMon'){ot.mon=e.target.value;otRender()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ot.form){ot.form=null;otFormRender()}});
-setTimeout(()=>otLoad(true),3000);setTimeout(()=>otLoad(true),10000);setInterval(()=>otLoad(true),45000);
+setTimeout(()=>otLoad(true),3000);setTimeout(()=>otLoad(true),10000);setInterval(()=>otLoad(true),10000);
 
 
 /* ---------- 연차 신청 · 상무 승인 (신청 기록: meta/lvreq_YYYY, 신청·승인·취소는 서버 함수 jp_lv_*) ---------- */
@@ -2231,7 +2245,29 @@ function lvRqDates(){const q=lv.rq;if(!q.a)return [];const ds=[];
   if(!q.b||q.b===q.a)ds.push(q.a);
   else if(q.b>q.a){for(let d=new Date(q.a+'T00:00:00');iso(d)<=q.b&&ds.length<61;d.setDate(d.getDate()+1)){if([0,6].includes(d.getDay()))continue;ds.push(iso(d))}}
   return ds}
-function lvBadge(){const b=document.getElementById('lvN');if(!b)return;const n=lvIsAp()?lvPend().length:0;b.hidden=!n;b.textContent=n}
+/* 승인 대기 알림: 새 신청이 올라오면 화면 상단 배너 + 연차 버튼 깜빡임 + 탭 제목 깜빡임 + (허용 시) 소리·바탕화면 알림. 승인자가 로그인해 있는 동안(4초 이내) 동작 */
+const lvSeen=new Set();let lvTitle0=document.title,lvTT=0,lvTog=false;
+function lvBeep(){try{const A=window.AudioContext||window.webkitAudioContext,c=new A(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type='sine';o.frequency.value=880;g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.18,c.currentTime+.03);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.5);o.start();o.stop(c.currentTime+.55)}catch(e){}}
+function lvAlertHide(){const a=document.getElementById('lvAlert');if(a)a.remove()}
+function lvAlertShow(n,fresh,kind){kind=kind||'lv';const old=document.getElementById(kind+'Alert');if(old)old.remove();const a=document.createElement('div');a.id=kind+'Alert';a.className='no-print apalert';a.style.top=(kind==='ot'&&document.getElementById('lvAlert'))?'92px':'14px';const KN=kind==='ot'?'추가 근무 보고서':'연차';
+  const canN='Notification' in window&&Notification.permission==='default';
+  a.innerHTML=`<div class="lva-t"><b>${KN} 승인 요청 ${fresh}건이 새로 도착했습니다</b><span>현재 승인 대기 총 ${n}건</span></div><button type="button" class="lva-go" data-lva="go" data-k="${kind}">지금 확인</button>${canN?'<button type="button" class="lva-sub" data-lva="perm">바탕화면 알림 켜기</button>':''}<button type="button" class="lva-x" data-lva="x" aria-label="닫기">×</button>`;
+  document.body.appendChild(a)}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lva]');if(!b)return;const k=b.dataset.lva;
+  if(k==='go'){const kd=b.dataset.k;if(kd==='ot'){const x=document.getElementById('otAlert');if(x)x.remove();ot.flt='todo';otOpen()}else{lvAlertHide();lvOpen({tab:'inbox'})}}else if(k==='x'){const x=b.closest('.apalert');if(x)x.remove()}
+  else if(k==='perm'){try{Notification.requestPermission().then(()=>lvAlertHide())}catch(x){lvAlertHide()}}},true);
+function lvBadge(){const b=document.getElementById('lvN'),btn=document.getElementById('bLv');if(!b)return;
+  const P=lvIsAp()?lvPend():[],n=P.length;b.hidden=!n;b.textContent=n;if(btn)btn.classList.toggle('lv-ping',n>0);
+  const fresh=P.filter(r=>!lvSeen.has(r.id));P.forEach(r=>lvSeen.add(r.id));
+  if(fresh.length){const inInbox=lv.on&&lv.tab==='inbox';
+    if(!inInbox){lvAlertShow(n,fresh.length);lvBeep();
+      if('Notification' in window&&Notification.permission==='granted'&&document.hidden){try{new Notification('연차 승인 요청 '+fresh.length+'건',{body:fresh.slice(0,3).map(r=>nm(r.w)+' '+r.t+' '+lvDlbl(r.ds)).join('\n')})}catch(x){}}}}
+  if(!n||(lv.on&&lv.tab==='inbox'))lvAlertHide();
+  apCnt.lv=n;apTitle()}
+const apCnt={lv:0,ot:0};
+function apTitle(){const n=apCnt.lv+apCnt.ot,lab=[apCnt.lv?'연차 '+apCnt.lv:'',apCnt.ot?'추가근무 '+apCnt.ot:''].filter(Boolean).join('·');
+  if(n&&!lvTT){lvTT=setInterval(()=>{lvTog=!lvTog;document.title=lvTog?'['+[apCnt.lv?'연차 '+apCnt.lv:'',apCnt.ot?'추가근무 '+apCnt.ot:''].filter(Boolean).join('·')+' 승인 대기]':lvTitle0},1000)}
+  else if(!n&&lvTT){clearInterval(lvTT);lvTT=0;document.title=lvTitle0}}
 setInterval(lvBadge,1500);
 function lvTabs(){const n=lvIsAp()?lvPend().length:0;
   const T=isLvOnly()?[['req','연차 신청'],['mine','내 신청 현황'],['paper','계획서 출력']]:[['sheet','연차관리표'],['req','연차 신청'],['mine','내 신청 현황'],...(lvIsAp()?[['inbox','승인함'+(n?` <b class="bd">${n}</b>`:'')]]:[]),['paper','계획서 출력'],...(isSuper()?[['mg','신청 관리']]:[])];
